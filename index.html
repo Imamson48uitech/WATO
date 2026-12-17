@@ -975,7 +975,10 @@
     }
   </style>
 </head>
-<body>
+<body class="bg-dark-900 text-white flex flex-col min-h-screen">
+
+  <!-- 1. GURBIN HEADER -->
+  <div id="global-header"></div>
 
   <!-- Standard Dynamic Placeholder: Header (#header-container) -->
   <div id="header-container" data-placeholder-slot="header" aria-label="Primary site header">
@@ -2321,5 +2324,7 @@
       initScrollReveal();
     });
   </script>
+  <div id="global-footer"></div>
+  <script src="layout.js"></script>
 </body>
 </html>
