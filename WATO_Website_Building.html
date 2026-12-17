@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>WATO Official Footer Navigation &amp; Sovereign Protocol Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne + WATO Brand Palette (Deep Midnight Dark, Imperial Navy, Metallic Gold) */
+      --background: #060B19;               /* Deep Midnight Dark */
+      --surface-container-low: #080F24;    /* Recessed Navy Band */
+      --surface-container: #0B132B;        /* Imperial Navy */
+      --surface-container-high: #121E42;   /* Elevated Imperial Navy (hover / active) */
+
+      /* Text */
+      --on-surface: #F2ECE1;               /* Warm Parchment Ivory */
+      --on-surface-variant: #9BA8BF;       /* Starlight Slate */
+
+      /* Borders */
+      --outline: #384D73;                  /* Midnight Steel Border */
+      --outline-variant: #1C294D;          /* Imperial Hairline */
+
+      /* Accents */
+      --primary: #C5A059;                  /* WATO Metallic Gold */
+      --on-primary: #060B19;               /* Deep Midnight Ink on Gold */
+      --primary-container: #241D11;        /* Smoked Gold Container */
+      --on-primary-container: #E8CF96;     /* Luminous Gilt */
+      --secondary: #687A99;                /* Muted Slate (icons / baselines only) */
+      --tertiary: #7CC4E8;                 /* Horizon Sky (coordinates / route tags) */
+      --error: #F27474;
+      --on-error: #1A0606;
+
+      /* Data & Semantic Tokens */
+      --positive: #52D19C;                 /* Verified Emerald */
+      --warning: #E8A849;                  /* Target Status Amber */
+      --focus: #C5A059;                    /* Gold Focus Ring */
+      --data-1: #C5A059;
+      --data-2: #7CC4E8;
+      --data-3: #52D19C;
+      --data-4: #E07A5F;
+      --data-context: #4A5D80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type Scale (Dashboard / Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Radii */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --gold-border: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
+      --gold-border-bright: 1px solid color-mix(in srgb, var(--primary) 82%, transparent);
+      --gold-glow: 0 0 18px color-mix(in srgb, var(--primary) 18%, transparent), inset 0 1px 0 color-mix(in srgb, var(--primary) 22%, transparent);
+      --gold-glow-strong: 0 0 24px color-mix(in srgb, var(--primary) 28%, transparent), inset 0 1px 0 color-mix(in srgb, var(--primary) 35%, transparent);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.06);
+      --crest-shadow: drop-shadow(0 0 10px rgba(197, 160, 89, 0.2));
+      --brass-glow: radial-gradient(circle at 86% 12%, rgba(197, 160, 89, 0.11), transparent 48%);
+      --footer-aurora: radial-gradient(ellipse 75% 55% at 50% 0%, rgba(197, 160, 89, 0.07), transparent 70%);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --gold-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.07em;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Institutional Command Header */
+    .portal-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+
+    .portal-title-group {
+      max-width: 68ch;
+    }
+
+    .coord-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .portal-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .portal-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .portal-subtitle {
+      margin: var(--space-sm) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      font-size: var(--body-size);
+    }
+
+    /* Controls Toolbar */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      min-height: 44px;
+      min-width: 240px;
+      font-size: var(--body-size);
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .search-input::placeholder {
+      color: var(--secondary);
+    }
+
+    .search-input:hover {
+      border-color: var(--primary);
+    }
+
+    .search-input:focus {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: var(--gold-glow);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: var(--space-xs);
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .clear-search-btn:hover {
+      color: var(--primary);
+      background: var(--gold-tint);
+    }
+
+    .clear-search-btn[hidden] {
+      display: none;
+    }
+
+    .viewport-switch {
+      display: inline-flex;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .vp-btn {
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 38px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .vp-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+
+    .vp-btn[aria-pressed="true"] {
+      background: var(--gold-tint);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 55%, transparent);
+    }
+
+    /* Interactive Route & Security Inspector */
+    .inspector-panel {
+      background: var(--surface-container);
+      border: var(--gold-border);
+      box-shadow: var(--gold-glow), var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .inspector-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .inspector-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--gold-tint);
+      color: var(--on-primary-container);
+      border: var(--gold-border);
+    }
+
+    .inspector-route-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--sky-tint);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .inspector-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .inspector-specs {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+
+    .spec-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .spec-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .spec-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inspector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .action-btn {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .action-btn:hover {
+      background: var(--on-primary-container);
+      transform: translateY(-1px);
+    }
+
+    .action-btn:active {
+      transform: translateY(0);
+    }
+
+    .action-btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+
+    .action-btn-secondary:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .copy-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Preview Shell for Responsive Testing */
+    .footer-stage {
+      width: 100%;
+      margin: 0 auto;
+      transition: max-width var(--dur-long) var(--ease-out);
+      container-type: inline-size;
+    }
+
+    .footer-stage[data-viewport="tablet"] {
+      max-width: 820px;
+    }
+
+    .footer-stage[data-viewport="mobile"] {
+      max-width: 420px;
+    }
+
+    /* =====================================================================
+       OFFICIAL WATO FOOTER NAVIGATION ARCHITECTURE
+       ===================================================================== */
+    .wato-footer {
+      position: relative;
+      background-color: var(--surface-container);
+      background-image: var(--footer-aurora);
+      border: var(--gold-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--gold-glow), var(--panel-highlight);
+      overflow: hidden;
+    }
+
+    .wato-footer-top-rule {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--primary), var(--on-primary-container), var(--primary), transparent);
+    }
+
+    .wato-footer-inner {
+      padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+    }
+
+    /* 3-Column Section Grid */
+    .wato-footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    @container (max-width: 960px) {
+      .wato-footer-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .footer-section-a {
+        grid-column: 1 / -1;
+        padding-bottom: var(--space-lg);
+        border-bottom: var(--hairline);
+      }
+    }
+
+    @container (max-width: 600px) {
+      .wato-footer-inner {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .wato-footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+      .footer-section-a {
+        grid-column: auto;
+      }
+    }
+
+    /* Section A: Social Bar + Crest + Mission + Architect Attribution */
+    .footer-section-a {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .social-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline-strong);
+      color: var(--on-surface-variant);
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .social-link:hover,
+    .social-link.is-active {
+      color: var(--primary);
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: var(--gold-glow);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .wato-crest {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      filter: var(--crest-shadow);
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-acronym {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: var(--primary);
+    }
+
+    .brand-full {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-slogan {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+      background: var(--gold-tint);
+      border: var(--gold-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      width: fit-content;
+    }
+
+    .mission-copy {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.62;
+      max-width: 48ch;
+    }
+
+    .mission-copy strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .architect-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .architect-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .architect-name {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .architect-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section B & C Columns */
+    .footer-nav-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .col-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--gold-border);
+    }
+
+    .col-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .col-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .footer-link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .footer-nav-link:hover,
+    .footer-nav-link.is-active {
+      background: var(--surface-container-high);
+      border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+      box-shadow: var(--gold-glow);
+      color: var(--on-primary-container);
+      transform: translateX(3px);
+    }
+
+    .footer-nav-link.is-dimmed {
+      opacity: 0.28;
+    }
+
+    .footer-nav-link.is-match {
+      background: var(--gold-tint);
+      border-color: var(--primary);
+    }
+
+    .link-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .link-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      opacity: 0.55;
+      flex-shrink: 0;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .footer-nav-link:hover .link-dot,
+    .footer-nav-link.is-active .link-dot {
+      opacity: 1;
+      transform: scale(1.3);
+    }
+
+    .link-route {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary);
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 165px;
+    }
+
+    /* Gold Letters Sub-Cluster in Section B */
+    .sub-cluster {
+      margin-top: var(--space-xs);
+      background: var(--background);
+      border: var(--gold-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .sub-cluster-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      display: block;
+    }
+
+    .sub-cluster-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .letter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .letter-pill:hover,
+    .letter-pill.is-active {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+      color: var(--on-primary-container);
+      box-shadow: var(--gold-glow);
+    }
+
+    .letter-pill.is-dimmed {
+      opacity: 0.28;
+    }
+
+    .letter-pill.is-match {
+      background: var(--gold-tint);
+      border-color: var(--primary);
+    }
+
+    /* Dual-Link Row (Pitch Deck & Privacy Policy) */
+    .dual-link-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xs);
+      margin: 2px 0;
+    }
+
+    .dual-link-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .dual-link-item:hover,
+    .dual-link-item.is-active {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: var(--gold-glow);
+    }
+
+    .dual-link-item.is-dimmed {
+      opacity: 0.28;
+    }
+
+    .dual-link-item.is-match {
+      background: var(--gold-tint);
+      border-color: var(--primary);
+    }
+
+    .dual-link-title {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .dual-link-route {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--tertiary);
+    }
+
+    /* Account Portal Redirect CTA */
+    .portal-cta-link {
+      margin-top: var(--space-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: linear-gradient(135deg, var(--primary-container), var(--surface-container-high));
+      border: var(--gold-border-bright);
+      box-shadow: var(--gold-glow);
+      color: var(--on-primary-container);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .portal-cta-link:hover,
+    .portal-cta-link.is-active {
+      transform: translateY(-2px);
+      box-shadow: var(--gold-glow-strong);
+      background: var(--surface-container-high);
+    }
+
+    .portal-cta-link.is-dimmed {
+      opacity: 0.28;
+    }
+
+    .portal-cta-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .portal-cta-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-primary-container);
+    }
+
+    .portal-cta-url {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--primary);
+    }
+
+    .portal-arrow {
+      font-family: var(--font-label);
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    /* =====================================================================
+       BOTTOM BAR: COPYRIGHT, CC BY-NC-SA 4.0 & WEB3 SECURITY BADGES
+       ===================================================================== */
+    .wato-footer-bottom {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline-strong);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .badges-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .web3-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--gold-border);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .web3-badge-btn:hover,
+    .web3-badge-btn[aria-pressed="true"] {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: var(--gold-glow);
+      transform: translateY(-1px);
+    }
+
+    .badge-indicator {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+
+    .badge-indicator-verified {
+      background: var(--positive);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--positive) 65%, transparent);
+    }
+
+    .badge-indicator-gold {
+      background: var(--primary);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 65%, transparent);
+    }
+
+    .badge-indicator-sky {
+      background: var(--tertiary);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--tertiary) 65%, transparent);
+    }
+
+    .badge-indicator-target {
+      background: var(--warning);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--warning) 65%, transparent);
+    }
+
+    .legal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .legal-copy,
+    .cc-license {
+      margin: 0;
+    }
+
+    .cc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--gold-tint);
+      border: var(--gold-border);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .inspector-panel {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        min-width: 100%;
+      }
+      .controls-row {
+        width: 100%;
+      }
+      .field-group {
+        width: 100%;
+      }
+      .dual-link-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Institutional Explorer Header -->
+    <header class="portal-header">
+      <div class="portal-title-group">
+        <p class="coord-kicker">WATO.WORLD // FOOTER NAVIGATION ARCHITECTURE &amp; PROTOCOL INDEX</p>
+        <h1 class="portal-title">World Aid and Trade Organization <em>Footer Portal</em></h1>
+        <p class="portal-subtitle">
+          Interactive 3-column sovereign navigation architecture uniting <strong>The World White Book</strong> governance protocols, ecosystem portals, and on-chain cryptographic verification badges. Select any link or badge below to inspect its institutional specification.
+        </p>
+      </div>
+
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="route-filter">Filter Links &amp; Routes</label>
+          <div class="search-input-wrap">
+            <input
+              id="route-filter"
+              class="search-input"
+              type="text"
+              placeholder="e.g. SOFORA, WAC, 99/1, Letters…"
+              oninput="filterFooterLinks(this.value)"
+            >
+            <button
+              id="clear-filter-btn"
+              class="clear-search-btn"
+              type="button"
+              aria-label="Clear link filter"
+              onclick="clearFooterFilter()"
+              hidden
+            >✕</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Responsive Frame</span>
+          <div class="viewport-switch" role="group" aria-label="Footer viewport width preview">
+            <button id="vp-desktop" class="vp-btn" type="button" aria-pressed="true" onclick="setViewportMode('desktop')">3-Col Desktop</button>
+            <button id="vp-tablet" class="vp-btn" type="button" aria-pressed="false" onclick="setViewportMode('tablet')">Tablet</button>
+            <button id="vp-mobile" class="vp-btn" type="button" aria-pressed="false" onclick="setViewportMode('mobile')">Mobile</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Protocol & Badge Inspector -->
+    <section class="inspector-panel" aria-live="polite" aria-label="Selected Route and Protocol Inspector">
+      <div>
+        <div class="inspector-meta">
+          <span id="insp-category" class="inspector-badge">Core Protocol // Page 00–13</span>
+          <span id="insp-route" class="inspector-route-pill">the-world-white-book.html</span>
+        </div>
+        <h2 id="insp-title" class="inspector-title">The World White Book (Volume I: The Genesis Edition)</h2>
+        <p id="insp-desc" class="inspector-desc">
+          The open-source Economic Constitution and 197-page technical-legal blueprint of WATO. Codifies Mercy Logic, Goldconomics, the 99/1 SGF Split, WAC/WAP dual-asset mechanics, and the Sovereign Honor Roll under CC BY-NC-SA 4.0.
+        </p>
+        <div class="inspector-actions">
+          <button class="action-btn" type="button" onclick="copySelectedRoute()">Copy Target Path</button>
+          <button class="action-btn action-btn-secondary" type="button" onclick="resetInspector()">Reset View</button>
+          <span id="copy-feedback" class="copy-feedback" role="status"></span>
+        </div>
+      </div>
+
+      <div class="inspector-specs">
+        <div class="spec-row">
+          <span class="spec-key">Authority</span>
+          <span id="insp-authority" class="spec-val">World DAO &amp; WWC</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Monetary Standard</span>
+          <span id="insp-standard" class="spec-val">1 WAC = 1g 24k Gold</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Treasury Split</span>
+          <span id="insp-split" class="spec-val">99% WDT / 1% OT for DaM</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Status</span>
+          <span id="insp-status" class="spec-val">Verified Constitutional Spec</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official WATO Footer Stage -->
+    <div id="footer-stage" class="footer-stage" data-viewport="desktop">
+      <footer class="wato-footer" aria-label="Official WATO Footer Navigation Menu">
+        <div class="wato-footer-top-rule" aria-hidden="true"></div>
+
+        <div class="wato-footer-inner">
+          <div class="wato-footer-grid">
+
+            <!-- SECTION A: Social Media, Branding & Mission -->
+            <section class="footer-section-a" aria-labelledby="footer-brand-heading">
+              <!-- Top Social Media Icon Bar -->
+              <nav class="social-bar" aria-label="WATO Official Social Media Channels">
+                <a
+                  href="#"
+                  class="social-link"
+                  aria-label="WATO on X (Twitter)"
+                  data-route="social-x"
+                  onclick="selectItem(event, 'social-x')"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="social-link"
+                  aria-label="WATO on Telegram"
+                  data-route="social-telegram"
+                  onclick="selectItem(event, 'social-telegram')"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21.94 4.66c.29-1.21-.44-1.69-1.26-1.38L2.84 10.16c-1.21.47-1.19 1.15-.21 1.45l4.57 1.43 10.6-6.68c.5-.31.96-.14.58.19l-8.58 7.74-.32 4.74c.47 0 .68-.21.94-.46l2.26-2.19 4.7 3.47c.87.48 1.49.23 1.71-.8z"/>
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="social-link"
+                  aria-label="WATO on Discord"
+                  data-route="social-discord"
+                  onclick="selectItem(event, 'social-discord')"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="social-link"
+                  aria-label="WATO on YouTube"
+                  data-route="social-youtube"
+                  onclick="selectItem(event, 'social-youtube')"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="social-link"
+                  aria-label="WATO on GitHub"
+                  data-route="social-github"
+                  onclick="selectItem(event, 'social-github')"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                </a>
+              </nav>
+
+              <!-- WATO Emblem / Crest & Identity -->
+              <div class="brand-lockup">
+                <svg class="wato-crest" viewBox="0 0 80 80" aria-hidden="true">
+                  <circle cx="40" cy="40" r="36" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+                  <circle cx="40" cy="40" r="31" fill="none" stroke="var(--outline)" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <!-- Terrestrial Globe & Meridians -->
+                  <circle cx="40" cy="37" r="16" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.3"/>
+                  <ellipse cx="40" cy="37" rx="8" ry="16" fill="none" stroke="var(--primary)" stroke-width="0.9"/>
+                  <line x1="24" y1="37" x2="56" y2="37" stroke="var(--primary)" stroke-width="0.9"/>
+                  <path d="M26 30 Q40 34 54 30" fill="none" stroke="var(--primary)" stroke-width="0.8"/>
+                  <path d="M26 44 Q40 40 54 44" fill="none" stroke="var(--primary)" stroke-width="0.8"/>
+                  <!-- Noah's Ark Sovereign Sanctuary Arc -->
+                  <path d="M22 54 L58 54 L52 62 L28 62 Z" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="1.3"/>
+                  <!-- 6 World DAO Governance Stars -->
+                  <circle cx="40" cy="14" r="1.8" fill="var(--primary)"/>
+                  <circle cx="23" cy="20" r="1.6" fill="var(--primary)"/>
+                  <circle cx="57" cy="20" r="1.6" fill="var(--primary)"/>
+                  <circle cx="17" cy="37" r="1.6" fill="var(--primary)"/>
+                  <circle cx="63" cy="37" r="1.6" fill="var(--primary)"/>
+                  <circle cx="40" cy="68" r="1.8" fill="var(--primary)"/>
+                </svg>
+
+                <div class="brand-wordmark">
+                  <span id="footer-brand-heading" class="brand-acronym">WATO</span>
+                  <span class="brand-full">World Aid and Trade Organization</span>
+                </div>
+              </div>
+
+              <div class="brand-slogan">
+                <span>“Global Currency, Saving Lives”</span>
+              </div>
+
+              <p class="mission-copy">
+                A nationless, permissionless economic sanctuary replacing predatory debt with <strong>Mercy Logic</strong>—anchored by <strong>Goldconomics</strong> (1 WAC = 1g 24k physical gold) and governed by the programmatic <strong>99/1 SGF Wealth Redistribution Model</strong> routing 99% of capital into the untouchable World DAO Treasury.
+              </p>
+
+              <div class="architect-card">
+                <span class="architect-kicker">Constitutional Stewardship</span>
+                <span class="architect-name">Sovereign Architect SAN T. (Sani-The-Great)</span>
+                <span class="architect-sub">Leader &amp; Chief Organizer, OT for DaM · Official Portal: wato.world</span>
+              </div>
+            </section>
+
+            <!-- SECTION B: Core Protocols & White Book -->
+            <nav class="footer-nav-col" aria-labelledby="footer-col-b-title">
+              <div class="col-header">
+                <span class="col-tag">Section B // Governance &amp; Monetary Spec</span>
+                <h2 id="footer-col-b-title" class="col-title">Core Protocols &amp; White Book</h2>
+              </div>
+
+              <ul class="footer-link-list">
+                <li>
+                  <a href="#route-index" class="footer-nav-link" data-route="index.html" onclick="selectItem(event, 'index.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>Home</span>
+                    <span class="link-route">index.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-white-book" class="footer-nav-link is-active" data-route="the-world-white-book.html" onclick="selectItem(event, 'the-world-white-book.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>The World White Book</span>
+                    <span class="link-route">the-world-white-book.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-whitepaper" class="footer-nav-link" data-route="whitepaper.html" onclick="selectItem(event, 'whitepaper.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>Whitepaper</span>
+                    <span class="link-route">whitepaper.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-roadmap" class="footer-nav-link" data-route="technical-roadmap.html" onclick="selectItem(event, 'technical-roadmap.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>Technical Roadmap</span>
+                    <span class="link-route">technical-roadmap.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-wac" class="footer-nav-link" data-route="wac-and-wacconomics.html" onclick="selectItem(event, 'wac-and-wacconomics.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>WAC &amp; WACconomics</span>
+                    <span class="link-route">wac-and-wacconomics.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-wap" class="footer-nav-link" data-route="wap-and-wapconomics.html" onclick="selectItem(event, 'wap-and-wapconomics.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>WAP &amp; WAPconomics</span>
+                    <span class="link-route">wap-and-wapconomics.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-dao" class="footer-nav-link" data-route="world-dao.html" onclick="selectItem(event, 'world-dao.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>World DAO Governance</span>
+                    <span class="link-route">world-dao.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-wwc" class="footer-nav-link" data-route="world-white-committee.html" onclick="selectItem(event, 'world-white-committee.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>World White Committee</span>
+                    <span class="link-route">world-white-committee.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-sgf" class="footer-nav-link" data-route="sovereign-genesis-fund.html" onclick="selectItem(event, 'sovereign-genesis-fund.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>Sovereign Genesis Fund 99/1</span>
+                    <span class="link-route">sovereign-genesis-fund.html</span>
+                  </a>
+                </li>
+              </ul>
+
+              <div class="sub-cluster">
+                <span class="sub-cluster-label">Gold Letters &amp; Diplomatic Communiqués</span>
+                <div class="sub-cluster-links">
+                  <a href="#route-7-letters" class="letter-pill" data-route="the-7-letters.html" onclick="selectItem(event, 'the-7-letters.html')">
+                    <span>7 Letters</span>
+                    <span class="link-route">the-7-letters.html</span>
+                  </a>
+                  <a href="#route-3-letters" class="letter-pill" data-route="the-3-letters.html" onclick="selectItem(event, 'the-3-letters.html')">
+                    <span>3 Letters</span>
+                    <span class="link-route">the-3-letters.html</span>
+                  </a>
+                  <a href="#route-wgc-letter" class="letter-pill" data-route="open-letter-to-wgc.html" onclick="selectItem(event, 'open-letter-to-wgc.html')">
+                    <span>WGC Letter</span>
+                    <span class="link-route">open-letter-to-wgc.html</span>
+                  </a>
+                </div>
+              </div>
+            </nav>
+
+            <!-- SECTION C: Ecosystem & Portal Access -->
+            <nav class="footer-nav-col" aria-labelledby="footer-col-c-title">
+              <div class="col-header">
+                <span class="col-tag">Section C // Infrastructure &amp; Portals</span>
+                <h2 id="footer-col-c-title" class="col-title">Ecosystem &amp; Portal Access</h2>
+              </div>
+
+              <ul class="footer-link-list">
+                <li>
+                  <a href="#route-sovereign-banking" class="footer-nav-link" data-route="sovereign-banking.html" onclick="selectItem(event, 'sovereign-banking.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>Sovereign Banking &amp; SOFORA</span>
+                    <span class="link-route">sovereign-banking.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-monetary-system" class="footer-nav-link" data-route="monetary-system.html" onclick="selectItem(event, 'monetary-system.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>Monetary System</span>
+                    <span class="link-route">monetary-system.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-ot-for-dam" class="footer-nav-link" data-route="ot-for-dam.html" onclick="selectItem(event, 'ot-for-dam.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>OT for DaM</span>
+                    <span class="link-route">ot-for-dam.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-team-15" class="footer-nav-link" data-route="team-15.html" onclick="selectItem(event, 'team-15.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>Team 15 Assembly</span>
+                    <span class="link-route">team-15.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-sgea" class="footer-nav-link" data-route="sgea.html" onclick="selectItem(event, 'sgea.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>SGEA Commission</span>
+                    <span class="link-route">sgea.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-w3-soldiers" class="footer-nav-link" data-route="w3-soldiers.html" onclick="selectItem(event, 'w3-soldiers.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>W3+ Soldiers Vanguard</span>
+                    <span class="link-route">w3-soldiers.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-contribute" class="footer-nav-link" data-route="contribute.html" onclick="selectItem(event, 'contribute.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>Vault Contribution &amp; Wallet</span>
+                    <span class="link-route">contribute.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-community-supporters" class="footer-nav-link" data-route="community-supporters.html" onclick="selectItem(event, 'community-supporters.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>Early &amp; Community Supporters</span>
+                    <span class="link-route">community-supporters.html</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#route-ecosystem-supporters" class="footer-nav-link" data-route="ecosystem-supporters.html" onclick="selectItem(event, 'ecosystem-supporters.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>Ecosystem Supporters &amp; Audit Partners</span>
+                    <span class="link-route">ecosystem-supporters.html</span>
+                  </a>
+                </li>
+              </ul>
+
+              <div class="dual-link-row">
+                <a href="#route-pitch-deck" class="dual-link-item" data-route="pitch-deck.html" onclick="selectItem(event, 'pitch-deck.html')">
+                  <span class="dual-link-title">Pitch Deck</span>
+                  <span class="dual-link-route">pitch-deck.html</span>
+                </a>
+                <a href="#route-privacy-policy" class="dual-link-item" data-route="privacy-policy.html" onclick="selectItem(event, 'privacy-policy.html')">
+                  <span class="dual-link-title">Privacy Policy</span>
+                  <span class="dual-link-route">privacy-policy.html</span>
+                </a>
+              </div>
+
+              <ul class="footer-link-list">
+                <li>
+                  <a href="#route-contact-us" class="footer-nav-link" data-route="contact-us.html" onclick="selectItem(event, 'contact-us.html')">
+                    <span class="link-label-wrap"><span class="link-dot" aria-hidden="true"></span>Diplomatic Contact</span>
+                    <span class="link-route">contact-us.html</span>
+                  </a>
+                </li>
+              </ul>
+
+              <a href="#route-account-portal" class="portal-cta-link" data-route="account.wato.world" onclick="selectItem(event, 'account.wato.world')">
+                <span class="portal-cta-text">
+                  <span class="portal-cta-title">Account Portal Redirect</span>
+                  <span class="portal-cta-url">account.wato.world</span>
+                </span>
+                <span class="portal-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </nav>
+
+          </div>
+
+          <!-- BOTTOM BAR: Interactive Web3 Security Badges, Copyright & CC License -->
+          <div class="wato-footer-bottom">
+            <div class="badges-bar" role="group" aria-label="Interactive Web3 Security Verification Badges">
+              <button
+                type="button"
+                class="web3-badge-btn"
+                data-route="badge-sgf"
+                aria-pressed="false"
+                onclick="selectItem(event, 'badge-sgf')"
+              >
+                <span class="badge-indicator badge-indicator-verified" aria-hidden="true"></span>
+                <span>99/1 SGF Untouchable Treasury Verified</span>
+              </button>
+
+              <button
+                type="button"
+                class="web3-badge-btn"
+                data-route="badge-sofora"
+                aria-pressed="false"
+                onclick="selectItem(event, 'badge-sofora')"
+              >
+                <span class="badge-indicator badge-indicator-gold" aria-hidden="true"></span>
+                <span>SOFORA Asset Seizure Immunity</span>
+              </button>
+
+              <button
+                type="button"
+                class="web3-badge-btn"
+                data-route="badge-audit"
+                aria-pressed="false"
+                onclick="selectItem(event, 'badge-audit')"
+              >
+                <span class="badge-indicator badge-indicator-sky" aria-hidden="true"></span>
+                <span>EVM &amp; ZK-Proof Security Audited (OpenZeppelin / CertiK)</span>
+              </button>
+
+              <button
+                type="button"
+                class="web3-badge-btn"
+                data-route="badge-mainnet"
+                aria-pressed="false"
+                onclick="selectItem(event, 'badge-mainnet')"
+              >
+                <span class="badge-indicator badge-indicator-target" aria-hidden="true"></span>
+                <span>Genesis Mainnet Target Status Indicator</span>
+              </button>
+            </div>
+
+            <div class="legal-bar">
+              <p class="legal-copy">
+                &copy; 2025–2026 World Aid and Trade Organization (WATO). All Rights Reserved.
+              </p>
+              <p class="cc-license">
+                Licensed under <span class="cc-badge">CC BY-NC-SA 4.0</span> Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const ROUTE_DOSSIERS = {
+      'index.html': {
+        category: `Core Gateway // Portal Entry`,
+        route: `index.html`,
+        title: `WATO Main Sovereign Portal`,
+        desc: `Primary institutional entry point for wato.world featuring the Genesis Hero Banner, 3D FlipBook of The World White Book, and protocol summaries of Mercy Logic, Goldconomics, and World DAO governance.`,
+        authority: `OT for DaM & World DAO`,
+        standard: `Goldconomics / Mercy Logic`,
+        split: `99% WDT / 1% OT for DaM`,
+        status: `Core Gateway Spec`
+      },
+      'the-world-white-book.html': {
+        category: `Core Protocol // Supreme Constitution`,
+        route: `the-world-white-book.html`,
+        title: `The World White Book (Volume I: The Genesis Edition)`,
+        desc: `The open-source Economic Constitution and 197-page technical-legal blueprint of WATO. Codifies Mercy Logic, Goldconomics, the 99/1 SGF Split, WAC/WAP dual-asset mechanics, and the Sovereign Honor Roll under CC BY-NC-SA 4.0.`,
+        authority: `World DAO & WWC`,
+        standard: `1 WAC = 1g 24k Gold`,
+        split: `99% WDT / 1% OT for DaM`,
+        status: `Verified Constitutional Spec`
+      },
+      'whitepaper.html': {
+        category: `Technical Monograph // Executive Digest`,
+        route: `whitepaper.html`,
+        title: `WATO Executive Whitepaper`,
+        desc: `Condensed technical-economic specification detailing the structural shift from debt-based Fiatconomics to physical gold-anchored Goldconomics and the Keynesian Bancor modernization.`,
+        authority: `Sovereign Architect SAN T.`,
+        standard: `1 WAC = 100 Banc (Bancor)`,
+        split: `70/30 Institutional/Public WAP`,
+        status: `Genesis Release Ready`
+      },
+      'technical-roadmap.html': {
+        category: `Deployment Matrix // 4-Phase Execution`,
+        route: `technical-roadmap.html`,
+        title: `WATO 12-Month Technical Roadmap`,
+        desc: `Phased architectural execution spanning Phase 1 (Genesis Architecture & Core Security), Phase 2 (Incentivized Testnet, WATO Scan, WNW & W3+ PoC Engine), Phase 3 (SOFORA Vaults & Sovereign DEX), and Phase 4 (Mainnet Genesis & SGEA Yield).`,
+        authority: `OT for DaM Engineering`,
+        standard: `EVM + Chainlink DON + ZKP`,
+        split: `SGEA 35 / 30 / 20 / 15%`,
+        status: `Genesis Mainnet Target`
+      },
+      'wac-and-wacconomics.html': {
+        category: `Page 03 // Sovereign Clearing Currency`,
+        route: `wac-and-wacconomics.html`,
+        title: `WAC & WACconomics Architecture`,
+        desc: `World Aid Currency (WAC) is pegged 1:1 to 1 gram of 24k physical gold (1 WAC = 100 Bancor) via Chainlink DONs. Restricted from external CEX speculation to shield sovereign cross-border trade from flash-loan attacks.`,
+        authority: `Equinox DAO & WME`,
+        standard: `1 WAC = 1g Fine Gold`,
+        split: `0.1% Mint / 1% Tx Ratio`,
+        status: `Internal DEX Exclusive`
+      },
+      'wap-and-wapconomics.html': {
+        category: `Page 04 // Universal Utility Asset`,
+        route: `wap-and-wapconomics.html`,
+        title: `WAP & WAPconomics (WorldAid PAQET)`,
+        desc: `Hard-capped at 1,000,000,000 WAP (1 WAP = 100 Peace). Serves as the cryptographic Sovereign Key for nation-states to unlock non-dilutive WAC liquidity grants and powers the 70/30 citizen wealth redistribution loop.`,
+        authority: `World DAO & Citizens`,
+        standard: `1B Hard Cap (100 Peace)`,
+        split: `70% State / 30% Public Pool`,
+        status: `Liquid Civic Utility Asset`
+      },
+      'world-dao.html': {
+        category: `Page 06 // Civic Consensus Engine`,
+        route: `world-dao.html`,
+        title: `World DAO Governance & Quadratic Voting`,
+        desc: `Decentralized governance engine exercising 100% authority over the untouchable World DAO Treasury (WDT). Voting requires a 3+ WAP Governance Passport and uses Quadratic Voting (Voting Power = √Tokens) with Zero-Knowledge Proof privacy.`,
+        authority: `3+ WAP Passport Holders`,
+        standard: `ZK-Proof Quadratic Voting`,
+        split: `100% Community Control`,
+        status: `Zero Admin Backdoors`
+      },
+      'world-white-committee.html': {
+        category: `Page 00 // Supreme Executive Assembly`,
+        route: `world-white-committee.html`,
+        title: `The World White Committee (WWC)`,
+        desc: `Supreme inter-governmental executive body establishing the Tri-Pillar Ministerial bridge between sovereign nation-states and World DAO under the immutable principle of Absolute Sovereign Equality (1 Nation = 1 Equal Vote).`,
+        authority: `Member Nation States`,
+        standard: `1 Nation = 1 Equal Vote`,
+        split: `Bicameral DAO Synergy`,
+        status: `Inter-Governmental Statute`
+      },
+      'sovereign-genesis-fund.html': {
+        category: `Page 02 // Programmatic Integrity`,
+        route: `sovereign-genesis-fund.html`,
+        title: `Sovereign Genesis Fund (99/1 Doctrine)`,
+        desc: `Enforced programmatically by the immutable USDTSplitterContract: 99% of every contribution enters the untouchable World DAO Treasury (WDT) for civic grants and gold reserves, while 1% sustains OT for DaM operations and audits.`,
+        authority: `USDTSplitterContract`,
+        standard: `Immutable On-Chain Split`,
+        split: `99% WDT / 1% OT for DaM`,
+        status: `Code-Enforced Integrity`
+      },
+      'the-7-letters.html': {
+        category: `Gold Letters // Global Communiqués`,
+        route: `the-7-letters.html`,
+        title: `The 7 Diplomatic Letters to Global Institutions`,
+        desc: `Official diplomatic communiqués summoning legacy financial and geopolitical blocs—including the IMF, World Bank Group, US Government, EU, and BRICS Coalition—to enroll in GO for GORGE and adopt WATO's neutral Noah's Ark sanctuary.`,
+        authority: `Office of SAN T.`,
+        standard: `On-Chain Soulbound Record`,
+        split: `Zero-Debt Aid Doctrine`,
+        status: `Published Diplomatic Archive`
+      },
+      'the-3-letters.html': {
+        category: `Gold Letters // Keynesian Legacy`,
+        route: `the-3-letters.html`,
+        title: `The 3 Letters on Keynesian Bancor Fulfillment`,
+        desc: `Formal diplomatic dispatches addressed to Keynes-Gesellschaft e.V. (Germany), the Post-Keynesian Economics Society (UK), and The Keynes Archive at King's College, Cambridge on fulfilling Keynes' unfinished 1944 Bancor architecture.`,
+        authority: `OT for DaM & SAN T.`,
+        standard: `1944 Bancor Modernization`,
+        split: `Ref: WATO/DIP/2026/01–03`,
+        status: `Hybrid Courier & Digital`
+      },
+      'open-letter-to-wgc.html': {
+        category: `Gold Letters // Reserve Alignment`,
+        route: `open-letter-to-wgc.html`,
+        title: `Open Letter to the World Gold Council (WGC)`,
+        desc: `Institutional alignment dispatch detailing how WATO integrates World Gold Council empirical reserve benchmarks with Proof-of-Asset Mapping (PoAM) and Chainlink DONs to validate 1 WAC = 1g 24k fine gold.`,
+        authority: `WATO Reserve Council`,
+        standard: `24k Physical Gold Audit`,
+        split: `PoAM + Chainlink DON`,
+        status: `Empirical Benchmark Aligned`
+      },
+      'sovereign-banking.html': {
+        category: `Page 09 // Decoupled Banking`,
+        route: `sovereign-banking.html`,
+        title: `Sovereign Banking (SOB) & SOFORA Vaults`,
+        desc: `Sovereign Operational Banks (SOB) manage domestic fiat-to-WAC/WAP liquidity pools while Sovereign Foreign Reserve Accounts (SOFORA) lock national reserves behind a 5-Key Cryptographic Multi-Sig with absolute Asset Seizure Immunity.`,
+        authority: `5-Key State Multi-Sig`,
+        standard: `Sanction-Proof Settlement`,
+        split: `Automated Micro-Tax Capture`,
+        status: `Seizure-Immune Architecture`
+      },
+      'monetary-system.html': {
+        category: `Page 08 // Macroeconomic Paradigm`,
+        route: `monetary-system.html`,
+        title: `Goldconomics vs. Fiatconomics Monetary System`,
+        desc: `Comparative architecture demonstrating how WATO's Sovereign Resilience Index (SRI) replaces Nominal GDP and swaps interest-bearing fiat debt traps for non-dilutive gold-anchored liquidity.`,
+        authority: `WATO Monetary Council`,
+        standard: `SRI & EPI Algorithms`,
+        split: `Zero-Interest Mercy Logic`,
+        status: `Macroeconomic Constitution`
+      },
+      'ot-for-dam.html': {
+        category: `Page 07 // Core Engineering Trust`,
+        route: `ot-for-dam.html`,
+        title: `Organizing Team for Development & Maintenance (OT for DaM)`,
+        desc: `Core R&D and architectural trust led by Sovereign Architect SAN T. Operating strictly under a 1% operational allowance and 0.5% SGEA IP royalty separation, with zero custody over the 99% World DAO Treasury.`,
+        authority: `Led by SAN T.`,
+        standard: `Reversible Anonymity Spec`,
+        split: `1% OpEx / 0% WDT Custody`,
+        status: `Active Engineering Trust`
+      },
+      'team-15.html': {
+        category: `Page 10 // National Delegation Statute`,
+        route: `team-15.html`,
+        title: `Team 15 National Country Delegation Assembly`,
+        desc: `Codified 15-member executive governance body operating out of each nation's capital city John Maynard Keynes Building, enforcing citizenship, gender parity, pluralistic inclusivity, and civic coordination with local World DAO Members.`,
+        authority: `Keynes Sovereign Hubs`,
+        standard: `15 Executive Portfolios`,
+        split: `Non-Partisan Civic Balance`,
+        status: `National Delegation Statute`
+      },
+      'sgea.html': {
+        category: `Page 12 // Endowment Redistribution`,
+        route: `sgea.html`,
+        title: `SGEA Multi-Asset Commission Engine`,
+        desc: `Sovereign Global Endowment Allocation (SGEA_WAC.sol & SGEA_WAP.sol) programmatically streams systemic transaction commissions: 75% to WATO Active Countries, 10% to World DAO Members, and 3% to W3+ Soldiers across Diamond (35%), Golden (30%), Silver (20%), and Bronze (15%) Honor Pages.`,
+        authority: `SGEA Immutable Contracts`,
+        standard: `Real-Time Fee Streaming`,
+        split: `75% Countries / 10% DAO / 3% W3+`,
+        status: `Reentrancy-Protected`
+      },
+      'w3-soldiers.html': {
+        category: `Page 01 // Technical & Media Vanguard`,
+        route: `w3-soldiers.html`,
+        title: `W3+ Soldiers Vanguard & Proof-of-Competence`,
+        desc: `Decentralized coalition of smart contract auditors, legal scholars, macroeconomists, and creators onboarded via Zero-Knowledge Identity (ZK-ID) and Proof-of-Competence (PoC) with Gas-Fee Protection Exemptions and anti-bot slashing.`,
+        authority: `World DAO Audit Engine`,
+        standard: `ZK-ID + 48/24h PoC Rule`,
+        split: `3 WAP Grant + 3% SGEA Share`,
+        status: `Permissionless Onboarding`
+      },
+      'contribute.html': {
+        category: `Vault Gateway // Sovereign Support`,
+        route: `contribute.html`,
+        title: `Vault Contribution Portal & Wallet Integration`,
+        desc: `Direct non-security public-good contribution portal routing 99% into the WDT multi-sig vault and 1% to OT for DaM, governed by the Sovereign Cryptographic Duress Disclaimer and Code-is-Law fail-safes.`,
+        authority: `World Native Wallet (WNW)`,
+        standard: `1+ USDT Non-Loss SSR`,
+        split: `99% WDT / 1% OT for DaM`,
+        status: `Voluntary Public Good`
+      },
+      'community-supporters.html': {
+        category: `Civic Registry // Genesis Backers`,
+        route: `community-supporters.html`,
+        title: `Early & Community Supporters Registry`,
+        desc: `Genesis Supporters registration portal ($50,000 USD cap notice) integrated with the Sovereign Solidarity Registry (SSR), awarding 1 WAP (100 Peace) + National Solidarity Points (NSP) and WAC daily engagement tracking.`,
+        authority: `SSR Smart Contract`,
+        standard: `$50,000 Cap / 1+ USDT Entry`,
+        split: `1 WAP + NSP Attribution`,
+        status: `Genesis Supporters Open`
+      },
+      'ecosystem-supporters.html': {
+        category: `Page 13 // CEX, DEX & Audit Matrix`,
+        route: `ecosystem-supporters.html`,
+        title: `Ecosystem Supporters, CEX/DEX & Security Audit Partners`,
+        desc: `Master matrix of 24 recognized Web3 grant protocols (Gitcoin, Octant, Optimism RetroPGF, Ethereum ESP, Chainlink BUILD), CEX/DEX launch partners (Binance, KuCoin, Bybit, Bitget, OKX, Uniswap, Curve, Balancer), and Tier-1 auditors (OpenZeppelin, CertiK, Hacken, Quantstamp).`,
+        authority: `wato.world/backers & Supporters`,
+        standard: `24 Strategic Partners`,
+        split: `Honor Roll: 35/30/20/15%`,
+        status: `Inaugural WAP Priority`
+      },
+      'pitch-deck.html': {
+        category: `Institutional Briefing // Executive Deck`,
+        route: `pitch-deck.html`,
+        title: `WATO Sovereign Institutional Pitch Deck`,
+        desc: `High-level strategic presentation for central banks, Web3 ecosystem foundations, and humanitarian agencies summarizing the transition from unipolar fiat volatility to gold-anchored sovereign liquidity.`,
+        authority: `WATO Diplomatic Desk`,
+        standard: `CC BY-NC-SA 4.0`,
+        split: `Non-Dilutive Grant Model`,
+        status: `Investor & State Ready`
+      },
+      'privacy-policy.html': {
+        category: `Legal & Cryptographic Notice // ZK-ID`,
+        route: `privacy-policy.html`,
+        title: `WATO Zero-Knowledge Privacy Policy`,
+        desc: `Codifies WATO's strict rejection of invasive centralized KYC for grassroots creators via Zero-Knowledge Identity (ZK-ID), alongside the Financial & Legal Disclaimer establishing contributions as non-security public-good donations.`,
+        authority: `World Digital Supreme Court`,
+        standard: `ZK-ID Privacy Shield`,
+        split: `Zero Data Monetization`,
+        status: `Enforced Across Portal`
+      },
+      'contact-us.html': {
+        category: `Diplomatic Gateway // State & Media Desk`,
+        route: `contact-us.html`,
+        title: `Diplomatic Contact & State Delegation Desk`,
+        desc: `Official institutional intake gateway for sovereign delegations, central bank governors, Web3 grant foundations, and security audit partners coordinating with OT for DaM and Team 15.`,
+        authority: `WATO Diplomatic Secretariat`,
+        standard: `Tally.so & Courier Protocol`,
+        split: `Sovereign Open-Door Decree`,
+        status: `Active Communications`
+      },
+      'account.wato.world': {
+        category: `Portal Redirect // Authenticated Workspace`,
+        route: `account.wato.world`,
+        title: `WATO Account & Governance Passport Portal`,
+        desc: `Dedicated subdomain gateway connecting verified citizens, W3+ Soldiers, and National Delegation delegates to their World Native Wallet (WNW), 3+ WAP Governance Passport, and National Solidarity Points (NSP) dashboard.`,
+        authority: `WATO Identity & WNW`,
+        standard: `3+ WAP Governance Threshold`,
+        split: `Sovereign Smiles & NSP Sync`,
+        status: `Dedicated Subdomain Portal`
+      },
+      'social-x': {
+        category: `Social Channel // X (Twitter)`,
+        route: `href="#" (X / Twitter Placeholder)`,
+        title: `WATO Official X (Twitter) Broadcast Channel`,
+        desc: `Ready-to-bind placeholder link (href="#") for WATO's primary public communiqué feed—amplifying W3+ Soldiers dispatches, 48/24h PoC verification threads, and sovereign adoption announcements.`,
+        authority: `W3+ Soldiers PR Vanguard`,
+        standard: `48h Post / 24h Share Rule`,
+        split: `Public Goods Outreach`,
+        status: `Placeholder Ready for Link`
+      },
+      'social-telegram': {
+        category: `Social Channel // Telegram`,
+        route: `href="#" (Telegram Placeholder)`,
+        title: `WATO Global Telegram Community & Alerts`,
+        desc: `Ready-to-bind placeholder link (href="#") for real-time World DAO governance proposals, SGF contribution milestones, and multi-lingual citizen coordination across participating nations.`,
+        authority: `World DAO Community`,
+        standard: `Multi-Lingual Coordination`,
+        split: `ZK-ID Safe Channels`,
+        status: `Placeholder Ready for Link`
+      },
+      'social-discord': {
+        category: `Social Channel // Discord`,
+        route: `href="#" (Discord Placeholder)`,
+        title: `WATO Developer & W3+ Soldiers Discord`,
+        desc: `Ready-to-bind placeholder link (href="#") housing smart contract review channels, OT for DaM testnet RPC node support, and Proof-of-Competence onboarding guilds.`,
+        authority: `OT for DaM & Golden Page`,
+        standard: `Open-Source Solidity Guilds`,
+        split: `Bug Bounty & Testnet Ops`,
+        status: `Placeholder Ready for Link`
+      },
+      'social-youtube': {
+        category: `Social Channel // YouTube`,
+        route: `href="#" (YouTube Placeholder)`,
+        title: `WATO Official YouTube Diplomatic Briefings`,
+        desc: `Ready-to-bind placeholder link (href="#") for Sovereign Smiles documentary showcases, Goldconomics visual explainers, and multilingual World White Book video chapters.`,
+        authority: `Silver Page Media Anchors`,
+        standard: `Global Civic Education`,
+        split: `Multi-Language Subtitles`,
+        status: `Placeholder Ready for Link`
+      },
+      'social-github': {
+        category: `Social Channel // GitHub`,
+        route: `href="#" (GitHub Placeholder)`,
+        title: `WATO Open-Source Smart Contract Repository`,
+        desc: `Ready-to-bind placeholder link (href="#") publishing the auditable source code for USDTSplitterContract (99/1), WAC_BANCOR_Swap.sol, SGEA_WAC.sol, SGEA_WAP.sol, and World Blockchain nodes under CC BY-NC-SA 4.0.`,
+        authority: `OT for DaM Core Devs`,
+        standard: `CC BY-NC-SA 4.0 Open Source`,
+        split: `Formal Verification Ready`,
+        status: `Placeholder Ready for Link`
+      },
+      'badge-sgf': {
+        category: `Web3 Security Badge // Verified`,
+        route: `USDTSplitterContract // 99/1 Doctrine`,
+        title: `99/1 SGF Untouchable Treasury Verified`,
+        desc: `Programmatic split enforced at the smart contract layer: 99.0% of all SGF inflows route directly into the untouchable World DAO Treasury (WDT) controlled exclusively by 3+ WAP Governance Passport voters, with zero developer admin keys or backdoors.`,
+        authority: `World DAO Governance`,
+        standard: `Zero Admin Override Keys`,
+        split: `99% WDT / 1% OT for DaM`,
+        status: `Immutable Code Verification`
+      },
+      'badge-sofora': {
+        category: `Web3 Security Badge // Sovereign Shield`,
+        route: `SOFORA // 5-Key Multi-Sig Vault`,
+        title: `SOFORA Asset Seizure Immunity`,
+        desc: `Sovereign Foreign Reserve Accounts (SOFORA) lock national 24k gold-backed reserves behind a 5-Key Cryptographic Multi-Signature (Head of State, Finance Minister, Foreign Minister, Central Bank Governor, World DAO Representative)—immune to unilateral sanctions or freezes.`,
+        authority: `5-Key State Consensus`,
+        standard: `Sanction-Proof Custody`,
+        split: `100% Sovereign Immunity`,
+        status: `Cryptographically Locked`
+      },
+      'badge-audit': {
+        category: `Web3 Security Badge // Tier-1 Audits`,
+        route: `OpenZeppelin · CertiK · Hacken · Quantstamp`,
+        title: `EVM & ZK-Proof Security Audited`,
+        desc: `Multi-tier security pipeline combining OpenZeppelin static analysis & formal verification, CertiK Skynet continuous scoring, Hacken bug bounties, Quantstamp bridge audits, Chainlink DON (0.5% TWAP deviation) anti-arbitrage guardrails, and ZK-Snark voter privacy.`,
+        authority: `Tier-1 Security Partners`,
+        standard: `Reentrancy & Flash-Loan Safe`,
+        split: `3-Tier Anti-Arbitrage Defense`,
+        status: `Audited Architecture`
+      },
+      'badge-mainnet': {
+        category: `Web3 Network Indicator // Roadmap`,
+        route: `Genesis Mainnet Target // Sept 2026`,
+        title: `Genesis Mainnet Target Status Indicator`,
+        desc: `Tracks WATO's 12-Month 4-Phase Technical Roadmap from Genesis smart contract verification and incentivized testnet (WATO Scan & World Native Wallet) toward full World Blockchain Mainnet Genesis, SOFORA onboarding, and live SGEA yield streaming.`,
+        authority: `OT for DaM Network Ops`,
+        standard: `4-Phase 12-Month Rollout`,
+        split: `Testnet -> Mainnet Genesis`,
+        status: `Target: Genesis Edition`
+      }
+    };
+
+    let currentSelectedKey = 'the-world-white-book.html';
+
+    function selectItem(evt, key) {
+      if (evt) evt.preventDefault();
+      const data = ROUTE_DOSSIERS[key];
+      if (!data) return;
+
+      currentSelectedKey = key;
+
+      const catEl = document.getElementById('insp-category');
+      const routeEl = document.getElementById('insp-route');
+      const titleEl = document.getElementById('insp-title');
+      const descEl = document.getElementById('insp-desc');
+      const authEl = document.getElementById('insp-authority');
+      const stdEl = document.getElementById('insp-standard');
+      const splitEl = document.getElementById('insp-split');
+      const statusEl = document.getElementById('insp-status');
+      const feedbackEl = document.getElementById('copy-feedback');
+
+      if (catEl) catEl.textContent = data.category;
+      if (routeEl) routeEl.textContent = data.route;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (authEl) authEl.textContent = data.authority;
+      if (stdEl) stdEl.textContent = data.standard;
+      if (splitEl) splitEl.textContent = data.split;
+      if (statusEl) statusEl.textContent = data.status;
+      if (feedbackEl) feedbackEl.textContent = ``;
+
+      const allInteractive = document.querySelectorAll('[data-route]');
+      allInteractive.forEach((node) => {
+        const isMatch = node.getAttribute('data-route') === key;
+        node.classList.toggle('is-active', isMatch);
+        if (node.classList.contains('web3-badge-btn')) {
+          node.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        }
+      });
+    }
+
+    function resetInspector() {
+      selectItem(null, 'the-world-white-book.html');
+    }
+
+    function copySelectedRoute() {
+      const data = ROUTE_DOSSIERS[currentSelectedKey];
+      const feedbackEl = document.getElementById('copy-feedback');
+      if (!data || !feedbackEl) return;
+
+      const valueToCopy = data.route;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(valueToCopy).then(() => {
+          feedbackEl.textContent = `Copied "${valueToCopy}" to clipboard.`;
+        }).catch(() => {
+          feedbackEl.textContent = `Target path ready: ${valueToCopy}`;
+        });
+      } else {
+        feedbackEl.textContent = `Target path ready: ${valueToCopy}`;
+      }
+    }
+
+    function setViewportMode(mode) {
+      const stage = document.getElementById('footer-stage');
+      if (stage) {
+        stage.setAttribute('data-viewport', mode);
+      }
+
+      const modes = ['desktop', 'tablet', 'mobile'];
+      modes.forEach((m) => {
+        const btn = document.getElementById('vp-' + m);
+        if (btn) {
+          btn.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
+        }
+      });
+    }
+
+    function filterFooterLinks(rawQuery) {
+      const query = String(rawQuery || '').trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-filter-btn');
+      if (clearBtn) {
+        clearBtn.hidden = query.length === 0;
+      }
+
+      const linkNodes = document.querySelectorAll('.footer-nav-link, .letter-pill, .dual-link-item, .portal-cta-link');
+      linkNodes.forEach((node) => {
+        if (!query) {
+          node.classList.remove('is-dimmed', 'is-match');
+          return;
+        }
+        const route = (node.getAttribute('data-route') || '').toLowerCase();
+        const text = (node.textContent || '').toLowerCase();
+        const dossier = ROUTE_DOSSIERS[node.getAttribute('data-route')];
+        const desc = dossier ? `${dossier.title} ${dossier.desc}`.toLowerCase() : ``;
+
+        const matches = route.includes(query) || text.includes(query) || desc.includes(query);
+        node.classList.toggle('is-match', matches);
+        node.classList.toggle('is-dimmed', !matches);
+      });
+    }
+
+    function clearFooterFilter() {
+      const input = document.getElementById('route-filter');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      filterFooterLinks('');
+    }
+  </script>
+</body>
+</html>

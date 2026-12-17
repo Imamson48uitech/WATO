@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The 3 Gold Letters — WATO Sovereign Diplomatic Treaties</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Web3 obsidian-midnight steps anchored to #0b0f19 */
+      --background: #0b0f19;
+      --surface-container-low: #0f1524;
+      --surface-container: #131b2e;
+      --surface-container-high: #19243d;
+      --glass-surface: rgba(19, 27, 46, 0.72);
+      --glass-surface-strong: rgba(15, 21, 36, 0.88);
+      --glass-elevated: rgba(25, 36, 61, 0.78);
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+      --on-paper: #171c28;
+      --on-paper-muted: #465066;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #22304d;
+      --outline-gold: rgba(229, 184, 75, 0.28);
+      --outline-gold-strong: rgba(229, 184, 75, 0.56);
+      --outline-cyan: rgba(56, 189, 248, 0.3);
+
+      /* Accents: Sovereign Gold & Web3 Cyan */
+      --primary: #e5b84b;
+      --primary-bright: #f5d37e;
+      --on-primary: #0b0f19;
+      --primary-container: #2a2417;
+      --on-primary-container: #f7e3b0;
+      --secondary: #687a99;
+      --tertiary: #38bdf8;
+      --tertiary-soft: #7dd3fc;
+      --on-tertiary: #07131d;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #34d399;
+      --warning: #fbbf24;
+      --focus: #e5b84b;
+
+      /* Paper modes for FlipBook Manuscript */
+      --paper-bond: #f5f0e4;
+      --paper-bond-edge: #e2d8c0;
+      --paper-bond-border: #cbbd9b;
+      --paper-obsidian: #0f1626;
+      --paper-obsidian-edge: #1a243d;
+      --paper-obsidian-border: rgba(229, 184, 75, 0.32);
+
+      /* Data series */
+      --data-1: #e5b84b;
+      --data-2: #38bdf8;
+      --data-3: #34d399;
+      --data-4: #a78bfa;
+      --data-5: #f472b6;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.9vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-xl: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --hairline-gold: 1px solid var(--outline-gold);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.06);
+      --glass-shadow: 0 20px 50px rgba(3, 6, 15, 0.55), inset 0 1px 0 rgba(242, 236, 225, 0.07);
+      --book-shadow: 0 28px 65px rgba(2, 5, 14, 0.75), 0 0 0 1px rgba(229, 184, 75, 0.22);
+      --ambient-mesh:
+        radial-gradient(circle at 14% 8%, rgba(56, 189, 248, 0.09), transparent 38%),
+        radial-gradient(circle at 86% 14%, rgba(229, 184, 75, 0.11), transparent 42%),
+        radial-gradient(circle at 50% 62%, rgba(56, 189, 248, 0.04), transparent 52%);
+      --grid-overlay: linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      --gold-tint: rgba(229, 184, 75, 0.12);
+      --cyan-tint: rgba(56, 189, 248, 0.12);
+      --emerald-tint: rgba(52, 211, 153, 0.12);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.07em;
+      --spine-shadow: linear-gradient(90deg, rgba(11, 15, 25, 0) 0%, rgba(11, 15, 25, 0.18) 80%, rgba(11, 15, 25, 0.34) 100%);
+      --spine-shadow-right: linear-gradient(270deg, rgba(11, 15, 25, 0) 0%, rgba(11, 15, 25, 0.14) 82%, rgba(11, 15, 25, 0.28) 100%);
+      --paper-vignette: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.35), rgba(226, 216, 192, 0.25));
+      --obsidian-vignette: radial-gradient(circle at 50% 25%, rgba(229, 184, 75, 0.06), rgba(11, 15, 25, 0.35));
+      --backdrop-scrim: rgba(7, 10, 18, 0.92);
+      --print-background: #ffffff;
+      --print-foreground: #000000;
+      --paper-rule: rgba(140, 130, 109, 0.35);
+      --paper-rule-strong: rgba(140, 130, 109, 0.45);
+      --paper-ref-bg: rgba(229, 184, 75, 0.22);
+      --paper-ref-border: rgba(140, 102, 16, 0.45);
+      --paper-spine-inset: inset -18px 0 28px rgba(11, 15, 25, 0.14);
+      --paper-spine-inset-right: inset 18px 0 28px rgba(11, 15, 25, 0.14);
+      --card-gold-bg: linear-gradient(165deg, rgba(42, 36, 23, 0.45), rgba(19, 27, 46, 0.78));
+      --stage-radial: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.06), rgba(11, 15, 25, 0.96) 72%);
+      --leaf-gradient: linear-gradient(135deg, rgba(229, 184, 75, 0.24), rgba(19, 27, 46, 0.86));
+      --wato-col-tint: rgba(229, 184, 75, 0.04);
+      --badge-emerald-border: rgba(52, 211, 153, 0.35);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 520ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--ambient-mesh), var(--grid-overlay);
+      background-size: 100% 100%, 48px 48px;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .container * { min-width: 0; }
+
+    /* Dynamic Header & Footer Shell */
+    .wato-header {
+      border-bottom: var(--hairline);
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      min-height: 72px;
+      padding: var(--space-sm) 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--rounded);
+      border: var(--hairline-gold);
+      background: var(--primary-container);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      background-color: var(--gold-tint);
+    }
+
+    .nav-cta {
+      border: var(--hairline-gold);
+      background: var(--gold-tint);
+      color: var(--primary-bright);
+      font-weight: 500;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md) 0 var(--space-lg);
+      border-top: var(--hairline);
+    }
+
+    .mobile-nav-drawer.open {
+      display: flex;
+    }
+
+    /* Typography helpers */
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .deck-gold {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: var(--heading-tracking);
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    h1.hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: var(--heading-tracking);
+      margin: var(--space-xs) 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    h2.section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.22;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Glassmorphism Cards & Surfaces */
+    .glass-panel {
+      background: var(--glass-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: var(--hairline);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+    }
+
+    .glass-card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .glass-card:hover {
+      border-color: var(--outline-gold);
+      background: var(--glass-elevated);
+    }
+
+    .glass-card-gold {
+      border: var(--hairline-gold);
+      background: var(--card-gold-bg);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-bright);
+      border-color: var(--primary-bright);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--cyan-tint);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .btn-ghost:hover, .btn-ghost.active {
+      color: var(--primary);
+      border-color: var(--outline-gold-strong);
+      background: var(--gold-tint);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hero-telemetry {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--glass-surface);
+      backdrop-filter: blur(12px);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-note {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+
+    /* Section Rhythm */
+    .section-block {
+      padding: var(--space-2xl) 0;
+      border-top: var(--hairline);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* ============================================================
+       3D FLIPBOOK / PDF READER COMPONENT (the-3-letters.pdf)
+       ============================================================ */
+    .reader-shell {
+      background: var(--glass-surface-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-xl);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+    }
+
+    .reader-shell.fullscreen-mode {
+      position: fixed;
+      inset: var(--space-md);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      background: var(--backdrop-scrim);
+    }
+
+    .reader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--hairline);
+      background: var(--surface-container-low);
+    }
+
+    .reader-file-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .pdf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--gold-tint);
+      border: var(--hairline-gold);
+      color: var(--primary-bright);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .reader-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .chapter-jump-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-lg);
+      border-bottom: var(--hairline);
+      background: var(--background);
+      overflow-x: auto;
+    }
+
+    .reader-stage-wrap {
+      position: relative;
+      padding: var(--space-xl) var(--space-lg);
+      background: var(--stage-radial);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 620px;
+      overflow: hidden;
+    }
+
+    .reader-shell.fullscreen-mode .reader-stage-wrap {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .flipbook-viewport {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 2400px;
+      transition: transform var(--dur-short) var(--ease-out);
+      transform-origin: center top;
+    }
+
+    .flipbook-book {
+      position: relative;
+      width: min(100%, 960px);
+      min-height: 540px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--book-shadow);
+      transform-style: preserve-3d;
+      background: var(--surface-container-low);
+    }
+
+    .flipbook-book.single-mode {
+      width: min(100%, 540px);
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .book-page {
+      position: relative;
+      min-height: 540px;
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backface-visibility: hidden;
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .book-page.theme-bond {
+      background: var(--paper-bond);
+      background-image: var(--paper-vignette);
+      color: var(--on-paper);
+      border: 1px solid var(--paper-bond-border);
+    }
+
+    .book-page.theme-obsidian {
+      background: var(--paper-obsidian);
+      background-image: var(--obsidian-vignette);
+      color: var(--on-surface);
+      border: 1px solid var(--paper-obsidian-border);
+    }
+
+    .flipbook-book:not(.single-mode) .book-page-left {
+      border-radius: var(--rounded-lg) 0 0 var(--rounded-lg);
+      box-shadow: var(--paper-spine-inset);
+    }
+
+    .flipbook-book:not(.single-mode) .book-page-right {
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      box-shadow: var(--paper-spine-inset-right);
+    }
+
+    .flipbook-book.single-mode .book-page-right {
+      display: none;
+    }
+
+    .flipbook-book.single-mode .book-page-left {
+      border-radius: var(--rounded-lg);
+    }
+
+    /* 3D Page Turn Animation Overlay */
+    .flip-leaf-overlay {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      z-index: 10;
+      display: none;
+    }
+
+    .flip-leaf-overlay.flip-next {
+      right: 0;
+      transform-origin: left center;
+      display: block;
+      animation: flipPageNext var(--dur-long) var(--ease-in-out) forwards;
+    }
+
+    .flip-leaf-overlay.flip-prev {
+      left: 0;
+      transform-origin: right center;
+      display: block;
+      animation: flipPagePrev var(--dur-long) var(--ease-in-out) forwards;
+    }
+
+    .flip-leaf-face {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--rounded);
+      background: var(--leaf-gradient);
+      border: var(--hairline-gold);
+      box-shadow: var(--book-shadow);
+    }
+
+    @keyframes flipPageNext {
+      0% { transform: rotateY(0deg); opacity: 0.92; }
+      50% { transform: rotateY(-95deg); opacity: 0.85; }
+      100% { transform: rotateY(-180deg); opacity: 0; }
+    }
+
+    @keyframes flipPagePrev {
+      0% { transform: rotateY(0deg); opacity: 0.92; }
+      50% { transform: rotateY(95deg); opacity: 0.85; }
+      100% { transform: rotateY(180deg); opacity: 0; }
+    }
+
+    /* Manuscript Typography inside FlipBook Pages */
+    .ms-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid currentColor;
+      opacity: 0.72;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ms-body {
+      flex: 1;
+      padding: var(--space-md) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .ms-ref {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--primary-container);
+      border: var(--hairline-gold);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      align-self: flex-start;
+    }
+
+    .theme-bond .ms-ref {
+      color: var(--on-paper);
+      background: var(--paper-ref-bg);
+      border-color: var(--paper-ref-border);
+    }
+
+    .ms-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.18;
+      margin: 0;
+    }
+
+    .ms-subtitle {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      margin: 0;
+      opacity: 0.86;
+    }
+
+    .ms-text {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.56;
+      margin: 0;
+    }
+
+    .theme-bond .ms-text { color: var(--on-paper); }
+    .theme-obsidian .ms-text { color: var(--on-surface); }
+
+    .ms-quote {
+      border-left: 2px solid var(--primary);
+      padding-left: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .ms-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border: 1px solid var(--paper-rule);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+
+    .ms-signature {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--paper-rule-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .ms-sig-name {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .ms-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--paper-rule);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      opacity: 0.75;
+    }
+
+    .reader-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--hairline);
+      background: var(--surface-container-low);
+    }
+
+    .scrubber-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .scrubber-group input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    /* Treaty Dossier Grid */
+    .treaty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .treaty-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .treaty-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .badge-gold {
+      background: var(--gold-tint);
+      color: var(--primary-bright);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+
+    .badge-cyan {
+      background: var(--cyan-tint);
+      color: var(--tertiary-soft);
+      border: 1px solid var(--outline-cyan);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+
+    .badge-emerald {
+      background: var(--emerald-tint);
+      color: var(--positive);
+      border: 1px solid var(--badge-emerald-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+
+    .pill-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .pill-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      margin-top: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .pill-dot.cyan { background: var(--tertiary); }
+
+    /* Asymmetrical Architectural Breakdown Layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-layout-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .tri-pillar-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--glass-surface);
+      backdrop-filter: blur(12px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface-variant);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    td.col-wato {
+      color: var(--on-surface);
+      background: var(--wato-col-tint);
+    }
+
+    /* Interactive Reserve & Sovereignty Simulator */
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .field-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 1rem;
+    }
+
+    .sim-output-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .chart-box {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+    }
+
+    /* Honor Page Interactive Matrix */
+    .honor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .wato-footer {
+      border-top: var(--hairline);
+      background: var(--surface-container-low);
+      padding: var(--space-2xl) 0 var(--space-xl);
+      margin-top: var(--space-2xl);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Print support */
+    @media print {
+      body { background: var(--print-background); color: var(--print-foreground); }
+      #header-container, #footer-container, .reader-toolbar, .chapter-jump-bar, .reader-bottom-bar { display: none !important; }
+    }
+
+    /* Mobile & Container Adaptation */
+    @media (max-width: 900px) {
+      .hero-grid, .split-layout, .split-layout-reverse, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .flipbook-book:not(.single-mode) {
+        grid-template-columns: 1fr;
+        max-width: 540px;
+      }
+      .flipbook-book:not(.single-mode) .book-page-right {
+        display: none;
+      }
+      .flipbook-book:not(.single-mode) .book-page-left {
+        border-radius: var(--rounded-lg);
+      }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 var(--space-md); }
+      .glass-panel { padding: var(--space-lg); }
+      .reader-stage-wrap { padding: var(--space-md); min-height: 480px; }
+      .book-page { padding: var(--space-lg) var(--space-md); min-height: 460px; }
+      .hero-telemetry { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Header Placeholder -->
+  <div id="header-container"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="coord-label">
+              <i data-lucide="shield-check" aria-hidden="true" style="width:15px;height:15px;"></i>
+              WATO SOVEREIGN DIPLOMATIC ARCHIVE // VOL. I &amp; II
+            </span>
+            <h1 class="hero-title">The 3 <em>Gold Letters</em></h1>
+            <p class="lede">
+              High-level institutional treaties of Keynesian homage, historical reconciliation, and sovereign monetary integration issued by Sovereign Architect SAN T. (Sani-The-Great) to Europe&rsquo;s premier economic academies and Cambridge archives.
+            </p>
+            <div class="hero-actions">
+              <a href="#flipbook-reader" class="btn btn-primary">
+                <i data-lucide="book-open" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Read the-3-letters.pdf
+              </a>
+              <a href="#sovereign-integration" class="btn btn-secondary">
+                <i data-lucide="landmark" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Explore Treaty Architecture
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-telemetry">
+            <div class="stat-tile">
+              <div class="deck-gold">Monetary Peg</div>
+              <div class="stat-value">1 WAC = 1g</div>
+              <div class="stat-note">24k Fine Gold (100 Banc)</div>
+            </div>
+            <div class="stat-tile">
+              <div class="deck-gold">Treasury Split</div>
+              <div class="stat-value">99% / 1%</div>
+              <div class="stat-note">World DAO vs. OT for DaM</div>
+            </div>
+            <div class="stat-tile">
+              <div class="deck-gold">WAP Supply Cap</div>
+              <div class="stat-value">1.00B</div>
+              <div class="stat-note">70% Sovereign / 30% Public</div>
+            </div>
+            <div class="stat-tile">
+              <div class="deck-gold">Council Parity</div>
+              <div class="stat-value">1 : 1 Vote</div>
+              <div class="stat-note">Zero Unipolar Veto</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D FlipBook / PDF Reader -->
+    <section id="flipbook-reader" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="coord-label">INTERACTIVE 3D MANUSCRIPT READER</span>
+            <h2 class="section-title">Inspecting <em>the-3-letters.pdf</em></h2>
+            <p class="prose">
+              Turn through the ten archival pages of the Sovereign Genesis Diplomatic Release. Switch between dual-page spread and single-page reading, toggle Archival Bond Paper or Obsidian Foil, and jump directly to any communiqué.
+            </p>
+          </div>
+          <div class="badge-cyan mono-num" id="reader-status-badge">SPREAD 1 OF 5 // COVER &amp; PROTOCOL</div>
+        </div>
+
+        <div class="reader-shell" id="reader-shell">
+          <!-- Top Toolbar -->
+          <div class="reader-toolbar">
+            <div class="reader-file-meta">
+              <span class="pdf-badge">
+                <i data-lucide="file-text" aria-hidden="true" style="width:14px;height:14px;"></i>
+                the-3-letters.pdf
+              </span>
+              <span class="coord-label" id="page-counter-label">PAGES 1&ndash;2 / 10</span>
+            </div>
+
+            <div class="reader-controls">
+              <button type="button" class="btn btn-ghost active" id="btn-theme-bond" onclick="setPaperTheme('bond')">
+                Archival Bond
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-theme-obsidian" onclick="setPaperTheme('obsidian')">
+                Obsidian Foil
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-view-mode" onclick="toggleViewMode()">
+                <i data-lucide="columns-2" aria-hidden="true" style="width:15px;height:15px;"></i>
+                <span id="view-mode-label">Spread View</span>
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="adjustZoom(-10)" aria-label="Zoom out">
+                <i data-lucide="zoom-out" aria-hidden="true" style="width:15px;height:15px;"></i>
+              </button>
+              <span class="mono-num" id="zoom-readout" style="font-size:0.8125rem;color:var(--on-surface-variant);min-width:44px;text-align:center;">100%</span>
+              <button type="button" class="btn btn-ghost" onclick="adjustZoom(10)" aria-label="Zoom in">
+                <i data-lucide="zoom-in" aria-hidden="true" style="width:15px;height:15px;"></i>
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-fullscreen" onclick="toggleFullscreen()">
+                <i data-lucide="maximize-2" aria-hidden="true" style="width:15px;height:15px;"></i>
+                <span id="fullscreen-label">Expand</span>
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="printManuscript()">
+                <i data-lucide="printer" aria-hidden="true" style="width:15px;height:15px;"></i>
+                Print
+              </button>
+            </div>
+          </div>
+
+          <!-- Chapter Quick Jump -->
+          <div class="chapter-jump-bar" role="navigation" aria-label="Manuscript chapters">
+            <button type="button" class="btn btn-ghost active" id="jump-0" onclick="goToSpread(0)">01. Cover &amp; Protocol</button>
+            <button type="button" class="btn btn-ghost" id="jump-1" onclick="goToSpread(1)">02. Letter I: Keynes-Gesellschaft (DE)</button>
+            <button type="button" class="btn btn-ghost" id="jump-2" onclick="goToSpread(2)">03. Letter II: PKES (UK)</button>
+            <button type="button" class="btn btn-ghost" id="jump-3" onclick="goToSpread(3)">04. Letter III: Cambridge Archive</button>
+            <button type="button" class="btn btn-ghost" id="jump-4" onclick="goToSpread(4)">05. Treaty Matrix &amp; Seal</button>
+          </div>
+
+          <!-- 3D FlipBook Stage -->
+          <div class="reader-stage-wrap">
+            <div class="flipbook-viewport" id="flipbook-viewport">
+              <div class="flipbook-book" id="flipbook-book">
+                <div class="book-page book-page-left theme-bond" id="page-left"></div>
+                <div class="book-page book-page-right theme-bond" id="page-right"></div>
+                <div class="flip-leaf-overlay" id="flip-leaf-overlay" aria-hidden="true">
+                  <div class="flip-leaf-face"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation & Scrubber -->
+          <div class="reader-bottom-bar">
+            <button type="button" class="btn btn-secondary" id="btn-prev-page" onclick="stepFlip(-1)">
+              <i data-lucide="chevron-left" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Previous
+            </button>
+
+            <div class="scrubber-group">
+              <label for="spread-scrubber" class="field-label" style="white-space:nowrap;">Spread</label>
+              <input type="range" id="spread-scrubber" min="0" max="4" value="0" step="1" oninput="goToSpread(parseInt(this.value, 10))">
+              <span class="mono-num" id="scrubber-readout" style="font-size:0.8125rem;color:var(--primary);min-width:48px;">1 / 5</span>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="btn-next-page" onclick="stepFlip(1)">
+              Next
+              <i data-lucide="chevron-right" aria-hidden="true" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Three Diplomatic Treaties Breakdown -->
+    <section id="treaty-dossiers" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="coord-label">INSTITUTIONAL SYNTHESIS // EUROPEAN &amp; BRITISH ACADEMIES</span>
+            <h2 class="section-title">The Three Letters of <em>Keynesian Homage</em></h2>
+            <p class="prose">
+              Complementing WATO&rsquo;s Seven Diplomatic Communiqu&eacute;s to global sovereigns and humanitarian bodies, these three targeted instruments engage the intellectual custodians of John Maynard Keynes&rsquo;s unfinished 1944 Bretton Woods legacy.
+            </p>
+          </div>
+        </div>
+
+        <div class="treaty-grid">
+          <!-- Letter I -->
+          <article class="glass-card glass-card-gold treaty-card">
+            <div>
+              <div class="treaty-meta-row">
+                <span class="badge-gold">REF: WATO/DIP/KEYNES-GES/2026/01</span>
+                <span class="coord-label">GERMANY</span>
+              </div>
+              <h3 class="card-title" style="margin-top:var(--space-md);">Letter I: Keynes-Gesellschaft e.V.</h3>
+              <p class="prose" style="font-size:0.95rem;margin-bottom:var(--space-md);">
+                <strong>Mandate:</strong> Reclaiming Keynesian Bancor Architecture through the Global Synth Bancor Protocol.
+              </p>
+              <ul class="pill-list">
+                <li><span class="pill-dot"></span><span>Clarifies that WATO&rsquo;s reactivation of Bancor is solemn intellectual restoration, never commercial appropriation.</span></li>
+                <li><span class="pill-dot"></span><span>Establishes the dual-portrait <strong>BANC (BANCOR)</strong> banknote (1 WAC = 100 Banc) featuring Keynes and SAN T.&rsquo;s signature as the <em>Long Golden Beam</em> of European-African reconciliation.</span></li>
+                <li><span class="pill-dot"></span><span>Secured by the embossed 3D Gold Arewa Knot Security Seal and invites fellows to co-certify Volumes I &amp; II.</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="jumpToReaderFromCard(1)">
+              <i data-lucide="arrow-up-right" aria-hidden="true" style="width:15px;height:15px;"></i>
+              Open Letter I in FlipBook
+            </button>
+          </article>
+
+          <!-- Letter II -->
+          <article class="glass-card treaty-card">
+            <div>
+              <div class="treaty-meta-row">
+                <span class="badge-cyan">REF: WATO/DIP/PKES-UK/2026/02</span>
+                <span class="coord-label">UNITED KINGDOM</span>
+              </div>
+              <h3 class="card-title" style="margin-top:var(--space-md);">Letter II: Post-Keynesian Economics Society</h3>
+              <p class="prose" style="font-size:0.95rem;margin-bottom:var(--space-md);">
+                <strong>Mandate:</strong> Fulfilling Britain&rsquo;s unfinished 1944 mandate and resolving the Triffin Dilemma mathematically.
+              </p>
+              <ul class="pill-list">
+                <li><span class="pill-dot cyan"></span><span>Pairs 100% gold-backed <strong>WAC</strong> (SOFORA domestic vaults) with hard-capped <strong>WAP</strong> (1B max supply) and Synthetic BANCOR.</span></li>
+                <li><span class="pill-dot cyan"></span><span>Deploys immutable 1:100 swap logic via <span class="mono-num">WAC_BANCOR_Swap.sol</span> and Chainlink Decentralized Oracle Networks (DONs).</span></li>
+                <li><span class="pill-dot cyan"></span><span>Calls PKES scholars to joint central-bank modeling on the Decoupled Sovereign Exchange (DSX).</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="jumpToReaderFromCard(2)">
+              <i data-lucide="arrow-up-right" aria-hidden="true" style="width:15px;height:15px;"></i>
+              Open Letter II in FlipBook
+            </button>
+          </article>
+
+          <!-- Letter III -->
+          <article class="glass-card treaty-card">
+            <div>
+              <div class="treaty-meta-row">
+                <span class="badge-emerald">REF: WATO/DIP/CAMBRIDGE-KEYNES/2026/03</span>
+                <span class="coord-label">CAMBRIDGE, UK</span>
+              </div>
+              <h3 class="card-title" style="margin-top:var(--space-md);">Letter III: The Keynes Archive, King&rsquo;s College</h3>
+              <p class="prose" style="font-size:0.95rem;margin-bottom:var(--space-md);">
+                <strong>Mandate:</strong> Official Archival Deposit of <em>The World White Book (Volumes I &amp; II)</em> into Cambridge vaults.
+              </p>
+              <ul class="pill-list">
+                <li><span class="pill-dot"></span><span>Records permanently that Keynes&rsquo;s 1944 vision is operationalized by an African-led alliance for financial autonomy.</span></li>
+                <li><span class="pill-dot"></span><span>Codifies <em>The Testament of the Keynesian Twin</em> under World Unity Aid (World-UAID) and Mercy Logic.</span></li>
+                <li><span class="pill-dot"></span><span>Dispatched on premium bond paper with wet signature and verifiable QR links to www.wato.world.</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="jumpToReaderFromCard(3)">
+              <i data-lucide="arrow-up-right" aria-hidden="true" style="width:15px;height:15px;"></i>
+              Open Letter III in FlipBook
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architectural Pillar I: State Sovereign Integration -->
+    <section id="sovereign-integration" class="section-block">
+      <div class="container">
+        <div class="split-layout">
+          <div>
+            <span class="coord-label">ARCHITECTURAL PILLAR I // GOVERNANCE &amp; INFRASTRUCTURE</span>
+            <h2 class="section-title">State Sovereign Integration &amp; <em>Absolute Parity</em></h2>
+            <p class="prose" style="margin-bottom:var(--space-lg);">
+              Unlike the 1944 Bretton Woods institutions that entrenched geopolitical vetoes and forced public-sector austerity, WATO is structured as a nationless, permissionless economic authority owned equally by participating nation-states and global citizens. Under the <strong>World White Committee</strong>, every state exercises strict parity: <strong>1 Nation = 1 Equal Vote</strong>.
+            </p>
+
+            <div class="glass-panel" style="padding:var(--space-lg);">
+              <div class="deck-gold" style="margin-bottom:var(--space-sm);">John Maynard Keynes Sovereign Infrastructure</div>
+              <h3 class="card-title">Capital City Hubs &amp; Sovereign Operational Banks</h3>
+              <p class="prose" style="font-size:0.95rem;margin-bottom:var(--space-md);">
+                WATO co-funds the construction of a permanent <strong>John Maynard Keynes Building</strong> in the capital city of every enrolled member nation. Staffed 100% by native indigenes, each hub anchors domestic technical autonomy without foreign oversight.
+              </p>
+              <div class="hero-telemetry">
+                <div class="stat-tile">
+                  <div class="coord-label">Mesh Resilience</div>
+                  <div class="stat-value">1,000</div>
+                  <div class="stat-note">Satellite Mesh Nodes / Capital</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="coord-label">Sovereign Summons</div>
+                  <div class="stat-value">Soulbound</div>
+                  <div class="stat-note">Dual-Signature &amp; On-Chain SBT</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tri-pillar-stack">
+            <div class="glass-card glass-card-gold">
+              <div class="treaty-meta-row" style="margin-bottom:var(--space-xs);">
+                <span class="deck-gold">DELEGATION PILLAR 01</span>
+                <span class="badge-gold">Fiscal Policy</span>
+              </div>
+              <h3 class="card-title">Minister of Finance</h3>
+              <p class="prose" style="font-size:0.95rem;">
+                Directs non-dilutive <strong>WAC Liquidity Grant</strong> integration, oversees sovereign debt repudiation and conversion under Mercy Logic, and administers Automated Fiscal Capture via the GO for GORGE protocol.
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <div class="treaty-meta-row" style="margin-bottom:var(--space-xs);">
+                <span class="deck-gold">DELEGATION PILLAR 02</span>
+                <span class="badge-cyan">Vault &amp; Reserves</span>
+              </div>
+              <h3 class="card-title">Central Bank Governor</h3>
+              <p class="prose" style="font-size:0.95rem;">
+                Governs domestic <strong>SOFORA Vaults</strong>, co-certifies <span class="mono-num">1 WAC = 1g 24k Gold</span> Proof-of-Asset Mapping (PoAM), operates the domestic Sovereign Operational Bank (SOB), and stewards WorldAid PAQET (WAP) reserves.
+              </p>
+            </div>
+
+            <div class="glass-card">
+              <div class="treaty-meta-row" style="margin-bottom:var(--space-xs);">
+                <span class="deck-gold">DELEGATION PILLAR 03</span>
+                <span class="badge-emerald">Treaties &amp; Immunity</span>
+              </div>
+              <h3 class="card-title">Minister of Foreign Affairs</h3>
+              <p class="prose" style="font-size:0.95rem;">
+                Executes cross-border <strong>Decoupled Sovereign Exchange (DSX)</strong> settlement treaties, safeguards the diplomatic immunity of capital-city mesh nodes, and enforces anti-sanctions legal defense.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architectural Pillar II: Institutional Reserve Protection -->
+    <section id="reserve-protection" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="coord-label">ARCHITECTURAL PILLAR II // GOLDCONOMICS &amp; SOFORA SANCTUARY</span>
+            <h2 class="section-title">Institutional Reserve Protection &amp; <em>Asset Seizure Immunity</em></h2>
+            <p class="prose">
+              Through the <strong>GO for GORGE</strong> (Global On/off-ramp for Government Revenue Generation) protocol and <strong>SOFORA</strong> domestic vaults, sovereign wealth is repatriated from foreign correspondent jurisdictions and mathematically immunized against sanctions, unilateral freezes, and synthetic dilution.
+            </p>
+          </div>
+        </div>
+
+        <!-- Comparison Matrix from The World White Book -->
+        <div class="table-wrap" style="margin-bottom:var(--space-xl);">
+          <table>
+            <thead>
+              <tr>
+                <th>Evaluation Dimension</th>
+                <th>Legacy Foreign Vaulting (BoE / Fed)</th>
+                <th>Paper Gold Derivatives (ETFs)</th>
+                <th>WATO Standard (SOFORA / WAC Ledger)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Physical Custody &amp; Location</strong></td>
+                <td>Stored in foreign jurisdiction; subject to host nation executive &amp; judicial decrees.</td>
+                <td>Held by commercial custodians; zero physical redemption access for sovereigns.</td>
+                <td class="col-wato"><strong>100% Domestic Sovereign Vaults:</strong> Full national custody under state Central Bank governance.</td>
+              </tr>
+              <tr>
+                <td><strong>Seizure &amp; Sanction Immunity</strong></td>
+                <td>High Risk: Vulnerable to unilateral asset freezes and geopolitical blockades.</td>
+                <td>Moderate Risk: Subject to regulatory freezes and court subpoenas.</td>
+                <td class="col-wato"><strong>Absolute Immunity:</strong> Protected on-chain via Zero-Knowledge Proofs and the 5-Key Multi-Sig Covenant.</td>
+              </tr>
+              <tr>
+                <td><strong>Auditability &amp; Valuation</strong></td>
+                <td>Opaque periodic physical audits subject to diplomatic delays.</td>
+                <td>Centralized corporate audit reports without real-time reserve proof.</td>
+                <td class="col-wato"><strong>Total Ledger Transparency:</strong> Real-time on-chain PoAM verified by multi-source Chainlink DONs.</td>
+              </tr>
+              <tr>
+                <td><strong>Economic Sovereignty Metric</strong></td>
+                <td>Nominal debt-based GDP rewarding credit inflation over tangible wealth.</td>
+                <td>Exposed to paper-gold short selling and market price manipulation.</td>
+                <td class="col-wato"><strong>Sovereign Resilience Index (SRI):</strong> Audits physical gold, critical minerals, and non-debt liquidity.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Reserve & Mercy Logic Liquidity Simulator -->
+        <div class="glass-panel">
+          <div class="section-header" style="margin-bottom:var(--space-lg);">
+            <div>
+              <span class="deck-gold">INTERACTIVE PROTOCOL MODELER // GOLDCONOMICS &amp; 99/1 DOCTRINE</span>
+              <h3 class="card-title" style="margin-top:var(--space-xs);margin-bottom:0;">SOFORA Gold Reserve &amp; Dual-Asset Liquidity Estimator</h3>
+            </div>
+            <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost" onclick="loadReservePreset(5000)">5 Metric Tons</button>
+              <button type="button" class="btn btn-ghost" onclick="loadReservePreset(25000)">25 Metric Tons</button>
+              <button type="button" class="btn btn-ghost" onclick="loadReservePreset(100000)">100 Metric Tons</button>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <div class="field-group">
+              <label for="gold-kg-slider" class="field-label">Domestic SOFORA Gold Reserve (Kilograms)</label>
+              <input type="range" id="gold-kg-slider" min="100" max="200000" step="100" value="25000" oninput="syncGoldFromSlider(this.value)">
+            </div>
+            <div class="field-group">
+              <label for="gold-kg-input" class="field-label">Exact Kilograms (24k Fine Gold)</label>
+              <input type="number" id="gold-kg-input" class="field-input" min="100" max="5000000" step="100" value="25000" oninput="syncGoldFromNumber(this.value)">
+            </div>
+            <div class="field-group">
+              <label for="wap-grant-input" class="field-label">Modeled WAP Sovereign Allocation (Tokens)</label>
+              <input type="number" id="wap-grant-input" class="field-input" min="1000" max="700000000" step="10000" value="10000000" oninput="updateReserveModel()">
+            </div>
+          </div>
+
+          <div class="sim-output-grid">
+            <div class="stat-tile">
+              <div class="coord-label">WAC Reserve Issuance</div>
+              <div class="stat-value" id="out-wac">25,000,000</div>
+              <div class="stat-note">1 WAC = 1g 24k Gold</div>
+            </div>
+            <div class="stat-tile">
+              <div class="coord-label">BANC Retail Clearing</div>
+              <div class="stat-value" id="out-banc">2,500,000,000</div>
+              <div class="stat-note">100 Banc per WAC</div>
+            </div>
+            <div class="stat-tile">
+              <div class="coord-label">SGF 99% DAO Treasury</div>
+              <div class="stat-value" id="out-wdt">24,750,000</div>
+              <div class="stat-note">1% OT for DaM: <span id="out-ot">250,000</span> WAC</div>
+            </div>
+            <div class="stat-tile">
+              <div class="coord-label">70/30 WAP Loop</div>
+              <div class="stat-value" id="out-wap-sov">7,000,000</div>
+              <div class="stat-note">Public SSR 30%: <span id="out-wap-pub">3,000,000</span> WAP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architectural Pillar III: Global Trade Settlement Treaties -->
+    <section id="settlement-treaties" class="section-block">
+      <div class="container">
+        <div class="split-layout-reverse">
+          <div class="glass-panel">
+            <span class="deck-gold">SGEA SMART CONTRACT MATRIX // PROGRAMMATIC YIELD</span>
+            <h3 class="card-title" style="margin-top:var(--space-xs);">Sovereign Global Endowment Allocation (SGEA)</h3>
+            <p class="prose" style="font-size:0.9375rem;margin-bottom:var(--space-md);">
+              Immutable Solidity execution (<span class="mono-num">SGEA_WAC.sol</span> &amp; <span class="mono-num">SGEA_WAP.sol</span>) routes systemic transaction commissions without administrative leakage across sovereign states, humanitarian agencies, and W3+ Vanguard tiers.
+            </p>
+            <div class="chart-box">
+              <canvas id="sgeaChart" aria-label="SGEA systemic commission allocation chart"></canvas>
+            </div>
+            <p class="coord-label" style="margin-top:var(--space-sm);color:var(--on-surface-variant);">
+              Cited allocations from Volume I SGEA Matrix (98.0% specified across core pools; 3.0% W3+ yield split 35/30/20/15 across Honor Pages).
+            </p>
+          </div>
+
+          <div>
+            <span class="coord-label">ARCHITECTURAL PILLAR III // DSX, BANCOR &amp; ENFORCEMENT</span>
+            <h2 class="section-title">Global Trade Settlement &amp; <em>Mercy Logic</em></h2>
+            <p class="prose" style="margin-bottom:var(--space-lg);">
+              WATO enforces a strict two-tiered monetary hierarchy: <strong>World Aid Currency (WAC)</strong> handles sovereign inter-bank clearing (prohibited from external speculative exchange listing), while <strong>BANCOR (BANC)</strong> serves cross-border citizen retail commerce and automated liquidity stabilization on the <strong>Decoupled Sovereign Exchange (DSX)</strong>.
+            </p>
+
+            <div class="honor-grid" style="margin-bottom:var(--space-lg);">
+              <div class="glass-card glass-card-gold">
+                <div class="deck-gold">Diamond Page &mdash; 35%</div>
+                <h3 class="card-title" style="margin-top:var(--space-xs);">Sovereign Founders</h3>
+                <p class="prose" style="font-size:0.9rem;">Heads of State, UN/IFRC Leadership, and enterprise titans safeguarding macroeconomic enrollment.</p>
+              </div>
+              <div class="glass-card">
+                <div class="deck-gold" style="color:var(--tertiary);">Golden Page &mdash; 30%</div>
+                <h3 class="card-title" style="margin-top:var(--space-xs);">Architectural Pillars</h3>
+                <p class="prose" style="font-size:0.9rem;">Core Layer-1 engineers, smart contract auditors, legal scholars, and white-hat security researchers.</p>
+              </div>
+              <div class="glass-card">
+                <div class="deck-gold">Silver Page &mdash; 20%</div>
+                <h3 class="card-title" style="margin-top:var(--space-xs);">Diplomatic Anchors</h3>
+                <p class="prose" style="font-size:0.9rem;">Central Bank Governors, Foreign Ministers, and W3+ media communicators (3 WAP qualification).</p>
+              </div>
+              <div class="glass-card">
+                <div class="deck-gold" style="color:var(--positive);">Bronze Page &mdash; 15%</div>
+                <h3 class="card-title" style="margin-top:var(--space-xs);">Civic Pioneers</h3>
+                <p class="prose" style="font-size:0.9rem;">Active global citizens enrolled via 1+ USDT non-loss Sovereign Solidarity Registry (SSR) accounts.</p>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="treaty-meta-row" style="margin-bottom:var(--space-xs);">
+                <span class="coord-label">BLOODLESS ENFORCEMENT BY CODE</span>
+                <span class="badge-cyan">WDSC // 15 ZK-JURORS</span>
+              </div>
+              <p class="prose" style="font-size:0.9375rem;">
+                Instead of kinetic coercion, treaty compliance is enforced by the <strong>World Digital Supreme Court (WDSC)</strong>—deploying 15 anonymous Zero-Knowledge-selected jurors—and programmatic collateral slashing against staked domestic SOFORA reserves, while the <strong>Circuit Breaker</strong> and anti-flash-loan guards protect swap parity.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hybrid Diplomatic Transmission & Continuity Protocol -->
+    <section id="transmission-protocol" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="coord-label">ARCHIVAL ATTESTATION &amp; CONTINUITY</span>
+            <h2 class="section-title">Hybrid Transmission &amp; <em>Reversible Anonymity</em></h2>
+          </div>
+        </div>
+
+        <div class="treaty-grid">
+          <div class="glass-card">
+            <div class="deck-gold">Channel 01 // Digital Ledger</div>
+            <h3 class="card-title" style="margin-top:var(--space-xs);">Encrypted Sovereign Issuance</h3>
+            <p class="prose" style="font-size:0.95rem;">
+              Direct encrypted PDF transmission issued exclusively from the sovereign domain (<span class="mono-num">sovereign.architect@wato.world</span> and <span class="mono-num">office@wato.world</span>) for immediate academic scrutiny and on-chain verification.
+            </p>
+          </div>
+
+          <div class="glass-card glass-card-gold">
+            <div class="deck-gold">Channel 02 // Physical Courier</div>
+            <h3 class="card-title" style="margin-top:var(--space-xs);">Archival Bond &amp; Wet Signature</h3>
+            <p class="prose" style="font-size:0.95rem;">
+              Hardcopy editions printed on official letterheaded bond paper, bearing the embossed 3D Gold Noah&rsquo;s Ark / Arewa Knot Security Seal, www.wato.world verification QR code, and wet signature of <em>Sani-The-Great</em> via DHL Express / FedEx.
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <div class="deck-gold" style="color:var(--tertiary);">Channel 03 // Satoshi Precedent</div>
+            <h3 class="card-title" style="margin-top:var(--space-xs);">Chapter X Deferral &amp; Fail-Safe</h3>
+            <p class="prose" style="font-size:0.95rem;">
+              Under the <strong>Reversible Anonymity Protocol</strong>, Chapter X is deferred to Volume II until Mainnet autonomy. Under the <strong>Sovereign Cryptographic Duress Disclaimer</strong>, no destructive command from any compromised personal handle may alter immutable World DAO code.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dynamic Footer Placeholder -->
+  <div id="footer-container"></div>
+
+  <script>
+    /* ============================================================
+       1. DYNAMIC HEADER & FOOTER HYDRATION
+       ============================================================ */
+    function renderHeader() {
+      const container = document.getElementById('header-container');
+      if (!container) return;
+      container.innerHTML = `
+        <header class="wato-header">
+          <div class="container">
+            <div class="header-inner">
+              <a href="#flipbook-reader" class="brand-lockup" aria-label="WATO The 3 Gold Letters Home">
+                <div class="brand-mark" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4" style="color:var(--primary)"></circle>
+                    <path d="M12 4.5L15.2 12L12 19.5L8.8 12L12 4.5Z" stroke="currentColor" stroke-width="1.3" style="color:var(--tertiary)"></path>
+                    <path d="M4.5 12H19.5" stroke="currentColor" stroke-width="1.2" style="color:var(--primary)"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="brand-title">WATO // The 3 Gold Letters</div>
+                  <div class="brand-sub">Sovereign Economic Constitution</div>
+                </div>
+              </a>
+
+              <nav class="nav-links" aria-label="Primary navigation">
+                <a href="#flipbook-reader" class="nav-link">3D PDF Reader</a>
+                <a href="#treaty-dossiers" class="nav-link">3 Treaties</a>
+                <a href="#sovereign-integration" class="nav-link">State Integration</a>
+                <a href="#reserve-protection" class="nav-link">SOFORA Reserves</a>
+                <a href="#settlement-treaties" class="nav-link">DSX &amp; SGEA</a>
+                <a href="#transmission-protocol" class="nav-link nav-cta">Attestation</a>
+              </nav>
+
+              <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-label="Toggle navigation menu" onclick="toggleMobileNav()">
+                <i data-lucide="menu" aria-hidden="true" style="width:20px;height:20px;"></i>
+              </button>
+            </div>
+
+            <div class="mobile-nav-drawer">
+              <a href="#flipbook-reader" class="nav-link" onclick="closeMobileNav()">3D PDF Reader</a>
+              <a href="#treaty-dossiers" class="nav-link" onclick="closeMobileNav()">The 3 Treaties</a>
+              <a href="#sovereign-integration" class="nav-link" onclick="closeMobileNav()">State Sovereign Integration</a>
+              <a href="#reserve-protection" class="nav-link" onclick="closeMobileNav()">SOFORA Reserve Protection</a>
+              <a href="#settlement-treaties" class="nav-link" onclick="closeMobileNav()">DSX Settlement &amp; SGEA</a>
+              <a href="#transmission-protocol" class="nav-link" onclick="closeMobileNav()">Hybrid Transmission</a>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function toggleMobileNav() {
+      const container = document.getElementById('header-container');
+      if (!container) return;
+      const drawer = container.querySelector('.mobile-nav-drawer');
+      const btn = container.querySelector('.mobile-menu-btn');
+      if (!drawer || !btn) return;
+      const isOpen = drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function closeMobileNav() {
+      const container = document.getElementById('header-container');
+      if (!container) return;
+      const drawer = container.querySelector('.mobile-nav-drawer');
+      const btn = container.querySelector('.mobile-menu-btn');
+      if (drawer) drawer.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function renderFooter() {
+      const container = document.getElementById('footer-container');
+      if (!container) return;
+      container.innerHTML = `
+        <footer class="wato-footer">
+          <div class="container">
+            <div class="footer-grid">
+              <div>
+                <div class="brand-title" style="margin-bottom:var(--space-xs);">World Aid and Trade Organization (WATO)</div>
+                <div class="deck-gold" style="margin-bottom:var(--space-md);">Global Currency, Saving Lives &mdash; Mercy Logic Doctrine</div>
+                <p class="prose" style="font-size:0.9rem;">
+                  Grounded in <em>The World White Book (Volume I: The Genesis Edition)</em> and the Keynesian Homage Treaties authored by Sovereign Architect SAN T. (Sani-The-Great), Leader &amp; Chief Organizer of OT for DaM.
+                </p>
+              </div>
+
+              <div>
+                <div class="coord-label" style="margin-bottom:var(--space-sm);">Sovereign Portals &amp; Verification</div>
+                <ul class="pill-list" style="font-size:0.875rem;">
+                  <li><span class="pill-dot"></span><span>Official Portal: <span class="mono-num">www.wato.world</span></span></li>
+                  <li><span class="pill-dot cyan"></span><span>Diplomatic Desk: <span class="mono-num">sovereign.architect@wato.world</span></span></li>
+                  <li><span class="pill-dot"></span><span>General Registry: <span class="mono-num">office@wato.world</span></span></li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="coord-label" style="margin-bottom:var(--space-sm);">Constitutional Safeguards</div>
+                <ul class="pill-list" style="font-size:0.875rem;">
+                  <li><span class="pill-dot cyan"></span><span>Creative Commons Open-Source License Notice (WoW Book Appendix)</span></li>
+                  <li><span class="pill-dot"></span><span>Immutable Solidity Execution: <span class="mono-num">SGEA_WAC.sol</span> &amp; <span class="mono-num">SGEA_WAP.sol</span></span></li>
+                  <li><span class="pill-dot cyan"></span><span>Sovereign Cryptographic Duress Fail-Safe Active</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="footer-bottom">
+              <span>Document ID: the-3-letters.html // Sovereign Genesis Release</span>
+              <span>Issued under the Authority of OT for DaM &amp; World DAO Consensus</span>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    /* ============================================================
+       2. 3D FLIPBOOK MANUSCRIPT DATA (10 PAGES / 5 SPREADS)
+       ============================================================ */
+    const MANUSCRIPT_PAGES = [
+      {
+        headerLeft: `THE WORLD WHITE BOOK // ARCHIVE`,
+        headerRight: `PAGE 01`,
+        html: `
+          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;height:100%;gap:var(--space-md);">
+            <span class="ms-ref" style="align-self:center;">DOCUMENT: the-3-letters.pdf</span>
+            <svg width="88" height="88" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="1.5" opacity="0.65"/>
+              <circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+              <path d="M50 14L62 50L50 86L38 50L50 14Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M14 50L50 38L86 50L50 62L14 50Z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="50" cy="50" r="8" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <h3 class="ms-title" style="font-size:1.85rem;">The Three Diplomatic Letters of Keynesian Homage</h3>
+            <p class="ms-subtitle">Fulfilling Britain&rsquo;s Unfinished 1944 Bretton Woods Legacy Through Gold-Anchored Web3 Monetary Autonomy</p>
+            <div class="ms-meta-grid" style="width:100%;text-align:left;">
+              <div><strong>ISSUING AUTHORITY</strong><br>World Aid and Trade Organization</div>
+              <div><strong>SOVEREIGN ARCHITECT</strong><br>SAN T. (Sani-The-Great)</div>
+              <div><strong>STEWARDSHIP</strong><br>OT for DaM // www.wato.world</div>
+              <div><strong>SECURITY SEAL</strong><br>3D Gold Arewa Knot &amp; Ark</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        headerLeft: `EXECUTIVE RATIONALE`,
+        headerRight: `PAGE 02`,
+        html: `
+          <span class="ms-ref">HYBRID DIPLOMATIC TRANSMISSION PROTOCOL</span>
+          <h3 class="ms-title">Intellectual Reconciliation Across Continents</h3>
+          <p class="ms-text">
+            While the Seven Letters established WATO&rsquo;s formal engagement across sovereign governments, central banks, and humanitarian agencies, these Three Gold Letters address the highest seats of global economic philosophy and archival history in Germany and the United Kingdom.
+          </p>
+          <blockquote class="ms-quote">
+            &ldquo;Where John Maynard Keynes laid the theoretical foundations of global economic equilibrium in 1944, WATO has engineered the mathematical, non-custodial, and decentralized reality to execute it.&rdquo;
+          </blockquote>
+          <p class="ms-text">
+            <strong>Transmission Channels:</strong> Issued digitally as encrypted PDFs from <span class="mono-num">sovereign.architect@wato.world</span> and dispatched physically on archival bond paper bearing the wet signature of Sani-The-Great via DHL Express and FedEx.
+          </p>
+          <div class="ms-signature">
+            <div>
+              <div class="deck-gold" style="font-size:0.7rem;">ARCHIVAL STATUS</div>
+              <div style="font-family:var(--font-label);font-size:0.75rem;">CERTIFIED GENESIS DEPOSIT</div>
+            </div>
+            <div class="ms-sig-name">Sani-The-Great</div>
+          </div>
+        `
+      },
+      {
+        headerLeft: `LETTER I // GERMANY`,
+        headerRight: `PAGE 03`,
+        html: `
+          <span class="ms-ref">REF: WATO/DIP/KEYNES-GES/2026/01</span>
+          <h3 class="ms-title">To the Executive Board, Keynes-Gesellschaft e.V.</h3>
+          <p class="ms-subtitle">Subject: Reclaiming Keynesian Bancor Architecture</p>
+          <p class="ms-text">
+            We formally notify the academic leadership of the Keynes-Gesellschaft in the Federal Republic of Germany of WATO&rsquo;s deployment of the <strong>Global Synth Bancor Protocol</strong>.
+          </p>
+          <p class="ms-text">
+            Let the historical record reflect that WATO&rsquo;s deployment of the designation &ldquo;Bancor&rdquo; is neither commercial appropriation nor intellectual infringement. It is a solemn restoration of Keynes&rsquo;s original 1944 supranational clearing unit—emancipated from unipolar geopolitical vetoes through the independent World Blockchain.
+          </p>
+          <p class="ms-text">
+            Under <strong>GOLDCONOMICS</strong>, World Aid Currency (WAC) anchors every clearing unit directly to physical 24k gold stored in domestic SOFORA vaults, preventing speculative fiat debasement.
+          </p>
+        `
+      },
+      {
+        headerLeft: `LETTER I // BANKNOTE SPEC`,
+        headerRight: `PAGE 04`,
+        html: `
+          <span class="ms-ref">THE LONG GOLDEN BEAM // BANC (BANCOR)</span>
+          <h3 class="ms-title">Dual-Representation Banknote &amp; Academic Summons</h3>
+          <p class="ms-text">
+            To bridge historical, racial, and geopolitical divides, the digital banknote of <strong>BANC (BANCOR)</strong>—the fractional subunit of WAC (1 WAC = 100 Banc)—unites two figures: the portrait of <strong>John Maynard Keynes</strong>, representing European macroeconomic intellect, and the sovereign signature of <strong>SAN T.</strong>, representing African technical sovereignty.
+          </p>
+          <div class="ms-meta-grid">
+            <div><strong>SECURITY SEAL</strong><br>3D Gold Arewa Knot Emblem</div>
+            <div><strong>EXCHANGE PARITY</strong><br>100 Banc = 1 WAC (1g Gold)</div>
+          </div>
+          <blockquote class="ms-quote">
+            &ldquo;We formally invite the Leadership and Research Fellows of the Keynes-Gesellschaft to scrutinize and co-certify The Global Synth Bancor Architecture in upcoming international symposia.&rdquo;
+          </blockquote>
+          <div class="ms-signature">
+            <span style="font-family:var(--font-label);font-size:0.75rem;">WATO/DIP/KEYNES-GES/2026/01</span>
+            <div class="ms-sig-name">Sani-The-Great</div>
+          </div>
+        `
+      },
+      {
+        headerLeft: `LETTER II // UNITED KINGDOM`,
+        headerRight: `PAGE 05`,
+        html: `
+          <span class="ms-ref">REF: WATO/DIP/PKES-UK/2026/02</span>
+          <h3 class="ms-title">To the Post-Keynesian Economics Society (PKES)</h3>
+          <p class="ms-subtitle">Subject: Fulfilling Britain&rsquo;s Unfinished 1944 Legacy</p>
+          <p class="ms-text">
+            Distinguished Scholars of the United Kingdom: The rejection of Keynes&rsquo;s International Clearing Union at Bretton Woods chained global commerce to a single national reserve currency, entrenching the <strong>Triffin Dilemma</strong> and perpetual sovereign debt crises.
+          </p>
+          <p class="ms-text">
+            WATO fulfills Britain&rsquo;s unfinished 1944 mandate by fusing Post-Keynesian multilateral liquidity theory with immutable, gold-anchored reserve protection. Sovereign nations no longer forfeit domestic monetary autonomy to access international clearing rails.
+          </p>
+          <p class="ms-text">
+            Through the <strong>GO for GORGE</strong> state gateway, domestic central banks execute local-currency-to-WAC trade without IMF structural adjustment coercion.
+          </p>
+        `
+      },
+      {
+        headerLeft: `LETTER II // TRIFFIN SOLUTION`,
+        headerRight: `PAGE 06`,
+        html: `
+          <span class="ms-ref">DUAL-TOKEN ARCHITECTURE // WAC &amp; WAP</span>
+          <h3 class="ms-title">Solving the Triffin Dilemma &amp; Anti-Arbitrage Risks</h3>
+          <p class="ms-text">
+            WATO eliminates reserve-currency instability by separating trade settlement from governance utility across two decoupled assets:
+          </p>
+          <div class="ms-meta-grid">
+            <div><strong>WAC (100% GOLD)</strong><br>1g 24k Gold in SOFORA Vaults</div>
+            <div><strong>WAP (1B HARD CAP)</strong><br>70% Sovereign / 30% Public SSR</div>
+            <div><strong>SWAP CONTRACT</strong><br>WAC_BANCOR_Swap.sol (1:100)</div>
+            <div><strong>ORACLE SECURITY</strong><br>Multi-Source Chainlink DONs</div>
+          </div>
+          <p class="ms-text">
+            Synthetic BANCOR acts as the automated liquidity stabilizer on the <strong>Decoupled Sovereign Exchange (DSX)</strong>. We extend an open invitation to PKES economists to model and verify this operational reality alongside central banks worldwide.
+          </p>
+          <div class="ms-signature">
+            <span style="font-family:var(--font-label);font-size:0.75rem;">WATO/DIP/PKES-UK/2026/02</span>
+            <div class="ms-sig-name">Sani-The-Great</div>
+          </div>
+        `
+      },
+      {
+        headerLeft: `LETTER III // CAMBRIDGE, UK`,
+        headerRight: `PAGE 07`,
+        html: `
+          <span class="ms-ref">REF: WATO/DIP/CAMBRIDGE-KEYNES/2026/03</span>
+          <h3 class="ms-title">To the Trustees &amp; Chief Archivist, The Keynes Archive</h3>
+          <p class="ms-subtitle">King&rsquo;s College, Cambridge &mdash; Official Archival Deposit &amp; Homage</p>
+          <p class="ms-text">
+            This communication constitutes an official <strong>Archival Deposit Notification</strong> recording the permanent entry of <em>The World White Book (Volumes I &amp; II)</em> into the historic vaults of King&rsquo;s College, Cambridge.
+          </p>
+          <p class="ms-text">
+            This deposit establishes an indelible institutional record: eighty-two years after Bretton Woods, John Maynard Keynes&rsquo;s multilateral clearing architecture has been resurrected and operationalized by an African-led global alliance dedicated to sovereign financial self-determination.
+          </p>
+          <p class="ms-text">
+            Bound on archival bond paper with the embossed 3D Gold Noah&rsquo;s Ark Seal, this edition enters the Cambridge record as an unencumbered intellectual homage.
+          </p>
+        `
+      },
+      {
+        headerLeft: `LETTER III // TESTAMENT`,
+        headerRight: `PAGE 08`,
+        html: `
+          <span class="ms-ref">THE TESTAMENT OF THE KEYNESIAN TWIN</span>
+          <h3 class="ms-title">Mercy Logic &amp; Irrevocable Openness</h3>
+          <blockquote class="ms-quote">
+            &ldquo;We declare our role as the Sovereign Twin Brother of John Maynard Keynes—uniting European macroeconomic philosophy and African creative sovereignty under the banner of World Unity Aid (World-UAID).&rdquo;
+          </blockquote>
+          <p class="ms-text">
+            Under the <strong>Irrevocable Transparency Decree</strong>, WATO maintains zero hidden proxies or forged registrations; our legal doors remain mathematically open to every sovereign state and regulatory board.
+          </p>
+          <p class="ms-text">
+            Until Mainnet autonomy triggers the revelation of Chapter X in Volume II, <em>The World White Book</em> remains humanity&rsquo;s open-source shield and economic constitution.
+          </p>
+          <div class="ms-signature">
+            <span style="font-family:var(--font-label);font-size:0.75rem;">CAMBRIDGE ARCHIVAL DEPOSIT</span>
+            <div class="ms-sig-name">Sani-The-Great</div>
+          </div>
+        `
+      },
+      {
+        headerLeft: `TREATY ARCHITECTURE`,
+        headerRight: `PAGE 09`,
+        html: `
+          <span class="ms-ref">SYSTEMIC COMPARISON MATRIX</span>
+          <h3 class="ms-title">State Integration, Reserves &amp; Settlement</h3>
+          <div class="ms-meta-grid" style="grid-template-columns:1fr;">
+            <div><strong>01. STATE INTEGRATION (GO for GORGE):</strong> 1 Nation = 1 Equal Vote; Tri-Pillar Cabinet Delegation (Finance, Central Bank, Foreign Affairs); Capital City John Maynard Keynes Hubs with 1,000 Mesh Nodes.</div>
+            <div><strong>02. RESERVE PROTECTION (SOFORA):</strong> Domestic gold custody; Asset Seizure Immunity via Zero-Knowledge Proofs &amp; 5-Key Multi-Sig; Sovereign Resilience Index (SRI) auditing real physical assets.</div>
+            <div><strong>03. SETTLEMENT TREATIES (DSX &amp; SGEA):</strong> Direct local-to-WAC trade pairs bypassing SWIFT; 99/1 SGF Treasury Integrity Split; automated SGEA yield routing to Active Countries, UN, IFRC &amp; W3+ Honor Pages.</div>
+          </div>
+          <p class="ms-text">
+            Enforcement operates entirely by immutable code through the <strong>World Digital Supreme Court (WDSC)</strong> and its 15 ZK-selected jurors—replacing kinetic warfare with non-violent cryptographic consensus.
+          </p>
+        `
+      },
+      {
+        headerLeft: `ATTESTATION SEAL`,
+        headerRight: `PAGE 10`,
+        html: `
+          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;height:100%;gap:var(--space-md);">
+            <span class="ms-ref" style="align-self:center;">ON-CHAIN &amp; ARCHIVAL ATTESTATION</span>
+            <svg width="76" height="76" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="68" height="68" rx="6" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="16" height="16" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="50" y="14" width="16" height="16" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="50" width="16" height="16" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M36 36H44V44H36V36ZM50 38H64M38 50V64M50 52H62V62H50V52Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <h3 class="ms-title">Verify at www.wato.world</h3>
+            <p class="ms-text" style="max-width:42ch;">
+              Protected under the Reversible Anonymity Protocol (Chapter X deferred to Volume II) and governed by immutable contracts <span class="mono-num">SGEA_WAC.sol</span> &amp; <span class="mono-num">SGEA_WAP.sol</span>.
+            </p>
+            <div class="ms-signature" style="width:100%;">
+              <span style="font-family:var(--font-label);font-size:0.75rem;">END OF MANUSCRIPT</span>
+              <div class="ms-sig-name">SAN T. // Sani-The-Great</div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    /* ============================================================
+       3. FLIPBOOK ENGINE STATE & CONTROLS
+       ============================================================ */
+    const SPREAD_LABELS = [
+      `SPREAD 1 OF 5 // COVER & PROTOCOL`,
+      `SPREAD 2 OF 5 // LETTER I: KEYNES-GESELLSCHAFT`,
+      `SPREAD 3 OF 5 // LETTER II: PKES (UK)`,
+      `SPREAD 4 OF 5 // LETTER III: CAMBRIDGE ARCHIVE`,
+      `SPREAD 5 OF 5 // TREATY MATRIX & SEAL`
+    ];
+
+    let currentSpread = 0;
+    let currentSinglePage = 0;
+    let isSingleMode = false;
+    let paperTheme = 'bond';
+    let zoomLevel = 100;
+    let flipTimer = null;
+
+    function renderFlipBook() {
+      const book = document.getElementById('flipbook-book');
+      const leftEl = document.getElementById('page-left');
+      const rightEl = document.getElementById('page-right');
+      const counterEl = document.getElementById('page-counter-label');
+      const statusBadge = document.getElementById('reader-status-badge');
+      const scrubber = document.getElementById('spread-scrubber');
+      const scrubberReadout = document.getElementById('scrubber-readout');
+      const prevBtn = document.getElementById('btn-prev-page');
+      const nextBtn = document.getElementById('btn-next-page');
+
+      if (!book || !leftEl || !rightEl) return;
+
+      const effectiveSingle = isSingleMode || window.innerWidth <= 900;
+      if (effectiveSingle) {
+        book.classList.add('single-mode');
+      } else {
+        book.classList.remove('single-mode');
+      }
+
+      leftEl.className = `book-page book-page-left theme-${paperTheme}`;
+      rightEl.className = `book-page book-page-right theme-${paperTheme}`;
+
+      if (effectiveSingle) {
+        const page = MANUSCRIPT_PAGES[currentSinglePage];
+        leftEl.innerHTML = buildPageMarkup(page);
+        if (counterEl) counterEl.textContent = `PAGE ${currentSinglePage + 1} / ${MANUSCRIPT_PAGES.length}`;
+        const spreadIndex = Math.floor(currentSinglePage / 2);
+        if (statusBadge) statusBadge.textContent = SPREAD_LABELS[spreadIndex];
+        if (scrubber) {
+          scrubber.max = String(MANUSCRIPT_PAGES.length - 1);
+          scrubber.value = String(currentSinglePage);
+        }
+        if (scrubberReadout) scrubberReadout.textContent = `${currentSinglePage + 1} / ${MANUSCRIPT_PAGES.length}`;
+        if (prevBtn) prevBtn.disabled = currentSinglePage === 0;
+        if (nextBtn) nextBtn.disabled = currentSinglePage === MANUSCRIPT_PAGES.length - 1;
+        updateChapterButtons(spreadIndex);
+      } else {
+        const leftIdx = currentSpread * 2;
+        const rightIdx = leftIdx + 1;
+        leftEl.innerHTML = buildPageMarkup(MANUSCRIPT_PAGES[leftIdx]);
+        rightEl.innerHTML = buildPageMarkup(MANUSCRIPT_PAGES[rightIdx]);
+        if (counterEl) counterEl.textContent = `PAGES ${leftIdx + 1}–${rightIdx + 1} / ${MANUSCRIPT_PAGES.length}`;
+        if (statusBadge) statusBadge.textContent = SPREAD_LABELS[currentSpread];
+        if (scrubber) {
+          scrubber.max = `4`;
+          scrubber.value = String(currentSpread);
+        }
+        if (scrubberReadout) scrubberReadout.textContent = `${currentSpread + 1} / 5`;
+        if (prevBtn) prevBtn.disabled = currentSpread === 0;
+        if (nextBtn) nextBtn.disabled = currentSpread === 4;
+        updateChapterButtons(currentSpread);
+      }
+    }
+
+    function buildPageMarkup(page) {
+      if (!page) return '';
+      return `
+        <div class="ms-header">
+          <span>${page.headerLeft}</span>
+          <span>${page.headerRight}</span>
+        </div>
+        <div class="ms-body">${page.html}</div>
+        <div class="ms-footer">
+          <span>WATO // the-3-letters.pdf</span>
+          <span>Sovereign Genesis Edition</span>
+        </div>
+      `;
+    }
+
+    function updateChapterButtons(activeIdx) {
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`jump-${i}`);
+        if (btn) {
+          if (i === activeIdx) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+      }
+    }
+
+    function triggerFlipAnimation(direction) {
+      const overlay = document.getElementById('flip-leaf-overlay');
+      if (!overlay) return;
+      overlay.classList.remove('flip-next', 'flip-prev');
+      void overlay.offsetWidth;
+      overlay.classList.add(direction > 0 ? 'flip-next' : 'flip-prev');
+      if (flipTimer) clearTimeout(flipTimer);
+      flipTimer = setTimeout(function() {
+        overlay.classList.remove('flip-next', 'flip-prev');
+      }, 540);
+    }
+
+    function stepFlip(delta) {
+      const effectiveSingle = isSingleMode || window.innerWidth <= 900;
+      if (effectiveSingle) {
+        const next = Math.max(0, Math.min(MANUSCRIPT_PAGES.length - 1, currentSinglePage + delta));
+        if (next === currentSinglePage) return;
+        currentSinglePage = next;
+        currentSpread = Math.floor(currentSinglePage / 2);
+        triggerFlipAnimation(delta);
+        renderFlipBook();
+      } else {
+        const next = Math.max(0, Math.min(4, currentSpread + delta));
+        if (next === currentSpread) return;
+        currentSpread = next;
+        currentSinglePage = currentSpread * 2;
+        triggerFlipAnimation(delta);
+        renderFlipBook();
+      }
+    }
+
+    function goToSpread(idx) {
+      const effectiveSingle = isSingleMode || window.innerWidth <= 900;
+      if (effectiveSingle && scrubberIsPageMode()) {
+        const safePage = Math.max(0, Math.min(MANUSCRIPT_PAGES.length - 1, idx));
+        const dir = safePage >= currentSinglePage ? 1 : -1;
+        currentSinglePage = safePage;
+        currentSpread = Math.floor(safePage / 2);
+        triggerFlipAnimation(dir);
+        renderFlipBook();
+      } else {
+        const safeSpread = Math.max(0, Math.min(4, idx));
+        const dir = safeSpread >= currentSpread ? 1 : -1;
+        currentSpread = safeSpread;
+        currentSinglePage = safeSpread * 2;
+        triggerFlipAnimation(dir);
+        renderFlipBook();
+      }
+    }
+
+    function scrubberIsPageMode() {
+      const scrubber = document.getElementById('spread-scrubber');
+      return scrubber && scrubber.max === String(MANUSCRIPT_PAGES.length - 1);
+    }
+
+    function jumpToReaderFromCard(spreadIdx) {
+      currentSpread = Math.max(0, Math.min(4, spreadIdx));
+      currentSinglePage = currentSpread * 2;
+      renderFlipBook();
+      const target = document.getElementById('flipbook-reader');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setPaperTheme(theme) {
+      paperTheme = theme === 'obsidian' ? 'obsidian' : 'bond';
+      const bondBtn = document.getElementById('btn-theme-bond');
+      const obsBtn = document.getElementById('btn-theme-obsidian');
+      if (bondBtn && obsBtn) {
+        bondBtn.classList.toggle('active', paperTheme === 'bond');
+        obsBtn.classList.toggle('active', paperTheme === 'obsidian');
+      }
+      renderFlipBook();
+    }
+
+    function toggleViewMode() {
+      isSingleMode = !isSingleMode;
+      const label = document.getElementById('view-mode-label');
+      if (label) label.textContent = isSingleMode ? 'Single Page' : 'Spread View';
+      renderFlipBook();
+    }
+
+    function adjustZoom(delta) {
+      zoomLevel = Math.max(80, Math.min(125, zoomLevel + delta));
+      const viewport = document.getElementById('flipbook-viewport');
+      const readout = document.getElementById('zoom-readout');
+      if (viewport) viewport.style.transform = `scale(${zoomLevel / 100})`;
+      if (readout) readout.textContent = `${zoomLevel}%`;
+    }
+
+    function toggleFullscreen() {
+      const shell = document.getElementById('reader-shell');
+      const label = document.getElementById('fullscreen-label');
+      if (!shell) return;
+      const active = shell.classList.toggle('fullscreen-mode');
+      if (label) label.textContent = active ? 'Close' : 'Expand';
+    }
+
+    function printManuscript() {
+      window.print();
+    }
+
+    /* ============================================================
+       4. RESERVE & LIQUIDITY SIMULATOR (GROUNDED IN WOW BOOK)
+       ============================================================ */
+    function formatNum(num) {
+      return Math.round(num).toLocaleString('en-US');
+    }
+
+    function syncGoldFromSlider(val) {
+      const input = document.getElementById('gold-kg-input');
+      if (input) input.value = val;
+      updateReserveModel();
+    }
+
+    function syncGoldFromNumber(val) {
+      const slider = document.getElementById('gold-kg-slider');
+      const num = Math.max(100, Math.min(200000, Number(val) || 100));
+      if (slider) slider.value = num;
+      updateReserveModel();
+    }
+
+    function loadReservePreset(kg) {
+      const slider = document.getElementById('gold-kg-slider');
+      const input = document.getElementById('gold-kg-input');
+      if (slider) slider.value = Math.min(200000, kg);
+      if (input) input.value = kg;
+      updateReserveModel();
+    }
+
+    function updateReserveModel() {
+      const kgInput = document.getElementById('gold-kg-input');
+      const wapInput = document.getElementById('wap-grant-input');
+      if (!kgInput || !wapInput) return;
+
+      const goldKg = Math.max(0, Number(kgInput.value) || 0);
+      const wapAlloc = Math.max(0, Math.min(1000000000, Number(wapInput.value) || 0));
+
+      // 1 kg = 1,000 grams = 1,000 WAC; 1 WAC = 100 Banc
+      const wacTotal = goldKg * 1000;
+      const bancTotal = wacTotal * 100;
+      // 99/1 SGF Split: 99% World DAO Treasury (WDT), 1% OT for DaM
+      const wdtShare = wacTotal * 0.99;
+      const otShare = wacTotal * 0.01;
+      // 70/30 WAP Loop: 70% Sovereign/Institutional, 30% Public SSR
+      const wapSov = wapAlloc * 0.70;
+      const wapPub = wapAlloc * 0.30;
+
+      const setEl = function(id, text) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setEl('out-wac', formatNum(wacTotal));
+      setEl('out-banc', formatNum(bancTotal));
+      setEl('out-wdt', formatNum(wdtShare));
+      setEl('out-ot', formatNum(otShare));
+      setEl('out-wap-sov', formatNum(wapSov));
+      setEl('out-wap-pub', formatNum(wapPub));
+    }
+
+    /* ============================================================
+       5. SGEA COMMISSION DISTRIBUTION CHART (CHART.JS)
+       ============================================================ */
+    function initSgeaChart() {
+      const canvas = document.getElementById('sgeaChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const cGold = styles.getPropertyValue('--data-1').trim();
+      const cCyan = styles.getPropertyValue('--data-2').trim();
+      const cEmerald = styles.getPropertyValue('--data-3').trim();
+      const cViolet = styles.getPropertyValue('--data-4').trim();
+      const cPink = styles.getPropertyValue('--data-5').trim();
+      const cContext = styles.getPropertyValue('--data-context').trim();
+      const cText = styles.getPropertyValue('--on-surface-variant').trim();
+      const cGrid = styles.getPropertyValue('--outline-variant').trim();
+
+      new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: [
+            `WATO Active Countries (WACR)`,
+            `World DAO Members (WMR)`,
+            `United Nations Relief (UN)`,
+            `W3+ Soldiers (4 Honor Pages)`,
+            `Red Cross / IFRC Vanguard`,
+            `OT for DaM (IP Royalty)`
+          ],
+          datasets: [{
+            label: `Cited SGEA Share (%)`,
+            data: [75.0, 10.0, 7.5, 3.0, 2.0, 0.5],
+            backgroundColor: [cGold, cCyan, cEmerald, cViolet, cPink, cContext],
+            borderRadius: 4,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ` ${ctx.parsed.x}% of Systemic SGEA Commission`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              max: 80,
+              grid: { color: cGrid },
+              ticks: {
+                color: cText,
+                font: { family: 'JetBrains Mono', size: 11 },
+                callback: function(val) { return `${val}%`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: cText,
+                font: { family: 'Plus Jakarta Sans', size: 12 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* ============================================================
+       6. INITIALIZATION & KEYBOARD NAVIGATION
+       ============================================================ */
+    document.addEventListener('DOMContentLoaded', function() {
+      renderHeader();
+      renderFooter();
+      renderFlipBook();
+      updateReserveModel();
+      initSgeaChart();
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      window.addEventListener('resize', function() {
+        renderFlipBook();
+      });
+
+      document.addEventListener('keydown', function(evt) {
+        if (evt.target && (evt.target.tagName === 'INPUT' || evt.target.tagName === 'TEXTAREA')) return;
+        if (evt.key === 'ArrowRight') {
+          stepFlip(1);
+        } else if (evt.key === 'ArrowLeft') {
+          stepFlip(-1);
+        } else if (evt.key === 'Escape') {
+          const shell = document.getElementById('reader-shell');
+          if (shell && shell.classList.contains('fullscreen-mode')) {
+            toggleFullscreen();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

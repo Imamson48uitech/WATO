@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Open Letter to the World Gold Council — WATO Sovereign Economic Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 38%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+      --positive-border: color-mix(in srgb, var(--positive) 35%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 13%, transparent);
+      --warning-border: color-mix(in srgb, var(--warning) 35%, transparent);
+
+      /* Shared tokens */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: var(--primary);
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dynamic Header Container */
+    #header-container {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+
+    .site-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .nav-brand-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      letter-spacing: var(--heading-tracking);
+    }
+
+    .nav-brand-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      color: var(--tertiary);
+      background-color: var(--surface-container);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .hero-copy {
+      max-width: 72ch;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      color: var(--tertiary);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .btn-active {
+      background-color: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+
+    /* Midnight Panels */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Key Figures Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-card {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .metric-note-brass {
+      color: var(--primary);
+    }
+
+    /* Section Architecture */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 72ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-prose {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--brass-border);
+    }
+
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+
+    .badge-warning {
+      background: var(--warning-tint);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    /* PDF Reader / Viewer Component */
+    .pdf-reader-shell {
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      container-type: inline-size;
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-high);
+      border-bottom: var(--hairline);
+    }
+
+    .pdf-file-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .pdf-filename {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      letter-spacing: 0.02em;
+    }
+
+    .pdf-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .pdf-page-indicator {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: 0 var(--space-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-workspace {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      min-height: 540px;
+    }
+
+    .pdf-sidebar {
+      background: var(--surface-container-low);
+      border-right: var(--hairline);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .pdf-thumb-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .pdf-thumb-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .pdf-thumb-btn[aria-current="page"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .pdf-thumb-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .pdf-thumb-title {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .pdf-viewport {
+      background: var(--background);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: auto;
+    }
+
+    .pdf-sheet {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      transform-origin: top center;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .pdf-sheet-zoom-85 { max-width: 610px; font-size: 0.92rem; }
+    .pdf-sheet-zoom-100 { max-width: 720px; }
+    .pdf-sheet-zoom-115 { max-width: 820px; font-size: 1.08rem; }
+
+    .pdf-sheet-header {
+      border-bottom: 1px solid var(--brass-border);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .pdf-sheet-issuer {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .pdf-sheet-heading {
+      font-family: var(--font-headline);
+      font-size: clamp(1.45rem, 1.15rem + 1vw, 1.9rem);
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .pdf-sheet-meta {
+      display: grid;
+      gap: var(--space-xs);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .pdf-sheet-body {
+      display: grid;
+      gap: var(--space-md);
+      font-family: var(--font-headline);
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.22rem);
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .pdf-sheet-body p {
+      margin: 0;
+    }
+
+    .pdf-sheet-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .pdf-sheet-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .pdf-status-banner {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      padding: 0 var(--space-sm);
+      min-height: 1.2em;
+    }
+
+    @container (max-width: 760px) {
+      .pdf-workspace {
+        grid-template-columns: 1fr;
+      }
+      .pdf-sidebar {
+        border-right: none;
+        border-bottom: var(--hairline);
+        grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      }
+    }
+
+    /* Two-column narrative + anchor layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Tenets List */
+    .tenet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .tenet-card {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .tenet-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .tenet-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .tenet-body {
+      font-size: 0.975rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+      box-shadow: var(--panel-highlight);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+      font-weight: 500;
+    }
+
+    td {
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .td-muted {
+      color: var(--on-surface-variant);
+    }
+
+    .td-mono {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .td-positive {
+      color: var(--positive);
+    }
+
+    .td-num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Observation well for SVG & simulators */
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive Gold Reserve Converter */
+    .converter-panel {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .output-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .output-val {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .output-val-sky {
+      color: var(--tertiary);
+    }
+
+    .output-val-mint {
+      color: var(--positive);
+    }
+
+    /* 5-Key & ZK-PoAM Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .signer-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .signer-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .signer-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .signer-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .signer-btn.poam-btn[aria-pressed="true"] {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+    }
+
+    .signer-info {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .signer-role {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .signer-scope {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .zk-readout-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .zk-hash-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--tertiary);
+      word-break: break-all;
+    }
+
+    /* Footer Container */
+    #footer-container {
+      background-color: var(--surface-container-low);
+      border-top: var(--hairline);
+      margin-top: var(--space-2xl);
+    }
+
+    .site-footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .footer-col {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .footer-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .footer-text {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .footer-bottom {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .footer-top-link {
+      color: var(--tertiary);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .footer-top-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 900px) {
+      .split-layout,
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md);
+      }
+      .pdf-sheet {
+        padding: var(--space-md);
+      }
+      .site-nav-inner {
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
+
+    @media print {
+      #header-container,
+      #footer-container,
+      .pdf-toolbar,
+      .pdf-sidebar,
+      .hero-actions {
+        display: none !important;
+      }
+      body, .pdf-viewport, .pdf-sheet {
+        background: var(--background);
+        color: var(--on-surface);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header id="header-container" aria-label="Primary navigation">
+    <div class="site-nav-inner">
+      <div class="nav-brand">
+        <span class="nav-brand-title">World Aid and Trade Organization</span>
+        <span class="nav-brand-code">Page 09 · WGC Open Letter</span>
+      </div>
+      <nav aria-label="Document sections">
+        <ul class="nav-links">
+          <li><a href="#pdf-viewer">PDF Dossier</a></li>
+          <li><a href="#diplomatic-tenets">Diplomatic Tenets</a></li>
+          <li><a href="#reserve-audit">Gold Reserve Audit</a></li>
+          <li><a href="#zk-integration">ZK &amp; 5-Key Custody</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-header" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="coord-label">World White Book · Volume I (Pages 26–29) · Portal: www.wato.world</p>
+        <h1 class="title" id="page-title">Gold Open Invitation to the <em>World Gold Council</em></h1>
+        <p class="deck-brass">Reclaiming the Monetary Sanctity of Physical Gold &amp; Co-Certifying the WAC Reserve Standard</p>
+        <p class="lede">
+          Issued by Sovereign Architect SAN T. (Sani-The-Great) and the Organizing Team for Development and Maintenance (OT for DaM), this formal diplomatic communiqu&eacute; invites the World Gold Council to transition global settlement from debt-based fiat hegemony to a 100% physical gold-anchored World Aid Currency standard.
+        </p>
+        <div class="hero-actions">
+          <a href="#pdf-viewer" class="btn btn-primary">
+            <i data-lucide="file-text" aria-hidden="true"></i>
+            <span>Open Dossier Reader</span>
+          </a>
+          <a href="#zk-integration" class="btn btn-secondary">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <span>Verify 5-Key &amp; ZK Audit</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card-grid" aria-label="Core monetary parameters">
+        <div class="panel metric-card">
+          <span class="metric-label">Immutable Gold Peg</span>
+          <span class="metric-value">1 WAC = 1g Au</span>
+          <span class="metric-note metric-note-brass">24k Fine Gold · 100 Banc (Bancor)</span>
+        </div>
+        <div class="panel metric-card">
+          <span class="metric-label">Sovereign Utility Cap</span>
+          <span class="metric-value">1,000,000,000</span>
+          <span class="metric-note">Hard-Capped WAP · 100 Peace Subunit</span>
+        </div>
+        <div class="panel metric-card">
+          <span class="metric-label">SGF Integrity Split</span>
+          <span class="metric-value">99% / 1%</span>
+          <span class="metric-note">99% World DAO Treasury · 1% OT for DaM</span>
+        </div>
+        <div class="panel metric-card">
+          <span class="metric-label">Vault Custody Standard</span>
+          <span class="metric-value">5-Key TSS</span>
+          <span class="metric-note">Domestic SOFORA · Zero Foreign Seizure</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-grid">
+
+    <!-- Section 1: PDF Reader / Viewer for open-letter-to-wgc.pdf -->
+    <section id="pdf-viewer" class="section-block reveal" aria-labelledby="pdf-section-title">
+      <div class="section-head">
+        <p class="coord-label">Archival Manuscript · Reference: open-letter-to-wgc.pdf</p>
+        <h2 class="section-title" id="pdf-section-title">Formal Diplomatic Communiqu&eacute; Dossier Reader</h2>
+        <p class="section-prose">
+          Inspect the complete four-page open letter addressed to the Executive Board, Leadership Council, Member Institutions, and Central Banking Strategic Committees of the World Gold Council, digitized directly from Volume I of The World White Book.
+        </p>
+      </div>
+
+      <div class="pdf-reader-shell" role="region" aria-label="Interactive PDF document viewer for open-letter-to-wgc.pdf">
+        <div class="pdf-toolbar">
+          <div class="pdf-file-meta">
+            <span class="badge badge-brass">PDF Archive</span>
+            <span class="pdf-filename">open-letter-to-wgc.pdf</span>
+            <span class="pdf-page-indicator" id="pdf-page-counter">Page 1 of 4</span>
+          </div>
+
+          <div class="pdf-controls">
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-prev-page" onclick="prevPdfPage()">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+              <span>Prev</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-compact" id="btn-next-page" onclick="nextPdfPage()">
+              <span>Next</span>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-secondary btn-compact" id="zoom-85" onclick="setPdfZoom(85)">85%</button>
+            <button type="button" class="btn btn-secondary btn-compact btn-active" id="zoom-100" onclick="setPdfZoom(100)">100%</button>
+            <button type="button" class="btn btn-secondary btn-compact" id="zoom-115" onclick="setPdfZoom(115)">115%</button>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="copyDossierCitation()">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              <span>Copy Citation</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-compact" onclick="printDossier()">
+              <i data-lucide="printer" aria-hidden="true"></i>
+              <span>Print / Save PDF</span>
+            </button>
+          </div>
+        </div>
+        <div class="pdf-status-banner" id="pdf-status-msg" aria-live="polite"></div>
+
+        <div class="pdf-workspace">
+          <aside class="pdf-sidebar" aria-label="Document pages">
+            <button type="button" class="pdf-thumb-btn" id="thumb-1" aria-current="page" onclick="setPdfPage(1)">
+              <span class="pdf-thumb-num">Page 01 · Folio 26</span>
+              <span class="pdf-thumb-title">Salutation &amp; Historical Imperative</span>
+            </button>
+            <button type="button" class="pdf-thumb-btn" id="thumb-2" onclick="setPdfPage(2)">
+              <span class="pdf-thumb-num">Page 02 · Folio 27</span>
+              <span class="pdf-thumb-title">Fiat Vulnerability &amp; Domestic Vaulting</span>
+            </button>
+            <button type="button" class="pdf-thumb-btn" id="thumb-3" onclick="setPdfPage(3)">
+              <span class="pdf-thumb-num">Page 03 · Folio 28</span>
+              <span class="pdf-thumb-title">1 WAC = 1g Gold, PoAM &amp; DSX Protocol</span>
+            </button>
+            <button type="button" class="pdf-thumb-btn" id="thumb-4" onclick="setPdfPage(4)">
+              <span class="pdf-thumb-num">Page 04 · Folio 29</span>
+              <span class="pdf-thumb-title">Co-Certification Invitation &amp; Signature</span>
+            </button>
+          </aside>
+
+          <div class="pdf-viewport">
+            <article class="pdf-sheet pdf-sheet-zoom-100" id="pdf-sheet-frame" aria-live="polite">
+              <!-- Populated by script -->
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Key Diplomatic Tenets & Paradigm Comparison -->
+    <section id="diplomatic-tenets" class="section-block reveal" aria-labelledby="tenets-section-title">
+      <div class="section-head">
+        <p class="coord-label">Diplomatic Mandate · Mercy Logic vs. Unipolar Debt</p>
+        <h2 class="section-title" id="tenets-section-title">Five Diplomatic Tenets Proposed to the World Gold Council</h2>
+        <p class="section-prose">
+          Rather than treating gold as a passive commodity trapped in legacy custodial centers, WATO proposes an operational partnership that elevates the WGC’s empirical reserve standards into executable, sanction-proof monetary code.
+        </p>
+      </div>
+
+      <div class="tenet-grid">
+        <article class="panel tenet-card">
+          <span class="tenet-num">Tenet 01 · Monetary Sanctity</span>
+          <h3 class="tenet-title">Reclaiming Gold as Humanity’s Risk-Free Anchor</h3>
+          <p class="tenet-body">
+            Aligned with World Gold Council empirical central bank research, WATO restores physical 24k gold as the sole unencumbered collateral shielding sovereign balance sheets from fiat inflation and liquidity shocks.
+          </p>
+        </article>
+
+        <article class="panel tenet-card">
+          <span class="tenet-num">Tenet 02 · Keynesian Modernization</span>
+          <h3 class="tenet-title">Resurrecting the 1944 Bancor via WAC &amp; Banc</h3>
+          <p class="tenet-body">
+            1 WAC is mathematically anchored to 1 gram of 24k fine gold and subdivided into 100 Banc (Bancor). External speculative exchange listings of WAC are strictly prohibited to preserve sovereign trade stability.
+          </p>
+        </article>
+
+        <article class="panel tenet-card">
+          <span class="tenet-num">Tenet 03 · Physical Retention</span>
+          <h3 class="tenet-title">Domestic Vaulting Under GO for GORGE &amp; SOFORA</h3>
+          <p class="tenet-body">
+            Participating nations retain 100% physical custody of their bullion inside domestic Sovereign Foreign Reserve Accounts (SOFORA). No national gold reserve is shipped to foreign correspondent vaults.
+          </p>
+        </article>
+
+        <article class="panel tenet-card">
+          <span class="tenet-num">Tenet 04 · Seizure Immunity</span>
+          <h3 class="tenet-title">Decoupled Sovereign Exchange (DSX) Clearing</h3>
+          <p class="tenet-body">
+            Direct local-currency-to-WAC trade pairs clear peer-to-peer on the World Blockchain, bypassing SWIFT bottlenecks and neutralizing unilateral asset freezes, OFAC blockades, or foreign court confiscations.
+          </p>
+        </article>
+
+        <article class="panel tenet-card">
+          <span class="tenet-num">Tenet 05 · Absolute Integrity</span>
+          <h3 class="tenet-title">99/1 SGF Split &amp; Non-Adversarial Neutrality</h3>
+          <p class="tenet-body">
+            WATO operates as a macroeconomic Noah’s Ark—not an adversary to the Dollar, Euro, or BRICS. 99% of Genesis capital enters the World DAO Treasury (WDT), while OT for DaM is capped at 1% for R&amp;D and maintenance.
+          </p>
+        </article>
+      </div>
+
+      <div class="table-wrap" aria-label="Macroeconomic paradigm comparison: Fiatconomics versus GOLDCONOMICS">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Macroeconomic Vector</th>
+              <th scope="col">Legacy Fiatconomics</th>
+              <th scope="col">WATO GOLDCONOMICS (WAC / WAP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monetary Base &amp; Anchor</td>
+              <td class="td-muted">Unbacked sovereign debt paper; exposed to unilateral issuance</td>
+              <td>100% Physical 24k Gold Anchor (1 WAC = 1g Gold = 100 Banc)</td>
+            </tr>
+            <tr>
+              <td>National Gold Custody</td>
+              <td class="td-muted">Foreign vaults (Bank of England, Federal Reserve); freeze risk</td>
+              <td>Domestic SOFORA Vaults; 100% physical retention within borders</td>
+            </tr>
+            <tr>
+              <td>Reserve Audit Standard</td>
+              <td class="td-muted">Opaque periodic disclosures; double-counting vulnerability</td>
+              <td>Real-time Proof-of-Asset Mapping (PoAM) with ZKP &amp; Chainlink DONs</td>
+            </tr>
+            <tr>
+              <td>Cross-Border Settlement</td>
+              <td class="td-muted">SWIFT &amp; correspondent banks; high fees and geopolitical leverage</td>
+              <td>Decoupled Sovereign Exchange (DSX); sanction-proof P2P clearing</td>
+            </tr>
+            <tr>
+              <td>Macro Strength Metric</td>
+              <td class="td-muted">Nominal debt-inflated GDP</td>
+              <td>Sovereign Resilience Index (SRI) auditing gold &amp; mineral reserves</td>
+            </tr>
+            <tr>
+              <td>Development Aid Model</td>
+              <td class="td-muted">Interest-bearing IMF/World Bank debt &amp; fiscal austerity</td>
+              <td>Mercy Logic: non-dilutive WAC liquidity grants unlocked via WAP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Gold Reserve Audit Specifications & PoAM -->
+    <section id="reserve-audit" class="section-block reveal" aria-labelledby="audit-section-title">
+      <div class="section-head">
+        <p class="coord-label">Audit Architecture · PoAM &amp; Chainlink AggregatorV3</p>
+        <h2 class="section-title" id="audit-section-title">Gold Reserve Audit Specifications &amp; Reserve Peg Calculator</h2>
+        <p class="section-prose">
+          To eliminate auditing opacity and double-counting, WATO pairs physical domestic vaulting with three-tier Proof-of-Asset Mapping (PoAM) and decentralized oracle feeds—ensuring every minted WAC corresponds strictly to verified 24k gold bullion.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="observation-well" aria-label="Architectural schematic of WATO Gold Reserve Verification Pipeline">
+          <svg class="diagram-svg" viewBox="0 0 640 410" role="img" aria-labelledby="svg-audit-title svg-audit-desc">
+            <title id="svg-audit-title">WATO Proof-of-Asset Mapping and SOFORA Verification Flow</title>
+            <desc id="svg-audit-desc">Diagram showing domestic SOFORA gold vaults audited by three PoAM layers (LEO hyperspectral satellites, three geological consensus nodes, and zk-SNARK cloaking) feeding Chainlink AggregatorV3 oracles and the World Minting Engine.</desc>
+
+            <!-- Background grid lines -->
+            <line x1="20" y1="80" x2="620" y2="80" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1" />
+            <line x1="20" y1="205" x2="620" y2="205" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1" />
+            <line x1="20" y1="330" x2="620" y2="330" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1" />
+
+            <!-- Layer 1: Domestic SOFORA Vault -->
+            <rect x="24" y="34" width="180" height="92" rx="6" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="38" y="56" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">PHYSICAL CUSTODY</text>
+            <text x="38" y="78" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="18" font-weight="500">SOFORA Vaults</text>
+            <text x="38" y="98" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">100% Domestic Bullion</text>
+            <text x="38" y="114" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">5-Key TSS Custody</text>
+
+            <!-- Arrow 1 to PoAM -->
+            <line x1="204" y1="80" x2="236" y2="80" stroke="var(--primary)" stroke-width="1.5" />
+            <polygon points="236,75 246,80 236,85" fill="var(--primary)" />
+
+            <!-- Layer 2: 3-Layer PoAM Consensus -->
+            <rect x="246" y="24" width="188" height="162" rx="6" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <text x="260" y="46" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">PoAM 3-TIER AUDIT</text>
+            <text x="260" y="68" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="17">Proof-of-Asset Mapping</text>
+
+            <rect x="258" y="80" width="164" height="28" rx="3" fill="var(--background)" stroke="var(--outline-variant)" />
+            <text x="266" y="98" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="10">1. LEO LiDAR &amp; Hyperspectral</text>
+
+            <rect x="258" y="114" width="164" height="28" rx="3" fill="var(--background)" stroke="var(--outline-variant)" />
+            <text x="266" y="132" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="10">2. 3x Geo Consensus Nodes</text>
+
+            <rect x="258" y="148" width="164" height="28" rx="3" fill="var(--background)" stroke="var(--positive)" />
+            <text x="266" y="166" fill="var(--positive)" font-family="JetBrains Mono, monospace" font-size="10">3. zk-SNARK Cloaked Proof</text>
+
+            <!-- Arrow 2 to DON -->
+            <line x1="434" y1="105" x2="462" y2="105" stroke="var(--tertiary)" stroke-width="1.5" />
+            <polygon points="462,100 472,105 462,110" fill="var(--tertiary)" />
+
+            <!-- Layer 3: Chainlink DON -->
+            <rect x="472" y="34" width="144" height="142" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="484" y="56" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">ORACLE LAYER</text>
+            <text x="484" y="78" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="17">Chainlink DON</text>
+            <text x="484" y="98" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">AggregatorV3 Feeds</text>
+            <text x="484" y="118" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Rejects DEX spot price</text>
+            <text x="484" y="136" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Multi-block cooldown</text>
+            <text x="484" y="154" fill="var(--positive)" font-family="JetBrains Mono, monospace" font-size="10">1 WAC = 1g 24k Au</text>
+
+            <!-- Vertical Flow down to Settlement -->
+            <line x1="544" y1="176" x2="544" y2="232" stroke="var(--primary)" stroke-width="1.5" />
+            <polygon points="539,232 544,242 549,232" fill="var(--primary)" />
+
+            <line x1="340" y1="186" x2="340" y2="232" stroke="var(--tertiary)" stroke-width="1.5" />
+            <polygon points="335,232 340,242 345,232" fill="var(--tertiary)" />
+
+            <!-- Bottom Layer: WME & DSX -->
+            <rect x="24" y="242" width="286" height="136" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <text x="38" y="264" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10">IMMUTABLE GUARDRAILS</text>
+            <text x="38" y="286" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="18">Anti-Arbitrage &amp; Circuit Breaker</text>
+            <text x="38" y="308" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Flash-Loan Mitigation &amp; Reentrancy Guards</text>
+            <text x="38" y="326" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Anti-Wash-Trading Audit Engine</text>
+            <text x="38" y="346" fill="var(--warning)" font-family="JetBrains Mono, monospace" font-size="10">World DAO Emergency Pause Trigger</text>
+
+            <rect x="330" y="242" width="286" height="136" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="344" y="264" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10">SOVEREIGN SETTLEMENT</text>
+            <text x="344" y="286" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="18">WME &amp; DSX Clearing</text>
+            <text x="344" y="308" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Direct Local-Fiat-to-WAC Clearing Pairs</text>
+            <text x="344" y="326" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Zero SWIFT Intermediaries · 1:100 Banc Swap</text>
+            <text x="344" y="346" fill="var(--positive)" font-family="JetBrains Mono, monospace" font-size="10">Asset Seizure Immunity: ACTIVE</text>
+
+            <!-- Connecting line between Guardrails and WME -->
+            <line x1="310" y1="310" x2="330" y2="310" stroke="var(--primary)" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <div class="table-wrap" aria-label="Gold reserve audit specifications">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Specification Parameter</th>
+                <th scope="col">WATO Protocol Requirement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Unit Peg &amp; Purity</td>
+                <td class="td-mono">1.00 WAC = 1.0000 g 24k Fine Gold (999.9)</td>
+              </tr>
+              <tr>
+                <td>Fractional Subunit</td>
+                <td class="td-mono">1 WAC = 100 Banc (Bancor) via WAC_BANCOR_Swap.sol</td>
+              </tr>
+              <tr>
+                <td>WGC Co-Certification Role</td>
+                <td class="td-muted">Align physical bullion assay standards, geological consensus accreditation, and global central bank reserve reporting</td>
+              </tr>
+              <tr>
+                <td>Oracle Price Verification</td>
+                <td class="td-muted">Chainlink Decentralized Oracle Networks (AggregatorV3); spot DEX pricing strictly rejected</td>
+              </tr>
+              <tr>
+                <td>On-Chain Privacy</td>
+                <td class="td-muted">Zero-Knowledge Proofs (zk-SNARKs) verify tonnage without exposing vault coordinates</td>
+              </tr>
+              <tr>
+                <td>30-Day Fail-Safe</td>
+                <td class="td-muted">Protocol of Strategic Absence activates Physical Executive Committee (Team 15) fallback keys after 30 silent days</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Gold-to-WAC Sovereign Reserve Calculator -->
+      <div class="panel converter-panel" aria-labelledby="calc-heading">
+        <div>
+          <p class="coord-label">Interactive Reserve Assay Calculator</p>
+          <h3 class="tenet-title" id="calc-heading">Sovereign Bullion to WAC Minting &amp; SGF Impact Estimator</h3>
+        </div>
+
+        <div class="preset-row" aria-label="Sovereign reserve presets">
+          <button type="button" class="btn btn-secondary btn-compact" onclick="setGoldPreset(10, 'tonnes')">10 Metric Tons</button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="setGoldPreset(50, 'tonnes')">50 Metric Tons</button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="setGoldPreset(250, 'tonnes')">250 Metric Tons</button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="setGoldPreset(1000, 'oz')">1,000 Troy Oz</button>
+        </div>
+
+        <div class="control-row">
+          <div class="field-group">
+            <label class="field-label" for="gold-mass-input">Physical 24k Gold Reserve Mass</label>
+            <input class="field-input" id="gold-mass-input" type="number" min="0" step="any" value="50" oninput="updateFromGoldMass(this.value)">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="gold-unit-select">Measurement Unit</label>
+            <select class="field-select" id="gold-unit-select" onchange="updateFromGoldUnit(this.value)">
+              <option value="tonnes" selected>Metric Tons (1,000,000 g)</option>
+              <option value="kg">Kilograms (1,000 g)</option>
+              <option value="oz">Troy Ounces (31.1035 g)</option>
+              <option value="grams">Grams (1 g)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="output-grid" aria-live="polite">
+          <div class="output-well">
+            <span class="metric-label">Fine Gold Mass (Grams)</span>
+            <span class="output-val" id="out-grams">50,000,000 g</span>
+          </div>
+          <div class="output-well">
+            <span class="metric-label">WAC Minting Backing (1:1)</span>
+            <span class="output-val" id="out-wac">50,000,000 WAC</span>
+          </div>
+          <div class="output-well">
+            <span class="metric-label">Bancor Subunits (1:100)</span>
+            <span class="output-val output-val-sky" id="out-banc">5,000,000,000 Banc</span>
+          </div>
+          <div class="output-well">
+            <span class="metric-label">99% Sovereign / WDT Share</span>
+            <span class="output-val output-val-mint" id="out-sgf-99">49,500,000 WAC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: ZK-Proofs Integration & 5-Key Multi-Sig Simulator -->
+    <section id="zk-integration" class="section-block reveal" aria-labelledby="zk-section-title">
+      <div class="section-head">
+        <p class="coord-label">Cryptographic Cloaking · zk-SNARKs &amp; MPC / TSS</p>
+        <h2 class="section-title" id="zk-section-title">Zero-Knowledge Proofs &amp; 5-Key SOFORA Custody Protocol</h2>
+        <p class="section-prose">
+          Sovereign central banks hesitate to publish reserve telemetry when geopolitical adversaries can weaponize location metadata. WATO resolves this with Zero-Knowledge Proofs (zk-SNARKs) paired with a five-authority Multi-Party Computation (MPC) covenant: reserve tonnage is verified publicly on-chain while vault coordinates remain cryptographically cloaked.
+        </p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="panel zk-readout-panel">
+          <div>
+            <p class="coord-label">Step 1 · Constitutional 5-Key Multi-Signature Covenant</p>
+            <p class="section-prose">
+              Toggle the five sovereign and DAO authorities required to authorize high-value SOFORA vault operations. Single-key coercion or unilateral foreign interference cannot trigger movement.
+            </p>
+          </div>
+
+          <div class="signer-list" id="signer-list">
+            <button type="button" class="signer-btn" id="key-0" aria-pressed="true" onclick="toggleSignerKey(0)">
+              <span class="signer-info">
+                <span class="signer-role">1. Head of State</span>
+                <span class="signer-scope">Supreme sovereign constitutional endorsement</span>
+              </span>
+              <span class="badge badge-positive" id="key-badge-0">Signed</span>
+            </button>
+            <button type="button" class="signer-btn" id="key-1" aria-pressed="true" onclick="toggleSignerKey(1)">
+              <span class="signer-info">
+                <span class="signer-role">2. Minister of Finance</span>
+                <span class="signer-scope">Fiscal policy, Mercy Logic grants &amp; automated capture</span>
+              </span>
+              <span class="badge badge-positive" id="key-badge-1">Signed</span>
+            </button>
+            <button type="button" class="signer-btn" id="key-2" aria-pressed="true" onclick="toggleSignerKey(2)">
+              <span class="signer-info">
+                <span class="signer-role">3. Minister of Foreign Affairs</span>
+                <span class="signer-scope">DSX treaties, node immunity &amp; anti-sanctions defense</span>
+              </span>
+              <span class="badge badge-positive" id="key-badge-2">Signed</span>
+            </button>
+            <button type="button" class="signer-btn" id="key-3" aria-pressed="false" onclick="toggleSignerKey(3)">
+              <span class="signer-info">
+                <span class="signer-role">4. Central Bank Governor</span>
+                <span class="signer-scope">SOFORA bullion custody &amp; 1 WAC = 1g PoAM certification</span>
+              </span>
+              <span class="badge badge-warning" id="key-badge-3">Pending</span>
+            </button>
+            <button type="button" class="signer-btn" id="key-4" aria-pressed="false" onclick="toggleSignerKey(4)">
+              <span class="signer-info">
+                <span class="signer-role">5. Accredited World DAO Representative</span>
+                <span class="signer-scope">On-chain consensus &amp; WGC co-certified audit alignment</span>
+              </span>
+              <span class="badge badge-warning" id="key-badge-4">Pending</span>
+            </button>
+          </div>
+
+          <div>
+            <p class="coord-label">Step 2 · PoAM &amp; zk-SNARK Verification Gates</p>
+          </div>
+          <div class="signer-list">
+            <button type="button" class="signer-btn poam-btn" id="poam-0" aria-pressed="true" onclick="togglePoamLayer(0)">
+              <span class="signer-info">
+                <span class="signer-role">LEO Satellite Hyperspectral &amp; LiDAR Scan</span>
+                <span class="signer-scope">Non-invasive physical deposit &amp; vault mass verification</span>
+              </span>
+              <span class="badge badge-positive" id="poam-badge-0">Verified</span>
+            </button>
+            <button type="button" class="signer-btn poam-btn" id="poam-1" aria-pressed="true" onclick="togglePoamLayer(1)">
+              <span class="signer-info">
+                <span class="signer-role">3x Accredited Geological Consensus Nodes</span>
+                <span class="signer-scope">Independent assay confirmation preventing state manipulation</span>
+              </span>
+              <span class="badge badge-positive" id="poam-badge-1">Verified</span>
+            </button>
+            <button type="button" class="signer-btn poam-btn" id="poam-2" aria-pressed="true" onclick="togglePoamLayer(2)">
+              <span class="signer-info">
+                <span class="signer-role">Chainlink AggregatorV3 Gold Oracle Lock</span>
+                <span class="signer-scope">Real-time 24k gold valuation &amp; anti-arbitrage guard</span>
+              </span>
+              <span class="badge badge-positive" id="poam-badge-2">Verified</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel zk-readout-panel" aria-live="polite">
+          <div class="pdf-file-meta">
+            <span class="badge" id="sim-quorum-badge">3 / 5 Keys Signed</span>
+            <span class="badge badge-warning" id="sim-exec-badge">Vault Operation Locked</span>
+          </div>
+
+          <h3 class="tenet-title">On-Chain zk-SNARK &amp; TSS Attestation Readout</h3>
+          <p class="tenet-body" id="sim-status-explain">
+            Two additional constitutional signatures (Central Bank Governor and Accredited World DAO Representative) are required to reach the 5-of-5 MPC threshold.
+          </p>
+
+          <div>
+            <span class="field-label">Public Proof Statement (Broadcast to World Blockchain)</span>
+            <div class="zk-hash-box" id="zk-public-statement">
+              PROOF: reserve_tonnage &gt;= 50.000 t Au (999.9) | COORD_HASH: [CLOAKED_BY_ZK_SNARK]
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">Deterministic Commitment Digest</span>
+            <div class="zk-hash-box" id="zk-digest-output">
+              0x7a9c4e18b20f6d31...pending_5_of_5_tss
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr>
+                  <td>Vault Coordinates &amp; Defense Metadata</td>
+                  <td class="td-mono td-positive">Zero-Knowledge Cloaked</td>
+                </tr>
+                <tr>
+                  <td>External Foreign Court Seizure Risk</td>
+                  <td class="td-mono td-positive">0.00% (Domestic Custody)</td>
+                </tr>
+                <tr>
+                  <td>Strategic Absence Fail-Safe</td>
+                  <td class="td-mono">30 Days -&gt; Team 15 Fallback</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-compact" onclick="selectAllKeys()">Authorize All 5 Keys</button>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="resetAuditSim()">Reset Simulator</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources & Institutional Attribution -->
+    <section class="section-block reveal" aria-labelledby="sources-heading">
+      <div class="section-head">
+        <p class="coord-label">Primary Source Attribution</p>
+        <h2 class="section-title" id="sources-heading">Constitutional &amp; Technical References</h2>
+        <p class="section-prose">
+          All monetary ratios, governance splits, diplomatic tenets, and cryptographic specifications on this page are drawn directly from: The World White Book (Volume I: The Genesis Edition, September 2026, Pages 26–29 and Chapters I–XVI) authored by Sovereign Architect SAN T. and the Organizing Team for Development and Maintenance (OT for DaM); the WATO Official Website Architecture &amp; Master Handover Brief; and the WATO Technical Specifications for Page 3 (WACconomics) and Page 6 (World DAO Governance), published under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) at www.wato.world.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer-container">
+    <div class="site-footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h2 class="footer-heading">WATO Sovereign Mandate</h2>
+          <p class="footer-text">
+            World Aid and Trade Organization (WATO) — Nationless, permissionless global trade and humanitarian liquidity infrastructure operating under the universal motto: &ldquo;Global Currency, Saving Lives.&rdquo;
+          </p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Document &amp; Page Index</h2>
+          <p class="footer-text">
+            Page 09: open-letter-to-wgc.html · Companion Archive: open-letter-to-wgc.pdf · Official Portal: www.wato.world
+          </p>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Legal &amp; Research Notice</h2>
+          <p class="footer-text">
+            Provided strictly for institutional, educational, and strategic research purposes. Contributions to the World DAO Treasury (WDT) and Sovereign Genesis Fund (SGF) are voluntary public-good donations, not securities.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sovereign Concept by SAN T. (Sani-The-Great) · Leader, OT for DaM · CC BY-NC-SA 4.0</span>
+        <a href="#top" class="footer-top-link">Return to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Archival PDF Dossier Content (open-letter-to-wgc.pdf, Pages 1-4)
+    const PDF_PAGES = [
+      {
+        pageNum: 1,
+        folio: `Page 26 of 197`,
+        issuer: `THE WORLD AID AND TRADE ORGANIZATION (WATO) · OFFICE OF THE SOVEREIGN ARCHITECT`,
+        heading: `Gold Open Invitation Letter to the World Gold Council (WGC)`,
+        meta: [
+          `TO: The Executive Board, Leadership Council, Member Institutions, and Central Banking Strategic Committees of the World Gold Council (WGC)`,
+          `SUBJECT: Official Sovereign Manifesto & Invitation to Liberate Physical Gold and Co-Certify the World Aid Currency (WAC) Reserve Standard`,
+          `DATE: Official Publication Date — World White Book Volume I & II Ecosystem Release`
+        ],
+        paragraphs: [
+          `EXCELLENCIES & DISTINGUISHED GUARDIANS OF GLOBAL MONETARY WEALTH,`,
+          `1. The Historical Imperative: Gold as Humanity's Eternal Unencumbered Anchor — We address you today on behalf of the World Aid and Trade Organization (WATO), the Sovereign Genesis Fund (SGF), and the sovereign nations of the international community.`,
+          `As the World Gold Council (WGC), you stand as the premier global authority dedicated to upholding the market integrity, structural transparency, and monetary sanctity of physical gold. If any institution on Earth deeply understands the timeless, unencumbered value of gold as humanity's ultimate risk-free asset, it is the World Gold Council.`
+        ],
+        bullets: []
+      },
+      {
+        pageNum: 2,
+        folio: `Page 27 of 197`,
+        issuer: `GOLDCONOMICS · STRUCTURAL RETURN TO SOVEREIGN PHYSICAL ANCHOR`,
+        heading: `Liberating Sovereign Reserves from Unbacked Fiat Hegemony`,
+        meta: [
+          `DOCTRINE: GOLDCONOMICS — Reclaiming Global Trade from Debt-Based Fiat Illusions`,
+          `BENCHMARK ALIGNMENT: World Gold Council Empirical Central Bank Reserve Dynamics`
+        ],
+        paragraphs: [
+          `2. The Structural Vulnerability of Foreign Custodial Fiat Regimes — For over eighty years, international trade has been tethered to a centralized fiat monetary regime born out of geopolitical dominance rather than intrinsic economic equity. Developing nations were historically persuaded to store their national gold reserves in foreign vaults (such as the Bank of England or the Federal Reserve System).`,
+          `3. Domestic Gold Repatriation (SOFORA & GO for GORGE Protocol) — Under the Global On/off-ramp for Government Revenue Generation (GO for GORGE) Protocol and Sovereign Foreign Reserve Accounts (SOFORA), participating nations maintain 100% physical possession and custody of their national gold reserves within domestic, state-controlled Sovereign Vaults. No gold bullion leaves the nation's sovereign borders.`
+        ],
+        bullets: [
+          `Physical gold remains anchored inside domestic state vaults under 5-Key Cryptographic Multi-Signature custody.`,
+          `WGC empirical reserve management benchmarks validate gold as the sole risk-free collateral against currency devaluation and unilateral asset freezes.`
+        ]
+      },
+      {
+        pageNum: 3,
+        folio: `Page 28 of 197`,
+        issuer: `MATHEMATICAL INTEGRATION · 1 WAC = 1g 24k FINE GOLD`,
+        heading: `4. The WATO Solution: WAC, PoAM & Decoupled Sovereign Exchange`,
+        meta: [
+          `MONETARY PEG: 1 WAC = 1 gram of 24k Fine Gold = 100 Banc (Bancor)`,
+          `UTILITY COUNTERPART: WorldAid PAQET (WAP) — Hard Cap 1,000,000,000 WAP (100 Peace)`
+        ],
+        paragraphs: [
+          `To resolve systemic fiat vulnerability, the World Aid and Trade Organization (WATO) has engineered the World Aid Currency (WAC) and WorldAid PAQET (WAP) framework. Resurrecting John Maynard Keynes' 1944 Bancor standard through immutable smart contracts, WATO enforces four structural guarantees:`
+        ],
+        bullets: [
+          `Immutable Monetary Peg: Exactly 1 WAC is mathematically pegged to 1 gram of 24k fine gold (1 WAC = 1g 24k Gold), with a fractional subunit of 100 Banc.`,
+          `Sovereign Vaulting (GO for GORGE Protocol): Physical gold reserves are liberated from foreign correspondent banks and anchored directly in domestic SOFORA Vaults within participating sovereign nations.`,
+          `On-Chain Proof-of-Asset Mapping (PoAM): Reserves are verified in real time using Zero-Knowledge Proofs (ZKPs) and Chainlink Decentralized Oracle Networks (DONs), eliminating double-counting and auditing opacity.`,
+          `Absolute Seizure Immunity: WAC transactions operate via the Decoupled Sovereign Exchange (DSX) protocol, shielding state assets from unilateral sanctions, flash-loan manipulation, and predatory debt enforcement.`
+        ]
+      },
+      {
+        pageNum: 4,
+        folio: `Page 29 of 197`,
+        issuer: `FORMAL INVITATION & SOVEREIGN AUTHORITY · CC BY-NC-SA 4.0`,
+        heading: `5. Formal Invitation to the World Gold Council (WGC)`,
+        meta: [
+          `SIGNATORY: SAN T. (Sani-The-Great) — Sovereign Architect & Leader, OT for DaM`,
+          `GOVERNANCE INTEGRITY: 99% World DAO Treasury (WDT) / 1% OT for DaM Operational Allowance`
+        ],
+        paragraphs: [
+          `If the World Gold Council truly honors the sacred monetary heritage of gold, YOU ARE THE MOST QUALIFIED, LEGITIMATE, AND HISTORIC GLOBAL AUTHORITY TO JOIN AND INTEGRATE INTO THE WATO SOVEREIGN ECONOMIC ARCHITECTURE.`,
+          `We officially extend this Gold Open Invitation to the Executive Board and Member Institutions of the World Gold Council to align your global reserve standards with WATO. By co-certifying the WAC gold-backed reserve framework, the WGC will lead the historic transition from debt-based fiat instability to a gold-anchored global economy of shared prosperity.`,
+          `ISSUED UNDER THE SUPREME AUTHORITY OF THE WORLD AID AND TRADE ORGANIZATION — SAN T. (Sani-The-Great), Sovereign Architect & Leader, Organizing Team for DaM.`
+        ],
+        bullets: []
+      }
+    ];
+
+    let currentPdfPage = 1;
+    let currentPdfZoom = 100;
+
+    function renderPdfPage() {
+      const sheet = document.getElementById('pdf-sheet-frame');
+      const counter = document.getElementById('pdf-page-counter');
+      const prevBtn = document.getElementById('btn-prev-page');
+      const nextBtn = document.getElementById('btn-next-page');
+      if (!sheet) return;
+
+      const data = PDF_PAGES[currentPdfPage - 1];
+      if (!data) return;
+
+      if (counter) {
+        counter.textContent = `Page ${currentPdfPage} of ${PDF_PAGES.length}`;
+      }
+      if (prevBtn) prevBtn.disabled = currentPdfPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPdfPage >= PDF_PAGES.length;
+
+      for (let i = 1; i <= PDF_PAGES.length; i += 1) {
+        const thumb = document.getElementById(`thumb-${i}`);
+        if (thumb) {
+          if (i === currentPdfPage) {
+            thumb.setAttribute('aria-current', 'page');
+          } else {
+            thumb.removeAttribute('aria-current');
+          }
+        }
+      }
+
+      const metaHtml = data.meta.map(line => `<div>${escapeHtml(line)}</div>`).join('');
+      const paraHtml = data.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+      const bulletsHtml = data.bullets.length
+        ? `<ul class="pdf-sheet-list">${data.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+        : '';
+
+      sheet.innerHTML = `
+        <div class="pdf-sheet-header">
+          <div class="pdf-sheet-issuer">${escapeHtml(data.issuer)}</div>
+          <h3 class="pdf-sheet-heading">${escapeHtml(data.heading)}</h3>
+        </div>
+        <div class="pdf-sheet-meta">${metaHtml}</div>
+        <div class="pdf-sheet-body">${paraHtml}${bulletsHtml}</div>
+        <div class="pdf-sheet-footer">
+          <span>open-letter-to-wgc.pdf · World White Book Vol. I</span>
+          <span>World Aid and Trade Organization — Sovereign Economic Autonomy | ${escapeHtml(data.folio)}</span>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setPdfPage(page) {
+      if (page < 1 || page > PDF_PAGES.length) return;
+      currentPdfPage = page;
+      renderPdfPage();
+    }
+
+    function prevPdfPage() {
+      if (currentPdfPage > 1) {
+        currentPdfPage -= 1;
+        renderPdfPage();
+      }
+    }
+
+    function nextPdfPage() {
+      if (currentPdfPage < PDF_PAGES.length) {
+        currentPdfPage += 1;
+        renderPdfPage();
+      }
+    }
+
+    function setPdfZoom(zoom) {
+      currentPdfZoom = zoom;
+      const sheet = document.getElementById('pdf-sheet-frame');
+      if (sheet) {
+        sheet.classList.remove('pdf-sheet-zoom-85', 'pdf-sheet-zoom-100', 'pdf-sheet-zoom-115');
+        sheet.classList.add(`pdf-sheet-zoom-${zoom}`);
+      }
+      [85, 100, 115].forEach(z => {
+        const btn = document.getElementById(`zoom-${z}`);
+        if (btn) {
+          btn.classList.toggle('btn-active', z === zoom);
+        }
+      });
+    }
+
+    function printDossier() {
+      const msg = document.getElementById('pdf-status-msg');
+      if (msg) msg.textContent = `Preparing print dialog for open-letter-to-wgc.pdf…`;
+      window.print();
+    }
+
+    function copyDossierCitation() {
+      const citation = `SAN T. (Sani-The-Great), "Gold Open Invitation Letter to the World Gold Council (WGC)," The World White Book, Volume I: The Genesis Edition (WATO, Sept 2026), pp. 26-29, www.wato.world (CC BY-NC-SA 4.0).`;
+      const msg = document.getElementById('pdf-status-msg');
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(citation).then(() => {
+          if (msg) msg.textContent = `Archival citation copied to clipboard.`;
+        }).catch(() => {
+          if (msg) msg.textContent = `Citation ready: ${citation}`;
+        });
+      } else {
+        if (msg) msg.textContent = `Citation: ${citation}`;
+      }
+    }
+
+    // 2. Interactive Gold Reserve Converter
+    const UNIT_TO_GRAMS = {
+      tonnes: 1000000,
+      kg: 1000,
+      oz: 31.1034768,
+      grams: 1
+    };
+
+    function formatNumber(val) {
+      if (!Number.isFinite(val)) return '0';
+      if (val >= 1000) {
+        return Math.round(val).toLocaleString('en-US');
+      }
+      return val.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+
+    function computeReserveOutputs(massVal, unitKey) {
+      const safeMass = Math.max(0, Number(massVal) || 0);
+      const factor = UNIT_TO_GRAMS[unitKey] || 1;
+      const grams = safeMass * factor;
+      const wac = grams;
+      const banc = wac * 100;
+      const sgf99 = wac * 0.99;
+
+      const elGrams = document.getElementById('out-grams');
+      const elWac = document.getElementById('out-wac');
+      const elBanc = document.getElementById('out-banc');
+      const elSgf = document.getElementById('out-sgf-99');
+
+      if (elGrams) elGrams.textContent = `${formatNumber(grams)} g`;
+      if (elWac) elWac.textContent = `${formatNumber(wac)} WAC`;
+      if (elBanc) elBanc.textContent = `${formatNumber(banc)} Banc`;
+      if (elSgf) elSgf.textContent = `${formatNumber(sgf99)} WAC`;
+    }
+
+    function updateFromGoldMass(val) {
+      const unitSelect = document.getElementById('gold-unit-select');
+      const unitKey = unitSelect ? unitSelect.value : 'tonnes';
+      computeReserveOutputs(val, unitKey);
+    }
+
+    function updateFromGoldUnit(unitKey) {
+      const massInput = document.getElementById('gold-mass-input');
+      const massVal = massInput ? massInput.value : 0;
+      computeReserveOutputs(massVal, unitKey);
+    }
+
+    function setGoldPreset(amount, unitKey) {
+      const massInput = document.getElementById('gold-mass-input');
+      const unitSelect = document.getElementById('gold-unit-select');
+      if (massInput) massInput.value = amount;
+      if (unitSelect) unitSelect.value = unitKey;
+      computeReserveOutputs(amount, unitKey);
+    }
+
+    // 3. 5-Key SOFORA & zk-SNARK Audit Simulator
+    const signerState = [true, true, true, false, false];
+    const poamState = [true, true, true];
+
+    function updateAuditSimulator() {
+      const signedCount = signerState.filter(Boolean).length;
+      const poamCount = poamState.filter(Boolean).length;
+      const allKeys = signedCount === 5;
+      const allPoam = poamCount === 3;
+      const authorized = allKeys && allPoam;
+
+      signerState.forEach((active, idx) => {
+        const btn = document.getElementById(`key-${idx}`);
+        const badge = document.getElementById(`key-badge-${idx}`);
+        if (btn) btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (badge) {
+          badge.textContent = active ? `Signed` : `Pending`;
+          badge.className = active ? `badge badge-positive` : `badge badge-warning`;
+        }
+      });
+
+      poamState.forEach((active, idx) => {
+        const btn = document.getElementById(`poam-${idx}`);
+        const badge = document.getElementById(`poam-badge-${idx}`);
+        if (btn) btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (badge) {
+          badge.textContent = active ? `Verified` : `Unverified`;
+          badge.className = active ? `badge badge-positive` : `badge badge-warning`;
+        }
+      });
+
+      const quorumBadge = document.getElementById('sim-quorum-badge');
+      const execBadge = document.getElementById('sim-exec-badge');
+      const explain = document.getElementById('sim-status-explain');
+      const pubStmt = document.getElementById('zk-public-statement');
+      const digestEl = document.getElementById('zk-digest-output');
+
+      if (quorumBadge) {
+        quorumBadge.textContent = `${signedCount} / 5 Keys Signed`;
+      }
+
+      if (execBadge) {
+        execBadge.textContent = authorized ? `SOFORA Authorized (5/5 TSS)` : `Vault Operation Locked`;
+        execBadge.className = authorized ? `badge badge-positive` : `badge badge-warning`;
+      }
+
+      if (explain) {
+        if (authorized) {
+          explain.textContent = `5-of-5 constitutional covenant satisfied and all three PoAM audit gates verified. World Minting Engine (WME) clearing is authorized without exposing domestic vault coordinates.`;
+        } else if (!allPoam) {
+          explain.textContent = `PoAM consensus incomplete (${poamCount}/3 audit gates verified). All three geological, satellite, and oracle checks must pass before minting.`;
+        } else {
+          const remaining = 5 - signedCount;
+          explain.textContent = `${remaining} additional constitutional signature${remaining === 1 ? '' : 's'} required to reach the 5-of-5 MPC threshold for SOFORA vault execution.`;
+        }
+      }
+
+      const bitMask = signerState.map(b => (b ? '1' : '0')).join('') + poamState.map(b => (b ? '1' : '0')).join('');
+      const hexSeed = parseInt(bitMask, 2).toString(16).padStart(2, '0');
+
+      if (pubStmt) {
+        pubStmt.textContent = authorized
+          ? `PROOF_VERIFIED: reserve_tonnage >= 50.000 t Au (999.9) | POAM: 3/3 | COORD_HASH: [CLOAKED_BY_ZK_SNARK]`
+          : `PROOF_PENDING: reserve_tonnage >= 50.000 t Au (999.9) | POAM: ${poamCount}/3 | COORD_HASH: [CLOAKED_BY_ZK_SNARK]`;
+      }
+
+      if (digestEl) {
+        digestEl.textContent = authorized
+          ? `0x9f${hexSeed}e4c81b3a09d74e2c5a18b06f3d92a7c4e18b20f6d31_tss_5of5_confirmed`
+          : `0x7a${hexSeed}4e18b20f6d31...awaiting_${5 - signedCount}_keys_and_${3 - poamCount}_poam`;
+      }
+    }
+
+    function toggleSignerKey(index) {
+      if (index < 0 || index >= signerState.length) return;
+      signerState[index] = !signerState[index];
+      updateAuditSimulator();
+    }
+
+    function togglePoamLayer(index) {
+      if (index < 0 || index >= poamState.length) return;
+      poamState[index] = !poamState[index];
+      updateAuditSimulator();
+    }
+
+    function selectAllKeys() {
+      for (let i = 0; i < signerState.length; i += 1) signerState[i] = true;
+      for (let i = 0; i < poamState.length; i += 1) poamState[i] = true;
+      updateAuditSimulator();
+    }
+
+    function resetAuditSim() {
+      signerState[0] = true;
+      signerState[1] = true;
+      signerState[2] = true;
+      signerState[3] = false;
+      signerState[4] = false;
+      poamState[0] = true;
+      poamState[1] = true;
+      poamState[2] = true;
+      updateAuditSimulator();
+    }
+
+    // 4. Reveal observer & initial hydration
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPdfPage();
+      computeReserveOutputs(50, 'tonnes');
+      updateAuditSimulator();
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => obs.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('is-visible'));
+      }
+    });
+  </script>
+</body>
+</html>

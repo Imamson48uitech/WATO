@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>OT for DaM Guild — Organizing Team for Development and Maintenance | WATO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: user-requested #0b0f19 obsidian midnight with glassmorphic elevation */
+      --background: #0b0f19;
+      --surface-container-low: #0f1524;
+      --surface-container: rgba(17, 24, 42, 0.74);
+      --surface-container-solid: #11182a;
+      --surface-container-high: rgba(24, 34, 58, 0.88);
+      --surface-well: #080b13;
+
+      /* Text */
+      --on-surface: #eef2f6;
+      --on-surface-variant: #9aa8be;
+
+      /* Borders */
+      --outline: #364968;
+      --outline-variant: rgba(114, 150, 198, 0.2);
+      --outline-cyan: rgba(99, 199, 214, 0.36);
+      --outline-gold: rgba(232, 185, 84, 0.36);
+
+      /* Accents: Glacier Cyan & Sovereign 24k Gold */
+      --primary: #63c7d6;
+      --on-primary: #061016;
+      --primary-container: rgba(99, 199, 214, 0.14);
+      --on-primary-container: #cef5fb;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --gold: #e8b954;
+      --gold-bright: #f5d485;
+      --on-gold: #171104;
+      --gold-container: rgba(232, 185, 84, 0.13);
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #e8b954;
+      --data-3: #87d69b;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --glass-blur: blur(16px);
+      --panel-gradient: linear-gradient(155deg, rgba(22, 32, 54, 0.82) 0%, rgba(12, 18, 32, 0.72) 100%);
+      --gold-cyan-gradient: linear-gradient(120deg, var(--gold-bright) 0%, var(--gold) 42%, var(--primary) 100%);
+      --gold-cyan-bar: linear-gradient(90deg, var(--gold) 0%, var(--primary) 100%);
+      --hero-glow: radial-gradient(ellipse 68% 52% at 14% 8%, rgba(99, 199, 214, 0.14), transparent 62%), radial-gradient(ellipse 56% 48% at 88% 16%, rgba(232, 185, 84, 0.13), transparent 58%);
+      --glass-shadow: 0 14px 36px rgba(3, 6, 15, 0.48), inset 0 1px 0 rgba(238, 242, 246, 0.08);
+      --cyan-tint: rgba(99, 199, 214, 0.12);
+      --gold-tint: rgba(232, 185, 84, 0.12);
+      --sage-tint: rgba(135, 214, 155, 0.13);
+      --error-tint: rgba(242, 116, 116, 0.13);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .ambient-backdrop {
+      background-image: var(--hero-glow);
+      background-repeat: no-repeat;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+    p strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .mono-label-gold {
+      color: var(--gold);
+    }
+    .mono-label-muted {
+      color: var(--on-surface-variant);
+    }
+    .gradient-accent {
+      background: var(--gold-cyan-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Dynamic Header & Footer Fallback Styling */
+    .wato-nav-shell {
+      border-bottom: var(--hairline);
+      background: var(--surface-container);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+    }
+    .wato-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .wato-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+    }
+    .wato-brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded);
+      background: var(--gold-container);
+      border: 1px solid var(--outline-gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .wato-brand-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .wato-brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .wato-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .wato-nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .wato-nav-link:hover {
+      color: var(--primary);
+      background-color: var(--cyan-tint);
+    }
+    .wato-portal-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--gold);
+      background: var(--gold-tint);
+      border: 1px solid var(--outline-gold);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Glassmorphism panels */
+    .panel {
+      background: var(--panel-gradient);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: var(--hairline);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-gold {
+      border-color: var(--outline-gold);
+    }
+    .panel-cyan {
+      border-color: var(--outline-cyan);
+    }
+    .well {
+      background: var(--surface-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Hero section */
+    .hero-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-md);
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.07;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .btn-primary {
+      background: var(--gold-cyan-bar);
+      color: var(--on-primary);
+      border: none;
+      border-radius: var(--rounded);
+      padding: 0 var(--space-lg);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-lg);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--cyan-tint);
+      border-color: var(--primary);
+    }
+
+    /* Hero Charter Dossier Card */
+    .charter-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .charter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .charter-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .charter-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .charter-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-weight: 600;
+      text-align: right;
+    }
+    .charter-val-gold { color: var(--gold); }
+    .charter-val-cyan { color: var(--primary); }
+
+    /* KPI Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.3rem);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .metric-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .metric-note-sage { color: var(--tertiary); }
+    .metric-note-gold { color: var(--gold); }
+    .metric-note-cyan { color: var(--primary); }
+
+    /* Section Headers */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.14;
+      max-width: 34ch;
+    }
+
+    /* Section 1: Interactive Guild Architecture Schematic */
+    .arch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .schematic-well {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .node-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .node-btn {
+      background: var(--surface-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .node-btn:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .node-btn.is-active {
+      background: var(--cyan-tint);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .arch-detail {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .chip-cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid var(--outline-cyan);
+    }
+    .chip-gold {
+      background: var(--gold-tint);
+      color: var(--gold);
+      border: 1px solid var(--outline-gold);
+    }
+    .chip-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--outline-variant);
+    }
+    .spec-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .spec-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .spec-list li strong {
+      color: var(--on-surface);
+    }
+
+    /* Section 2: Satoshi Precedent Stepper */
+    .precedent-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .step-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      width: 100%;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .step-btn.is-active {
+      background: var(--gold-tint);
+      border-color: var(--gold);
+    }
+    .step-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .step-stage-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .callout-rule {
+      border-left: 3px solid var(--gold);
+      background: var(--surface-well);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .callout-rule-cyan {
+      border-left-color: var(--primary);
+    }
+
+    /* Section 3: 99/1 Split & SGEA Simulator */
+    .sim-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .mode-btn {
+      flex: 1 1 180px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-well);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn.is-active {
+      background: var(--cyan-tint);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .number-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-well);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-variant-numeric: tabular-nums;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-well);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .split-bar-track {
+      width: 100%;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-well);
+      border: var(--hairline);
+      overflow: hidden;
+      display: flex;
+    }
+    .split-bar-wdt {
+      background: var(--primary);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .split-bar-otdam {
+      background: var(--gold);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .alloc-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .alloc-tile {
+      background: var(--surface-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .alloc-figure {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Tables (no vertical rules, horizontal hairline) */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .wato-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .wato-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      font-weight: 500;
+    }
+    .wato-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    .wato-table td:first-child {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .wato-table .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Section 4: Team 15 Bi-Cameral Explorer & 30-Day Fail-Safe */
+    .chamber-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chamber-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-well);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chamber-btn.is-active {
+      background: var(--gold-tint);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+    .team15-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .failsafe-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .vault-status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .vault-tile {
+      background: var(--surface-well);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .bicameral-cards {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 519px) {
+      .bicameral-cards {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Safeguards & Footer */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .wato-footer-shell {
+      border-top: var(--hairline);
+      background: var(--surface-container-low);
+      padding: var(--space-2xl) var(--space-lg);
+    }
+    .wato-footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-xl);
+    }
+    .footer-note {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .hero-section,
+      .arch-layout,
+      .precedent-grid,
+      .sim-shell,
+      .team15-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .dual-input-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .wato-nav-inner {
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="ambient-backdrop">
+  <!-- Dynamic Header Container (fetched via JavaScript with standalone fallback) -->
+  <div id="header-container"></div>
+
+  <main class="page-grid">
+    <!-- HERO SECTION -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <span class="mono-label mono-label-gold">WATO Ecosystem Specification · Page 07 · Institutional Engineering Guild</span>
+        <h1 id="hero-heading" class="hero-title">
+          Organizing Team for <span class="gradient-accent">Development &amp; Maintenance</span>
+        </h1>
+        <p class="hero-lede">
+          Directed by Sovereign Architect <strong>SAN T.</strong> (<em>Sani-The-Great</em>), OT for DaM engineers the initial system prototypes, satellite-mesh node infrastructure, and cryptographic key management frameworks that anchor the World Aid and Trade Organization.
+        </p>
+        <div class="hero-actions">
+          <a href="#integrity-99-1" class="btn-primary">
+            <i data-lucide="shield-check" aria-hidden="true" width="16" height="16"></i>
+            Inspect 99/1 Split Model
+          </a>
+          <a href="#team-15" class="btn-secondary">
+            <i data-lucide="layers" aria-hidden="true" width="16" height="16"></i>
+            Team 15 Fallback Protocol
+          </a>
+        </div>
+      </div>
+
+      <aside class="panel panel-gold charter-card" aria-label="OT for DaM Constitutional Dossier">
+        <div class="mono-label mono-label-gold">Constitutional Guild Dossier</div>
+        <div class="charter-row">
+          <span class="charter-key">Architect &amp; Chief Organizer</span>
+          <span class="charter-val charter-val-gold">SAN T. (Sani-The-Great)</span>
+        </div>
+        <div class="charter-row">
+          <span class="charter-key">Legal Classification</span>
+          <span class="charter-val">R&amp;D &amp; Architectural Trust</span>
+        </div>
+        <div class="charter-row">
+          <span class="charter-key">SGF Minting Allowance</span>
+          <span class="charter-val charter-val-cyan">Strict 1.0% Cap (99% WDT)</span>
+        </div>
+        <div class="charter-row">
+          <span class="charter-key">Identity Doctrine</span>
+          <span class="charter-val">Satoshi Precedent (Reversible)</span>
+        </div>
+        <div class="charter-row">
+          <span class="charter-key">Executive Fail-Safe</span>
+          <span class="charter-val charter-val-gold">Team 15 · 30-Day Absence</span>
+        </div>
+        <div class="charter-row">
+          <span class="charter-key">Verification Standard</span>
+          <span class="charter-val">GitHub Open-Source &amp; 4-Phase Audit</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- KEY METRICS STRIP -->
+    <section class="metrics-strip" aria-label="Core Constitutional Parameters">
+      <article class="panel metric-tile">
+        <span class="mono-label mono-label-muted">Community Treasury Share</span>
+        <div class="metric-value">99.0%</div>
+        <span class="metric-note metric-note-cyan">Locked in Untouchable WDT</span>
+      </article>
+      <article class="panel metric-tile">
+        <span class="mono-label mono-label-muted">OT for DaM Cap</span>
+        <div class="metric-value">1.0%</div>
+        <span class="metric-note metric-note-gold">Prototyping, Nodes &amp; R&amp;D Trust</span>
+      </article>
+      <article class="panel metric-tile">
+        <span class="mono-label mono-label-muted">Civic Reserve Deduction</span>
+        <div class="metric-value">0.0%</div>
+        <span class="metric-note metric-note-sage">300M WAP Pool 100% Preserved</span>
+      </article>
+      <article class="panel metric-tile">
+        <span class="mono-label mono-label-muted">Absence Fail-Safe</span>
+        <div class="metric-value">30 Days</div>
+        <span class="metric-note metric-note-cyan">Auto-Transfers Command to Team 15</span>
+      </article>
+    </section>
+
+    <!-- SECTION 1: CORE PROTOTYPING & INFRASTRUCTURE OVERSIGHT -->
+    <section id="mandate" class="section-block reveal" aria-labelledby="mandate-heading">
+      <div class="section-header">
+        <span class="mono-label">01 · Core Technical Prototyping &amp; Infrastructure Stewardship</span>
+        <h2 id="mandate-heading" class="section-title">Decoupled Engineering Without Plutocratic or Operational Burden</h2>
+        <p>
+          Under Chapter XVI of <em>The World White Book</em>, OT for DaM operates as an insulated R&amp;D and Architectural Trust rather than a commercial operator. Systemic capital and operating costs—including Keynes Buildings, national delegations, and security audits—are funded directly from the 99% World DAO Treasury (WDT) and World Operational Bank (WOB), leaving OT for DaM free to safeguard core cryptography, node resilience, and smart contract integrity.
+        </p>
+      </div>
+
+      <div class="arch-layout">
+        <div class="panel panel-cyan schematic-well">
+          <div class="mono-label">Interactive Guild Architecture Map — Select a Subsystem</div>
+          <svg class="schematic-svg" viewBox="0 0 620 290" role="img" aria-label="OT for DaM Infrastructure Topology Diagram">
+            <defs>
+              <linearGradient id="linkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--gold)" />
+                <stop offset="100%" stop-color="var(--primary)" />
+              </linearGradient>
+            </defs>
+            <!-- Connection paths -->
+            <line x1="150" y1="75" x2="310" y2="75" stroke="url(#linkGrad)" stroke-width="2" stroke-dasharray="5 4" />
+            <line x1="310" y1="75" x2="480" y2="75" stroke="var(--primary)" stroke-width="2" />
+            <line x1="310" y1="75" x2="150" y2="215" stroke="var(--outline)" stroke-width="2" />
+            <line x1="310" y1="75" x2="310" y2="215" stroke="var(--primary)" stroke-width="2" />
+            <line x1="310" y1="75" x2="480" y2="215" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 4" />
+
+            <!-- Node: SAN T. / OT for DaM -->
+            <rect x="28" y="34" width="144" height="82" rx="10" fill="var(--surface-container-solid)" stroke="var(--gold)" stroke-width="1.5" />
+            <text x="100" y="64" text-anchor="middle" fill="var(--gold)" font-family="var(--font-label)" font-size="11">OT FOR DAM</text>
+            <text x="100" y="84" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">SAN T. Command</text>
+            <text x="100" y="101" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">GPG + IPFS Hash</text>
+
+            <!-- Node: World Blockchain -->
+            <rect x="238" y="34" width="144" height="82" rx="10" fill="var(--surface-container-solid)" stroke="var(--primary)" stroke-width="1.5" />
+            <text x="310" y="64" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">L1 EVM CORE</text>
+            <text x="310" y="84" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">World Blockchain</text>
+            <text x="310" y="101" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">WME · SGEA · WDT</text>
+
+            <!-- Node: Satellite Mesh -->
+            <rect x="448" y="34" width="144" height="82" rx="10" fill="var(--surface-container-solid)" stroke="var(--outline-cyan)" stroke-width="1.5" />
+            <text x="520" y="64" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">INFRASTRUCTURE</text>
+            <text x="520" y="84" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">Satellite RPC Mesh</text>
+            <text x="520" y="101" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">SOB Gateways</text>
+
+            <!-- Node: 4-Phase Audits -->
+            <rect x="28" y="174" width="144" height="82" rx="10" fill="var(--surface-container-solid)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <text x="100" y="204" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">VERIFICATION</text>
+            <text x="100" y="224" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">Tier-1 Audits</text>
+            <text x="100" y="241" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">Direct WDT Pay</text>
+
+            <!-- Node: MPC / SOFORA -->
+            <rect x="238" y="174" width="144" height="82" rx="10" fill="var(--surface-container-solid)" stroke="var(--outline)" stroke-width="1.5" />
+            <text x="310" y="204" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">KEY CUSTODY</text>
+            <text x="310" y="224" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">MPC &amp; 5-Key Vaults</text>
+            <text x="310" y="241" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">SOFORA Immunity</text>
+
+            <!-- Node: Team 15 Fallback -->
+            <rect x="448" y="174" width="144" height="82" rx="10" fill="var(--surface-container-solid)" stroke="var(--gold)" stroke-width="1.5" />
+            <text x="520" y="204" text-anchor="middle" fill="var(--gold)" font-family="var(--font-label)" font-size="11">SAFEGUARD</text>
+            <text x="520" y="224" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="13" font-weight="600">Team 15 Assembly</text>
+            <text x="520" y="241" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">30-Day Fallback</text>
+          </svg>
+
+          <div class="node-buttons" role="tablist" aria-label="Subsystem selectors">
+            <button type="button" class="node-btn is-active" id="node-btn-proto" onclick="selectArchNode('proto')">
+              <span>01 Prototyping</span>
+              <i data-lucide="cpu" aria-hidden="true" width="15" height="15"></i>
+            </button>
+            <button type="button" class="node-btn" id="node-btn-nodes" onclick="selectArchNode('nodes')">
+              <span>02 Satellite Nodes</span>
+              <i data-lucide="radio" aria-hidden="true" width="15" height="15"></i>
+            </button>
+            <button type="button" class="node-btn" id="node-btn-keys" onclick="selectArchNode('keys')">
+              <span>03 MPC &amp; Keys</span>
+              <i data-lucide="key-round" aria-hidden="true" width="15" height="15"></i>
+            </button>
+            <button type="button" class="node-btn" id="node-btn-audits" onclick="selectArchNode('audits')">
+              <span>04 Audit Pipeline</span>
+              <i data-lucide="shield" aria-hidden="true" width="15" height="15"></i>
+            </button>
+          </div>
+        </div>
+
+        <article class="panel arch-detail" id="arch-detail-panel" aria-live="polite">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <span class="status-chip chip-cyan" id="arch-badge">Core Technical Prototyping</span>
+            <h3 id="arch-title" style="font-size:var(--subhead-size);">World Blockchain L1 &amp; Smart Contract Genesis</h3>
+            <p id="arch-desc">
+              OT for DaM authors the foundational EVM-compatible Layer-1 genesis configuration, the immutable 99/1 USDTSplitterContract, the World Minting Engine (WME), and decoupled SGEA_WAC.sol / SGEA_WAP.sol settlement contracts.
+            </p>
+          </div>
+          <ul class="spec-list" id="arch-bullets">
+            <li><i data-lucide="check" aria-hidden="true" width="16" height="16"></i><span><strong>Security Standard:</strong> OpenZeppelin ReentrancyGuard, Checks-Effects-Interactions, and role-based AccessControl.</span></li>
+            <li><i data-lucide="check" aria-hidden="true" width="16" height="16"></i><span><strong>Governance Gating:</strong> 72-hour mandatory timelock on critical parameters and Multisig1 3-of-5 emergency pause controls.</span></li>
+            <li><i data-lucide="check" aria-hidden="true" width="16" height="16"></i><span><strong>Zero Custody:</strong> OT for DaM holds zero administrative keys capable of withdrawing from the 99% World DAO Treasury.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE SATOSHI PRECEDENT -->
+    <section id="satoshi-precedent" class="section-block reveal" aria-labelledby="precedent-heading">
+      <div class="section-header">
+        <span class="mono-label mono-label-gold">02 · The Satoshi Precedent &amp; Reversible Anonymity</span>
+        <h2 id="precedent-heading" class="section-title">Public Privacy Paired With Sovereign Regulatory Transparency</h2>
+        <p>
+          To insulate the World Blockchain codebase from targeted harassment or unipolar coercion while maintaining absolute accountability to sovereign states, Sovereign Architect SAN T. governs under the <strong>Doctrine of Reversible Anonymity</strong>: invisible to public crowds during Genesis, yet open by irrevocable authorization to legitimate national authorities.
+        </p>
+      </div>
+
+      <div class="precedent-grid">
+        <div class="step-nav" role="tablist" aria-label="Satoshi Precedent Protocol Stages">
+          <button type="button" class="step-btn is-active" id="prec-btn-0" onclick="selectPrecedentStage(0)">
+            <span class="mono-label mono-label-gold">Stage 01 · The Citizen Shield</span>
+            <span class="step-btn-title">Public Anonymity &amp; Chapter X Deferral</span>
+          </button>
+          <button type="button" class="step-btn" id="prec-btn-1" onclick="selectPrecedentStage(1)">
+            <span class="mono-label">Stage 02 · The Spaceship Mandate</span>
+            <span class="step-btn-title">Sovereign Open-Door Regulatory Disclosure</span>
+          </button>
+          <button type="button" class="step-btn" id="prec-btn-2" onclick="selectPrecedentStage(2)">
+            <span class="mono-label">Stage 03 · Zero-Knowledge Execution</span>
+            <span class="step-btn-title">GPG/PGP &amp; IPFS Commit-Reveal Command</span>
+          </button>
+          <button type="button" class="step-btn" id="prec-btn-3" onclick="selectPrecedentStage(3)">
+            <span class="mono-label mono-label-gold">Stage 04 · Duress Defense</span>
+            <span class="step-btn-title">Cryptographic Duress &amp; Anti-Extortion Rule</span>
+          </button>
+        </div>
+
+        <article class="panel panel-gold step-stage-panel" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="status-chip chip-gold" id="prec-chip">Satoshi Precedent · Stage 01</span>
+            <span class="mono-label mono-label-muted" id="prec-ref">WoW Book · Chapter I &amp; X</span>
+          </div>
+          <h3 id="prec-title" style="font-size:var(--subhead-size);">Public Anonymity During Genesis Deployment</h3>
+          <p id="prec-body">
+            Following the Satoshi Precedent, SAN T. remains completely anonymous to the global public throughout Volume I (The Genesis Edition). Chapter X—The Sovereign Declaration of the System Architect—is intentionally deferred until Volume II (The Sovereign Edition), to be published only upon Mainnet completion and full decentralized autonomy.
+          </p>
+          <div class="callout-rule" id="prec-callout">
+            <div class="mono-label mono-label-gold" style="margin-bottom:var(--space-xs);">Operational Verification Rule</div>
+            <p id="prec-rule" style="font-size:0.95rem;">
+              Protecting the physical identity and metadata of the chief architect prevents single-point coercion against the emerging Layer-1 protocol. Until Volume II, let the code and on-chain proofs speak for themselves.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: STRICT 99/1 FINANCIAL LIMITATION & OPEN-SOURCE VERIFICATION -->
+    <section id="integrity-99-1" class="section-block reveal" aria-labelledby="integrity-heading">
+      <div class="section-header">
+        <span class="mono-label">03 · Strict 99/1 Financial Limitation &amp; Open-Source Verification</span>
+        <h2 id="integrity-heading" class="section-title">Algorithmic Proof Against Developer Enrichment</h2>
+        <p>
+          Every contribution routed through the Sovereign Genesis Fund (SGF) and Sovereign Solidarity Registry (SSR) executes through the immutable <strong>USDTSplitterContract</strong>. Exactly 99% enters the community-governed World DAO Treasury (WDT), while OT for DaM is capped at 1%—and zero tokens are ever deducted from the 300,000,000 WAP public civic reserve.
+        </p>
+      </div>
+
+      <div class="sim-shell">
+        <div class="panel panel-cyan" style="display:flex; flex-direction:column; gap:var(--space-lg);">
+          <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <span class="mono-label">Programmatic Split Simulator</span>
+            <div class="mode-switch" role="tablist" aria-label="Simulation mode">
+              <button type="button" class="mode-btn is-active" id="mode-btn-sgf" onclick="setSimMode('sgf')">SGF 99/1 Capitalization</button>
+              <button type="button" class="mode-btn" id="mode-btn-sgea" onclick="setSimMode('sgea')">SGEA 0.5% Trade Yield</button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="sim-number" class="input-label" id="sim-input-label">Contribution Amount (USDT · Phase 1 Cap $50,000)</label>
+            <div class="dual-input-row">
+              <input type="range" id="sim-slider" class="range-input" min="1" max="50000" step="1" value="50000" oninput="syncFromSlider(this.value)" aria-label="Contribution amount slider">
+              <input type="number" id="sim-number" class="number-input" min="1" max="50000" step="1" value="50000" oninput="syncFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <span class="input-label">Reference Scenarios</span>
+            <div class="preset-row" id="sim-presets">
+              <button type="button" class="preset-btn" onclick="applySimPreset(1)">1 USDT (SSR Minimum)</button>
+              <button type="button" class="preset-btn" onclick="applySimPreset(10000)">$10,000 Early Grant</button>
+              <button type="button" class="preset-btn" onclick="applySimPreset(50000)">$50,000 Phase 1 Cap</button>
+            </div>
+          </div>
+
+          <div class="well" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="mono-label mono-label-muted">Visual Routing Split</span>
+              <span class="mono-label" id="split-ratio-label">99.0% WDT / 1.0% OT for DaM</span>
+            </div>
+            <div class="split-bar-track" role="img" aria-label="Programmatic routing ratio bar">
+              <div class="split-bar-wdt" id="split-bar-primary" style="width: 99%;"></div>
+              <div class="split-bar-otdam" id="split-bar-secondary" style="width: 1%;"></div>
+            </div>
+            <p id="sim-phase-note" style="font-size:0.88rem;">
+              At $50,000 USD, Phase 1 community contributions reach their hard cap—triggering transition to Phase 2 under full World DAO Treasury governance.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel" style="display:flex; flex-direction:column; gap:var(--space-lg);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="mono-label mono-label-gold" id="output-header">Programmatic Settlement Output</span>
+            <span class="status-chip chip-sage">Non-Custodial · Zero Human Hands</span>
+          </div>
+
+          <div class="alloc-cards">
+            <div class="alloc-tile">
+              <span class="mono-label" id="out-label-1">World DAO Treasury (99%)</span>
+              <div class="alloc-figure" id="out-val-1">$49,500.00</div>
+              <span class="metric-note" id="out-sub-1">Untouchable community reserve</span>
+            </div>
+            <div class="alloc-tile">
+              <span class="mono-label mono-label-gold" id="out-label-2">OT for DaM Cap (1%)</span>
+              <div class="alloc-figure" id="out-val-2">$500.00</div>
+              <span class="metric-note" id="out-sub-2">R&amp;D, nodes &amp; prototyping trust</span>
+            </div>
+            <div class="alloc-tile">
+              <span class="mono-label mono-label-muted" id="out-label-3">Civic Reserve Deduction</span>
+              <div class="alloc-figure" id="out-val-3">0.00 WAP</div>
+              <span class="metric-note metric-note-sage" id="out-sub-3">300M WAP Pool 100% intact</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="wato-table" aria-label="Allocation breakdown table">
+              <thead>
+                <tr>
+                  <th>Smart Contract Target</th>
+                  <th>Governance Rule</th>
+                  <th class="num-col">Share</th>
+                  <th class="num-col">Calculated</th>
+                </tr>
+              </thead>
+              <tbody id="sim-table-body">
+                <tr>
+                  <td>World DAO Treasury (WDT)</td>
+                  <td>100% World DAO (3+ WAP Quadratic Voting)</td>
+                  <td class="num-col">99.0%</td>
+                  <td class="num-col">$49,500.00</td>
+                </tr>
+                <tr>
+                  <td>OT for DaM Account (ODaM)</td>
+                  <td>Hardware, RPC nodes &amp; R&amp;D Trust only</td>
+                  <td class="num-col">1.0%</td>
+                  <td class="num-col">$500.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Open-Source Verification & Security Pipeline -->
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="mono-label">Open-Source Verification &amp; Four-Phase Audit Pipeline</span>
+            <h3 style="font-size:var(--subhead-size); margin-top:var(--space-xs);">Public Codebase Transparency &amp; Direct Settlement Audits</h3>
+          </div>
+          <span class="status-chip chip-cyan">CC BY-NC-SA 4.0 Open License</span>
+        </div>
+        <div class="table-wrap">
+          <table class="wato-table">
+            <thead>
+              <tr>
+                <th>Verification Layer</th>
+                <th>Protocol Enforcement</th>
+                <th>Institutional Safeguard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Codebase Repository</td>
+                <td>GitHub Open-Source Repositories &amp; WATO Scan</td>
+                <td>100% public visibility for global developer verification, line-by-line inspection, and reproducible builds.</td>
+              </tr>
+              <tr>
+                <td>Four-Phase Security Audit</td>
+                <td>Static Analysis, Manual Review, Formal Verification, Gas Optimization</td>
+                <td>Direct peer-to-peer payment from WDT to CertiK, OpenZeppelin, Hacken, and Quantstamp—zero developer intermediary access.</td>
+              </tr>
+              <tr>
+                <td>Contract Mutability Guard</td>
+                <td>72-Hour Mandatory Timelock &amp; AccessControl</td>
+                <td>Critical parameter updates require DAO consensus and delay enforcement; Multisig1 (3-of-5) handles emergency pause only.</td>
+              </tr>
+              <tr>
+                <td>Non-Commercial Covenant</td>
+                <td>Creative Commons BY-NC-SA 4.0 &amp; Non-Cloning Mandate</td>
+                <td>Prevents private developer enrichment or proprietary cloning by centralized corporate cartels.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BI-CAMERAL SAFEGUARD & TEAM 15 ASSEMBLY -->
+    <section id="team-15" class="section-block reveal" aria-labelledby="team15-heading">
+      <div class="section-header">
+        <span class="mono-label mono-label-gold">04 · Bi-Cameral Institutional Safeguard &amp; Team 15 Assembly</span>
+        <h2 id="team15-heading" class="section-title">Too Decentralized to Fail: Empowering the 15-Member Executive Vanguard</h2>
+        <p>
+          OT for DaM is constitutionally subordinated to a visible, publicly verifiable supranational body: <strong>Team 15 (Physical Executive Committee)</strong>. Operating alongside the bi-cameral governance of the <strong>World White Committee (WWC)</strong> and <strong>World DAO Members</strong>, Team 15 guarantees uninterrupted global liquidity and settlement continuity even if the Sovereign Architect is silenced or absent.
+        </p>
+      </div>
+
+      <div class="team15-grid">
+        <div class="panel" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <span class="mono-label mono-label-gold">Team 15 Specialized Directorates (5 Members Each · 3/5 Majority)</span>
+          <div class="chamber-tabs" role="tablist" aria-label="Team 15 directorates">
+            <button type="button" class="chamber-btn is-active" id="chamber-btn-monetary" onclick="selectChamber('monetary')">Monetary Council (5)</button>
+            <button type="button" class="chamber-btn" id="chamber-btn-infra" onclick="selectChamber('infra')">Infrastructure Guild (5)</button>
+            <button type="button" class="chamber-btn" id="chamber-btn-judicial" onclick="selectChamber('judicial')">Judicial Assembly (5)</button>
+          </div>
+          <div class="well" aria-live="polite" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+              <h3 id="chamber-title" style="font-size:var(--subhead-size);">The Monetary Council</h3>
+              <span class="status-chip chip-gold" id="chamber-quorum">3/5 Directorate Majority</span>
+            </div>
+            <p id="chamber-composition" style="font-size:0.95rem;">
+              <strong>Composition:</strong> Five leading international macroeconomists and central banking veterans whose identities are verified by central banks and sovereign courts.
+            </p>
+            <p id="chamber-mandate" style="font-size:0.95rem;">
+              <strong>Operational Mandate:</strong> Monitors Decentralized Oracle Networks (Chainlink DONs) and adjusts the Sovereign Liquidity Ratio in real time using Sovereign Resilience Index (SRI) data.
+            </p>
+          </div>
+
+          <div class="card-wrapper">
+            <div class="bicameral-cards">
+              <div class="well">
+                <span class="mono-label">Sovereign Chamber · WWC</span>
+                <p style="font-size:0.9rem; margin-top:var(--space-xs);">
+                  <strong>World White Committee:</strong> Tri-pillar delegations (Finance Minister, Central Bank Governor, Foreign Affairs Minister) operating under <strong>1 Nation = 1 Equal Vote</strong> with zero superpower veto.
+                </p>
+              </div>
+              <div class="well">
+                <span class="mono-label mono-label-gold">Civic Chamber · World DAO</span>
+                <p style="font-size:0.9rem; margin-top:var(--space-xs);">
+                  <strong>World DAO Members:</strong> Global citizens and builders utilizing <strong>Quadratic Voting</strong> (Voting Power = √Tokens Committed) to ratify laws and audit the 99% SGF Treasury.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 30-Day Protocol of Strategic Absence Simulator -->
+        <aside class="panel panel-gold failsafe-controls" aria-labelledby="failsafe-heading">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="mono-label mono-label-gold">Protocol of Strategic Absence</span>
+            <span class="status-chip chip-cyan" id="failsafe-status-chip">Heartbeat Active</span>
+          </div>
+          <h3 id="failsafe-heading" style="font-size:var(--subhead-size);">30-Day Cryptographic Fail-Safe Simulation</h3>
+          <p style="font-size:0.95rem;">
+            Advance the silent interval since SAN T.’s last GPG-signed heartbeat transaction to observe automated smart contract transition to Team 15 fallback keys.
+          </p>
+
+          <div class="input-group">
+            <label for="absence-slider" class="input-label">Days Since Last Master Key Heartbeat: <span id="absence-days-readout" style="color:var(--gold);">Day 4 / 30</span></label>
+            <input type="range" id="absence-slider" class="range-input" min="0" max="35" step="1" value="4" oninput="updateAbsenceDay(this.value)">
+          </div>
+
+          <div class="vault-status-grid" aria-live="polite">
+            <div class="vault-tile">
+              <span class="mono-label mono-label-muted">WDT Treasury</span>
+              <strong id="vault-wdt-state" style="color:var(--primary); font-family:var(--font-label); font-size:0.85rem;">DAO Quorum Active</strong>
+            </div>
+            <div class="vault-tile">
+              <span class="mono-label mono-label-muted">WME Minting</span>
+              <strong id="vault-wme-state" style="color:var(--primary); font-family:var(--font-label); font-size:0.85rem;">Standard Command</strong>
+            </div>
+            <div class="vault-tile">
+              <span class="mono-label mono-label-muted">SOFORA Vaults</span>
+              <strong id="vault-sofora-state" style="color:var(--tertiary); font-family:var(--font-label); font-size:0.85rem;">5-Key Sovereign Lock</strong>
+            </div>
+          </div>
+
+          <div class="callout-rule callout-rule-cyan" id="failsafe-callout">
+            <p id="failsafe-message" style="font-size:0.92rem;">
+              <strong>Nominal State (Day 4):</strong> Master architect heartbeat verified on-chain. Team 15 operates in visible advisory and judicial oversight while SAN T. signs protocol upgrades via GPG + IPFS Commit-Reveal.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 5: GOVERNANCE LIMITS & INSTITUTIONAL COMPLIANCE -->
+    <section id="safeguards" class="section-block reveal" aria-labelledby="safeguards-heading">
+      <div class="section-header">
+        <span class="mono-label">05 · Operational Boundaries &amp; Institutional Compliance Notices</span>
+        <h2 id="safeguards-heading" class="section-title">Codified Limits &amp; Public Goods Mandate</h2>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="wato-table" aria-label="OT for DaM Governance Limits and Technical Mandate">
+            <thead>
+              <tr>
+                <th>Operational Boundary</th>
+                <th>Protocol Enforcement</th>
+                <th>Institutional Safeguard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fund Cap Restriction</td>
+                <td>Strict 1.0% SGF Cap (0.5% SGEA Yield)</td>
+                <td>Core developers derive zero plutocratic wealth from public reserves; 99% enters WDT.</td>
+              </tr>
+              <tr>
+                <td>Codebase Repository</td>
+                <td>GitHub Open-Source &amp; CC BY-NC-SA 4.0</td>
+                <td>Public visibility for global developer verification, independent compilation, and audit scrutiny.</td>
+              </tr>
+              <tr>
+                <td>Executive Fallback</td>
+                <td>Team 15 Bi-Cameral Assembly</td>
+                <td>30-day silent threshold programmatically transfers fallback command if the lead architect is compromised.</td>
+              </tr>
+              <tr>
+                <td>Phase 1 Community Limit</td>
+                <td>$50,000 USD Hard Cap</td>
+                <td>Automatically triggers Phase 2 governance transition under World DAO Treasury and 99/1 SGF Split.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="panel">
+          <span class="mono-label mono-label-gold">Diplomatic Invitation Notice</span>
+          <h3 style="font-size:var(--subhead-size); margin:var(--space-sm) 0;">Open Global Cooperation</h3>
+          <p style="font-size:0.95rem;">
+            Outreach to Web3 grant platforms, decentralized infrastructure networks, AI enterprise systems, and global monetary institutions—including the International Monetary Fund (IMF), the World Bank Group, and the World Gold Council (WGC)—is strictly an <strong>open diplomatic invitation for global cooperation</strong>, not an executed commercial partnership.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="mono-label">Non-Securities &amp; Public Goods Notice</span>
+          <h3 style="font-size:var(--subhead-size); margin:var(--space-sm) 0;">Voluntary Infrastructure Grants</h3>
+          <p style="font-size:0.95rem;">
+            All contributions routed to the Sovereign Genesis Fund (SGF), World DAO Treasury (WDT), or Sovereign Solidarity Registry (SSR) are voluntary non-dilutive grants for public-good infrastructure. They do not represent securities, equities, debt instruments, or speculative yield contracts.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="mono-label mono-label-muted">Institutional Attribution</span>
+          <h3 style="font-size:var(--subhead-size); margin:var(--space-sm) 0;">Source Specifications</h3>
+          <p style="font-size:0.95rem;">
+            Compiled from <em>The World White Book (Volume I: The Genesis Edition)</em>, WATO Page 07 (OT for DaM Specification), Page 02 (SGF 99/1 Doctrine), Page 10 (Team 15 Physical Executive Committee), and the WATO Technical Roadmap. Official portal: <strong>www.wato.world</strong>.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dynamic Footer Container (fetched via JavaScript with standalone fallback) -->
+  <div id="footer-container"></div>
+
+  <script>
+    const ARCH_NODES = {
+      proto: {
+        badge: `Core Technical Prototyping`,
+        chipClass: `chip-cyan`,
+        title: `World Blockchain L1 & Smart Contract Genesis`,
+        desc: `OT for DaM authors the foundational EVM-compatible Layer-1 genesis configuration, the immutable 99/1 USDTSplitterContract, the World Minting Engine (WME), and decoupled SGEA_WAC.sol / SGEA_WAP.sol settlement contracts.`,
+        bullets: [
+          `<strong>Security Standard:</strong> OpenZeppelin ReentrancyGuard, Checks-Effects-Interactions, and role-based AccessControl.`,
+          `<strong>Governance Gating:</strong> 72-hour mandatory timelock on critical parameters and Multisig1 3-of-5 emergency pause controls.`,
+          `<strong>Zero Custody:</strong> OT for DaM holds zero administrative keys capable of withdrawing from the 99% World DAO Treasury.`
+        ]
+      },
+      nodes: {
+        badge: `Satellite-Mesh & RPC Infrastructure`,
+        chipClass: `chip-cyan`,
+        title: `Sovereign Operational Bank (SOB) & Satellite Fallbacks`,
+        desc: `To insulate participating nations from terrestrial fiber cuts, unilateral ISP blackouts, or host-nation interference, OT for DaM coordinates distributed public RPC nodes and satellite-backed mesh dispersal.`,
+        bullets: [
+          `<strong>Zero-Gas Subsidies:</strong> Administers the World Gas Fee Account (WGFA) architecture for frictionless civic participation.`,
+          `<strong>SOB Gateways:</strong> Maintains localized fiat-to-WAC/WAP banking rails with automated micro-tax splitters.`,
+          `<strong>Nationless Deployment:</strong> Operates without a centralized physical headquarters in any single geopolitical jurisdiction.`
+        ]
+      },
+      keys: {
+        badge: `Cryptographic Key Custody`,
+        chipClass: `chip-gold`,
+        title: `MPC Threshold Signatures & 5-Key Sovereign Vaults`,
+        desc: `Single private keys represent an unacceptable failure point. OT for DaM architects Multi-Party Computation (MPC) and Threshold Signature Schemes (TSS) protecting SOFORA vaults and treasury rails.`,
+        bullets: [
+          `<strong>5-Key Sovereign Consensus:</strong> Requires simultaneous authorization from Head of State, Finance Minister, Foreign Minister, Central Bank Governor, and World DAO Delegate.`,
+          `<strong>Asset Seizure Immunity:</strong> Physical gold remains in domestic sovereign vaults verified on-chain via Proof-of-Asset Mapping (PoAM) ZK proofs.`,
+          `<strong>Oracle Integrity:</strong> Multi-source Chainlink DONs enforce 0.5% deviation caps, TWAP protection, and 12–24h staleness circuit breakers.`
+        ]
+      },
+      audits: {
+        badge: `Tier-1 Security Pipeline`,
+        chipClass: `chip-sage`,
+        title: `Four-Phase Security Certification & Direct Settlement`,
+        desc: `Before sovereign foreign reserves enter Mainnet settlement, every core smart contract undergoes rigorous Four-Phase Certification funded directly from the World DAO Treasury without developer intermediation.`,
+        bullets: [
+          `<strong>Certified Partners:</strong> Open invitation and direct-settlement architecture targeting CertiK, OpenZeppelin, Hacken, and Quantstamp.`,
+          `<strong>Four-Phase Rigor:</strong> Enforces Static Analysis, Manual Line-by-Line Review, Formal Mathematical Verification, and Gas Optimization.`,
+          `<strong>Anti-Arbitrage Engine:</strong> Circuit breakers automatically pause minting if oracle feeds stall or anomalous slippage occurs.`
+        ]
+      }
+    };
+
+    const PRECEDENT_STAGES = [
+      {
+        chip: `Satoshi Precedent · Stage 01`,
+        ref: `WoW Book · Chapter I & X`,
+        title: `Public Anonymity During Genesis Deployment`,
+        body: `Following the Satoshi Precedent, SAN T. remains completely anonymous to the global public throughout Volume I (The Genesis Edition). Chapter X—The Sovereign Declaration of the System Architect—is intentionally deferred until Volume II (The Sovereign Edition), to be published only upon Mainnet completion and full decentralized autonomy.`,
+        ruleLabel: `Operational Verification Rule`,
+        rule: `Protecting the physical identity and metadata of the chief architect prevents single-point coercion against the emerging Layer-1 protocol. Until Volume II, let the code and on-chain proofs speak for themselves.`
+      },
+      {
+        chip: `The Spaceship Mandate · Stage 02`,
+        ref: `WoW Book · Sovereign Open-Door Decree`,
+        title: `Irrevocable Transparency for Sovereign Security Agencies`,
+        body: `In stark contrast to illicit actors, SAN T. maintains 100% transparency toward legitimate sovereign governments and national security agencies. The official portal domain www.wato.world was registered via Spaceship without hidden proxies or forged documentation.`,
+        ruleLabel: `Permanent Disclosure Authorization`,
+        rule: `WATO grants irrevocable, permanent authorization to Spaceship to release 100% of registration details, purchase records, and identity files to any sovereign state, regulatory board, or intelligence agency upon formal inquiry.`
+      },
+      {
+        chip: `Covert Command Protocol · Stage 03`,
+        ref: `WoW Book · Cryptographic Delivery`,
+        title: `GPG/PGP Signing & IPFS Commit-Reveal Execution`,
+        body: `Technical directives are never transmitted through vulnerable centralized email or messaging channels. Every executive update from SAN T. is signed using the master OT for DaM private key, whose public counterpart is hardcoded in the World Blockchain Genesis Block.`,
+        ruleLabel: `Decentralized Verification Flow`,
+        rule: `Encrypted command payloads are uploaded to IPFS, their cryptographic hashes are committed on-chain, and Team 15 members apply split-share keys to decrypt and verify authenticity with mathematical certainty.`
+      },
+      {
+        chip: `Duress Disclaimer · Stage 04`,
+        ref: `WoW Book · Emergency Fail-Safe`,
+        title: `Zero Trust in Unverified Channels & Anti-Extortion Shield`,
+        body: `Under the Sovereign Cryptographic Duress Disclaimer, the global populace, central banks, and World DAO participants must reject any harmful or compromising directive—even if broadcast from SAN T.’s personal email, social handles, or hardware devices.`,
+        ruleLabel: `Immutable Authentication Mandate`,
+        rule: `No executive instruction is valid unless cryptographically signed by SAN T.’s immutable GPG/PGP master key and ratified by decentralized World DAO smart contract consensus. The network cannot be coerced or halted.`
+      }
+    ];
+
+    const CHAMBERS = {
+      monetary: {
+        title: `The Monetary Council`,
+        quorum: `3/5 Directorate Majority`,
+        composition: `<strong>Composition:</strong> Five leading international macroeconomists and central banking veterans whose identities are verified by central banks and sovereign courts.`,
+        mandate: `<strong>Operational Mandate:</strong> Monitors Decentralized Oracle Networks (Chainlink DONs) and adjusts the Sovereign Liquidity Ratio in real time using Sovereign Resilience Index (SRI) data.`
+      },
+      infra: {
+        title: `The Infrastructure Guild`,
+        quorum: `3/5 Directorate Majority`,
+        composition: `<strong>Composition:</strong> Five elite computer scientists and distributed systems architects publicly accountable for core network stability.`,
+        mandate: `<strong>Operational Mandate:</strong> Oversees deployment of the independent World Blockchain, maintains satellite-mesh consensus nodes, and stabilizes Sovereign Operational Bank (SOB) gateways.`
+      },
+      judicial: {
+        title: `The Judicial Assembly`,
+        quorum: `3/5 Directorate Majority`,
+        composition: `<strong>Composition:</strong> Five renowned scholars of international jurisprudence and blockchain constitutional law.`,
+        mandate: `<strong>Operational Mandate:</strong> Administers the WATO Digital Supreme Court (WDSC) with 15 anonymous ZK-selected jurors, defends economic sovereignty, and verifies cross-border trade treaty compliance.`
+      }
+    };
+
+    let currentSimMode = `sgf`;
+
+    function formatCurrency(val, unit) {
+      if (unit === `WAC`) {
+        if (val >= 1e9) return (val / 1e9).toFixed(2) + `B WAC`;
+        if (val >= 1e6) return (val / 1e6).toFixed(2) + `M WAC`;
+        return val.toLocaleString(`en-US`, { maximumFractionDigits: 0 }) + ` WAC`;
+      }
+      return `$` + val.toLocaleString(`en-US`, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function selectArchNode(key) {
+      const data = ARCH_NODES[key];
+      if (!data) return;
+      const keys = Object.keys(ARCH_NODES);
+      keys.forEach(function(k) {
+        const btn = document.getElementById(`node-btn-` + k);
+        if (btn) btn.classList.toggle(`is-active`, k === key);
+      });
+      const badge = document.getElementById(`arch-badge`);
+      const title = document.getElementById(`arch-title`);
+      const desc = document.getElementById(`arch-desc`);
+      const bullets = document.getElementById(`arch-bullets`);
+      if (badge) {
+        badge.textContent = data.badge;
+        badge.className = `status-chip ` + data.chipClass;
+      }
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (bullets) {
+        bullets.innerHTML = data.bullets.map(function(b) {
+          return `<li><span class="mono-label" aria-hidden="true">→</span><span>` + b + `</span></li>`;
+        }).join(``);
+      }
+    }
+
+    function selectPrecedentStage(idx) {
+      const stage = PRECEDENT_STAGES[idx];
+      if (!stage) return;
+      PRECEDENT_STAGES.forEach(function(_, i) {
+        const btn = document.getElementById(`prec-btn-` + i);
+        if (btn) btn.classList.toggle(`is-active`, i === idx);
+      });
+      const chip = document.getElementById(`prec-chip`);
+      const ref = document.getElementById(`prec-ref`);
+      const title = document.getElementById(`prec-title`);
+      const body = document.getElementById(`prec-body`);
+      const rule = document.getElementById(`prec-rule`);
+      const callout = document.getElementById(`prec-callout`);
+      if (chip) chip.textContent = stage.chip;
+      if (ref) ref.textContent = stage.ref;
+      if (title) title.textContent = stage.title;
+      if (body) body.textContent = stage.body;
+      if (rule) rule.textContent = stage.rule;
+      if (callout) {
+        const labelEl = callout.querySelector(`.mono-label`);
+        if (labelEl) labelEl.textContent = stage.ruleLabel;
+      }
+    }
+
+    function setSimMode(mode) {
+      currentSimMode = mode;
+      const btnSgf = document.getElementById(`mode-btn-sgf`);
+      const btnSgea = document.getElementById(`mode-btn-sgea`);
+      if (btnSgf) btnSgf.classList.toggle(`is-active`, mode === `sgf`);
+      if (btnSgea) btnSgea.classList.toggle(`is-active`, mode === `sgea`);
+
+      const slider = document.getElementById(`sim-slider`);
+      const num = document.getElementById(`sim-number`);
+      const label = document.getElementById(`sim-input-label`);
+      const presets = document.getElementById(`sim-presets`);
+
+      if (mode === `sgf`) {
+        if (label) label.textContent = `Contribution Amount (USDT · Phase 1 Cap $50,000)`;
+        if (slider) { slider.min = 1; slider.max = 50000; slider.step = 1; slider.value = 50000; }
+        if (num) { num.min = 1; num.max = 50000; num.step = 1; num.value = 50000; }
+        if (presets) {
+          presets.innerHTML = `<button type="button" class="preset-btn" onclick="applySimPreset(1)">1 USDT (SSR Minimum)</button><button type="button" class="preset-btn" onclick="applySimPreset(10000)">$10,000 Early Grant</button><button type="button" class="preset-btn" onclick="applySimPreset(50000)">$50,000 Phase 1 Cap</button>`;
+        }
+      } else {
+        if (label) label.textContent = `Systemic SGEA Commission Pool (WAC · Active Circulation)`;
+        if (slider) { slider.min = 100000; slider.max = 500000000; slider.step = 100000; slider.value = 100000000; }
+        if (num) { num.min = 100000; num.max = 500000000; num.step = 100000; num.value = 100000000; }
+        if (presets) {
+          presets.innerHTML = `<button type="button" class="preset-btn" onclick="applySimPreset(1000000)">1M WAC Pool</button><button type="button" class="preset-btn" onclick="applySimPreset(100000000)">100M WAC Pool</button><button type="button" class="preset-btn" onclick="applySimPreset(500000000)">500M WAC Pool</button>`;
+        }
+      }
+      updateSimOutputs();
+    }
+
+    function syncFromSlider(val) {
+      const num = document.getElementById(`sim-number`);
+      if (num) num.value = val;
+      updateSimOutputs();
+    }
+
+    function syncFromNumber(val) {
+      const slider = document.getElementById(`sim-slider`);
+      const num = document.getElementById(`sim-number`);
+      const minVal = currentSimMode === `sgf` ? 1 : 100000;
+      const maxVal = currentSimMode === `sgf` ? 50000 : 500000000;
+      let parsed = Number(val);
+      if (!Number.isFinite(parsed) || parsed < minVal) parsed = minVal;
+      if (parsed > maxVal) parsed = maxVal;
+      if (slider) slider.value = parsed;
+      if (num && Number(num.value) !== parsed) num.value = parsed;
+      updateSimOutputs();
+    }
+
+    function applySimPreset(val) {
+      const slider = document.getElementById(`sim-slider`);
+      const num = document.getElementById(`sim-number`);
+      if (slider) slider.value = val;
+      if (num) num.value = val;
+      updateSimOutputs();
+    }
+
+    function updateSimOutputs() {
+      const slider = document.getElementById(`sim-slider`);
+      const amount = slider ? Number(slider.value) : 50000;
+
+      const ratioLabel = document.getElementById(`split-ratio-label`);
+      const barPrimary = document.getElementById(`split-bar-primary`);
+      const barSecondary = document.getElementById(`split-bar-secondary`);
+      const phaseNote = document.getElementById(`sim-phase-note`);
+      const outHeader = document.getElementById(`output-header`);
+
+      const l1 = document.getElementById(`out-label-1`);
+      const v1 = document.getElementById(`out-val-1`);
+      const s1 = document.getElementById(`out-sub-1`);
+      const l2 = document.getElementById(`out-label-2`);
+      const v2 = document.getElementById(`out-val-2`);
+      const s2 = document.getElementById(`out-sub-2`);
+      const l3 = document.getElementById(`out-label-3`);
+      const v3 = document.getElementById(`out-val-3`);
+      const s3 = document.getElementById(`out-sub-3`);
+      const tbody = document.getElementById(`sim-table-body`);
+
+      if (currentSimMode === `sgf`) {
+        const wdtShare = amount * 0.99;
+        const otdamShare = amount * 0.01;
+        const capPct = Math.min(100, (amount / 50000) * 100).toFixed(1);
+
+        if (outHeader) outHeader.textContent = `SGF 99/1 Capitalization Routing`;
+        if (ratioLabel) ratioLabel.textContent = `99.0% WDT / 1.0% OT for DaM`;
+        if (barPrimary) barPrimary.style.width = `99%`;
+        if (barSecondary) barSecondary.style.width = `1%`;
+        if (phaseNote) {
+          phaseNote.textContent = amount >= 50000
+            ? `Phase 1 Cap Reached (100% of $50,000 USD): Smart contracts automatically trigger Phase 2 under full World DAO Treasury governance.`
+            : `Represents ` + capPct + `% of the strict $50,000 USD Phase 1 Community Cap prior to automatic Phase 2 World DAO transition.`;
+        }
+        if (l1) l1.textContent = `World DAO Treasury (99%)`;
+        if (v1) v1.textContent = formatCurrency(wdtShare, `USD`);
+        if (s1) s1.textContent = `Untouchable community reserve`;
+        if (l2) l2.textContent = `OT for DaM Cap (1%)`;
+        if (v2) v2.textContent = formatCurrency(otdamShare, `USD`);
+        if (s2) s2.textContent = `R&D, nodes & prototyping trust`;
+        if (l3) l3.textContent = `Civic Reserve Deduction`;
+        if (v3) v3.textContent = `0.00 WAP`;
+        if (s3) s3.textContent = `300M WAP Pool 100% intact`;
+
+        if (tbody) {
+          tbody.innerHTML = `
+            <tr>
+              <td>World DAO Treasury (WDT)</td>
+              <td>100% World DAO (3+ WAP Quadratic Voting)</td>
+              <td class="num-col">99.0%</td>
+              <td class="num-col">` + formatCurrency(wdtShare, `USD`) + `</td>
+            </tr>
+            <tr>
+              <td>OT for DaM Account (ODaM)</td>
+              <td>Hardware, RPC nodes &amp; R&amp;D Trust only</td>
+              <td class="num-col">1.0%</td>
+              <td class="num-col">` + formatCurrency(otdamShare, `USD`) + `</td>
+            </tr>
+            <tr>
+              <td>Public Civic Reserve (300M WAP)</td>
+              <td>Strictly preserved for SSR citizen enrollment</td>
+              <td class="num-col">0.0% Deducted</td>
+              <td class="num-col">0.00 WAP</td>
+            </tr>
+          `;
+        }
+      } else {
+        const publicShare = amount * 0.995;
+        const otdamYield = amount * 0.005;
+        const activeCountries = amount * 0.75;
+        const daoMembers = amount * 0.10;
+        const unAlloc = amount * 0.075;
+        const w3Soldiers = amount * 0.03;
+        const ifrcAlloc = amount * 0.02;
+        const sysReserve = amount * 0.02;
+
+        if (outHeader) outHeader.textContent = `SGEA High-Velocity Yield Distribution`;
+        if (ratioLabel) ratioLabel.textContent = `99.5% Public & Sovereign / 0.5% OT for DaM`;
+        if (barPrimary) barPrimary.style.width = `99.5%`;
+        if (barSecondary) barSecondary.style.width = `0.5%`;
+        if (phaseNote) {
+          phaseNote.textContent = `During active circulation, restricting OT for DaM to 0.5% SGEA yield eliminates trade friction while funding perpetual security oversight.`;
+        }
+        if (l1) l1.textContent = `Sovereign & Civic Pool (99.5%)`;
+        if (v1) v1.textContent = formatCurrency(publicShare, `WAC`);
+        if (s1) s1.textContent = `Nations, DAO, UN, IFRC &amp; W3+`;
+        if (l2) l2.textContent = `OT for DaM SGEA Yield (0.5%)`;
+        if (v2) v2.textContent = formatCurrency(otdamYield, `WAC`);
+        if (s2) s2.textContent = `Founder IP Royalty &amp; R&amp;D Trust`;
+        if (l3) l3.textContent = `WATO Active Countries (75%)`;
+        if (v3) v3.textContent = formatCurrency(activeCountries, `WAC`);
+        if (s3) s3.textContent = `WACR sovereign distribution`;
+
+        if (tbody) {
+          tbody.innerHTML = `
+            <tr>
+              <td>WATO Active Countries (WACR)</td>
+              <td>Programmatic sovereign trade endowment</td>
+              <td class="num-col">75.0%</td>
+              <td class="num-col">` + formatCurrency(activeCountries, `WAC`) + `</td>
+            </tr>
+            <tr>
+              <td>World DAO Members (WMR)</td>
+              <td>Quadratic governance participant yield</td>
+              <td class="num-col">10.0%</td>
+              <td class="num-col">` + formatCurrency(daoMembers, `WAC`) + `</td>
+            </tr>
+            <tr>
+              <td>United Nations Humanitarian Share</td>
+              <td>Direct SGEA humanitarian disbursement</td>
+              <td class="num-col">7.5%</td>
+              <td class="num-col">` + formatCurrency(unAlloc, `WAC`) + `</td>
+            </tr>
+            <tr>
+              <td>W3+ Soldiers Reward Contract</td>
+              <td>Proof-of-Competence civic outreach</td>
+              <td class="num-col">3.0%</td>
+              <td class="num-col">` + formatCurrency(w3Soldiers, `WAC`) + `</td>
+            </tr>
+            <tr>
+              <td>IFRC Disaster Relief</td>
+              <td>Emergency humanitarian bridge liquidity</td>
+              <td class="num-col">2.0%</td>
+              <td class="num-col">` + formatCurrency(ifrcAlloc, `WAC`) + `</td>
+            </tr>
+            <tr>
+              <td>Systemic Liquidity Buffer</td>
+              <td>Ecosystem settlement stabilization</td>
+              <td class="num-col">2.0%</td>
+              <td class="num-col">` + formatCurrency(sysReserve, `WAC`) + `</td>
+            </tr>
+            <tr>
+              <td>OT for DaM Account (ODaM)</td>
+              <td>Perpetual Architectural Royalty &amp; Audit Trust</td>
+              <td class="num-col">0.5%</td>
+              <td class="num-col">` + formatCurrency(otdamYield, `WAC`) + `</td>
+            </tr>
+          `;
+        }
+      }
+    }
+
+    function selectChamber(key) {
+      const ch = CHAMBERS[key];
+      if (!ch) return;
+      Object.keys(CHAMBERS).forEach(function(k) {
+        const btn = document.getElementById(`chamber-btn-` + k);
+        if (btn) btn.classList.toggle(`is-active`, k === key);
+      });
+      const t = document.getElementById(`chamber-title`);
+      const q = document.getElementById(`chamber-quorum`);
+      const c = document.getElementById(`chamber-composition`);
+      const m = document.getElementById(`chamber-mandate`);
+      if (t) t.textContent = ch.title;
+      if (q) q.textContent = ch.quorum;
+      if (c) c.innerHTML = ch.composition;
+      if (m) m.innerHTML = ch.mandate;
+    }
+
+    function updateAbsenceDay(rawVal) {
+      const days = Number(rawVal);
+      const readout = document.getElementById(`absence-days-readout`);
+      const chip = document.getElementById(`failsafe-status-chip`);
+      const wdt = document.getElementById(`vault-wdt-state`);
+      const wme = document.getElementById(`vault-wme-state`);
+      const sofora = document.getElementById(`vault-sofora-state`);
+      const msg = document.getElementById(`failsafe-message`);
+
+      if (readout) readout.textContent = `Day ` + days + ` / 30`;
+
+      if (days < 30) {
+        if (chip) {
+          chip.textContent = `Heartbeat Active`;
+          chip.className = `status-chip chip-cyan`;
+        }
+        if (wdt) { wdt.textContent = `DAO Quorum Active`; wdt.style.color = `var(--primary)`; }
+        if (wme) { wme.textContent = `Standard Command`; wme.style.color = `var(--primary)`; }
+        if (sofora) { sofora.textContent = `5-Key Sovereign Lock`; sofora.style.color = `var(--tertiary)`; }
+        if (msg) {
+          msg.innerHTML = `<strong>Nominal State (Day ` + days + `):</strong> Master architect heartbeat verified within the 30-day window. Team 15 executes visible oversight while SAN T. signs protocol directives via GPG + IPFS Commit-Reveal.`;
+        }
+      } else {
+        if (chip) {
+          chip.textContent = `Fallback Activated`;
+          chip.className = `status-chip chip-gold`;
+        }
+        if (wdt) { wdt.textContent = `Team 15 Fallback`; wdt.style.color = `var(--gold)`; }
+        if (wme) { wme.textContent = `3/5 Committee Ops`; wme.style.color = `var(--gold)`; }
+        if (sofora) { sofora.textContent = `Zero Downtime`; sofora.style.color = `var(--tertiary)`; }
+        if (msg) {
+          msg.innerHTML = `<strong>30-Day Threshold Reached (Day ` + days + `):</strong> Smart contracts flag Strategic Absence and programmatically unlock Team 15 fallback keys across WDT, WME, and SOFORA. Global clearing and aid flows continue without a second of downtime.`;
+        }
+      }
+    }
+
+    function renderFallbackHeader() {
+      const el = document.getElementById(`header-container`);
+      if (!el) return;
+      el.innerHTML = `
+        <header class="wato-nav-shell">
+          <div class="wato-nav-inner">
+            <a href="#hero-heading" class="wato-brand">
+              <span class="wato-brand-mark" aria-hidden="true">W</span>
+              <span>
+                <span class="wato-brand-title">WATO · OT for DaM Guild</span>
+                <span class="wato-brand-sub">World Aid and Trade Organization</span>
+              </span>
+            </a>
+            <nav class="wato-nav-links" aria-label="Section Navigation">
+              <a href="#mandate" class="wato-nav-link">Prototyping</a>
+              <a href="#satoshi-precedent" class="wato-nav-link">Satoshi Precedent</a>
+              <a href="#integrity-99-1" class="wato-nav-link">99/1 Split</a>
+              <a href="#team-15" class="wato-nav-link">Team 15</a>
+              <a href="#safeguards" class="wato-nav-link">Safeguards</a>
+            </nav>
+            <span class="wato-portal-tag">www.wato.world</span>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderFallbackFooter() {
+      const el = document.getElementById(`footer-container`);
+      if (!el) return;
+      el.innerHTML = `
+        <footer class="wato-footer-shell">
+          <div class="wato-footer-inner">
+            <div>
+              <div class="mono-label mono-label-gold" style="margin-bottom:var(--space-sm);">WATO Institutional Portal</div>
+              <p class="footer-note">
+                World Aid and Trade Organization (WATO) — Global Currency, Saving Lives. Nationless, permissionless economic architecture anchored to physical 24k gold and Mercy Logic.
+              </p>
+            </div>
+            <div>
+              <div class="mono-label" style="margin-bottom:var(--space-sm);">Guild Governance</div>
+              <p class="footer-note">
+                Organizing Team for Development and Maintenance (OT for DaM), directed by Sovereign Architect SAN T. Subject to Team 15 Assembly 30-day fallback and World DAO 99/1 Doctrine.
+              </p>
+            </div>
+            <div>
+              <div class="mono-label mono-label-muted" style="margin-bottom:var(--space-sm);">License &amp; Portal</div>
+              <p class="footer-note">
+                Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0). Official Diplomatic Portal: <strong>www.wato.world</strong>.
+              </p>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    async function loadDynamicChrome() {
+      try {
+        const resHeader = await fetch(`header.html`);
+        if (resHeader.ok) {
+          const html = await resHeader.text();
+          const container = document.getElementById(`header-container`);
+          if (container && html.trim()) {
+            container.innerHTML = html;
+          } else {
+            renderFallbackHeader();
+          }
+        } else {
+          renderFallbackHeader();
+        }
+      } catch (e) {
+        renderFallbackHeader();
+      }
+
+      try {
+        const resFooter = await fetch(`footer.html`);
+        if (resFooter.ok) {
+          const html = await resFooter.text();
+          const container = document.getElementById(`footer-container`);
+          if (container && html.trim()) {
+            container.innerHTML = html;
+          } else {
+            renderFallbackFooter();
+          }
+        } else {
+          renderFallbackFooter();
+        }
+      } catch (e) {
+        renderFallbackFooter();
+      }
+    }
+
+    function initScrollReveals() {
+      const nodes = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        nodes.forEach(function(n) { n.classList.add(`is-visible`); });
+        return;
+      }
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      nodes.forEach(function(n) { obs.observe(n); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      loadDynamicChrome();
+      updateSimOutputs();
+      updateAbsenceDay(4);
+      initScrollReveals();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
