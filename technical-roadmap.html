@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="layout.css">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="neon_noir">
+  <title>WATO Technical Roadmap — 12-Month Deployment Specification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces */
+      --background: #070b12;
+      --surface-container-low: #0c121e;
+      --surface-container: #111929;
+      --surface-container-high: #172236;
+      --surface-glass: rgba(15, 23, 38, 0.72);
+      --surface-glass-strong: rgba(20, 30, 48, 0.88);
+
+      /* Text */
+      --on-surface: #eef4fb;
+      --on-surface-variant: #9fb0c7;
+
+      /* Lines */
+      --outline: #3c4f6b;
+      --outline-variant: #1f2d42;
+
+      /* Cyan & Gold Neon Accents */
+      --primary: #00e5ff;
+      --on-primary: #03151c;
+      --primary-container: #083444;
+      --on-primary-container: #ccf7ff;
+      --secondary: #f5c542;
+      --on-secondary: #1a1200;
+      --secondary-container: #3a2d08;
+      --on-secondary-container: #fff2c2;
+      --tertiary: #38e89e;
+      --error: #ff5c6c;
+      --on-error: #1f0306;
+
+      /* Semantic & Focus */
+      --positive: #38e89e;
+      --warning: #f5c542;
+      --focus: #00e5ff;
+
+      /* Data series */
+      --data-1: #00e5ff;
+      --data-2: #f5c542;
+      --data-3: #38e89e;
+      --data-4: #8c9eff;
+      --data-context: #4a5c78;
+
+      /* Gradients, glassmorphism & glows */
+      --grad-cyan-gold: linear-gradient(135deg, #00e5ff 0%, #f5c542 100%);
+      --grad-cyan-gold-soft: linear-gradient(135deg, rgba(0, 229, 255, 0.12) 0%, rgba(245, 197, 66, 0.10) 100%);
+      --grad-bg-ambient: radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.10) 0%, transparent 42%), radial-gradient(circle at 88% 18%, rgba(245, 197, 66, 0.09) 0%, transparent 40%);
+      --glass-border-cyan: 1px solid rgba(0, 229, 255, 0.30);
+      --glass-border-gold: 1px solid rgba(245, 197, 66, 0.32);
+      --glass-border-neutral: 1px solid rgba(159, 176, 199, 0.16);
+      --glow-cyan: 0 0 22px rgba(0, 229, 255, 0.25);
+      --glow-gold: 0 0 22px rgba(245, 197, 66, 0.24);
+      --glow-text-cyan: 0 0 10px rgba(0, 229, 255, 0.45);
+      --glow-text-gold: 0 0 10px rgba(245, 197, 66, 0.45);
+      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(238, 244, 251, 0.015) 3px 4px);
+      --backdrop-glass: blur(14px);
+      --tint-cyan: rgba(0, 229, 255, 0.12);
+      --tint-gold: rgba(245, 197, 66, 0.12);
+      --tint-positive: rgba(56, 232, 158, 0.12);
+      --tint-surface-hover: rgba(255, 255, 255, 0.04);
+      --shadow-glass: 0 16px 40px rgba(2, 6, 14, 0.55);
+
+      /* Fonts */
+      --font-headline: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Type scale (dashboard/technical explorer) */
+      --display-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--grad-bg-ambient), var(--scanlines);
+      background-attachment: fixed;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      text-shadow: var(--glow-text-cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .kicker-gold {
+      color: var(--secondary);
+      text-shadow: var(--glow-text-gold);
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .gradient-accent {
+      background: var(--grad-cyan-gold);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Special Menu Section (Replaces traditional Header) */
+    .special-menu-section {
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--surface-glass-strong);
+      backdrop-filter: var(--backdrop-glass);
+      -webkit-backdrop-filter: var(--backdrop-glass);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .site-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: var(--glass-border-cyan);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--glow-cyan);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      background-color: var(--tint-cyan);
+      border-color: var(--primary);
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: var(--backdrop-glass);
+      -webkit-backdrop-filter: var(--backdrop-glass);
+      border: var(--glass-border-neutral);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-glass);
+      position: relative;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .glass-card.is-cyan {
+      border: var(--glass-border-cyan);
+    }
+
+    .glass-card.is-gold {
+      border: var(--glass-border-gold);
+    }
+
+    .glass-card.is-interactive:hover {
+      border-color: var(--primary);
+      box-shadow: var(--glow-cyan), var(--shadow-glass);
+      transform: translateY(-2px);
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: var(--space-lg);
+      right: var(--space-lg);
+      height: 2px;
+      background: var(--grad-cyan-gold);
+      opacity: 0.55;
+      border-radius: var(--rounded-full);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+      padding-top: var(--space-md);
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .spec-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .spec-pill-cyan {
+      background: var(--tint-cyan);
+      color: var(--primary);
+      border: var(--glass-border-cyan);
+    }
+
+    .spec-pill-gold {
+      background: var(--tint-gold);
+      color: var(--secondary);
+      border: var(--glass-border-gold);
+    }
+
+    .spec-pill-verified {
+      background: var(--tint-positive);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      position: relative;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.85rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-value.is-cyan { color: var(--primary); text-shadow: var(--glow-text-cyan); }
+    .kpi-value.is-gold { color: var(--secondary); text-shadow: var(--glow-text-gold); }
+    .kpi-value.is-green { color: var(--positive); }
+
+    .kpi-caption {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Header Layout */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Controls & Filter Toolbar */
+    .controls-panel {
+      background: var(--surface-glass);
+      backdrop-filter: var(--backdrop-glass);
+      -webkit-backdrop-filter: var(--backdrop-glass);
+      border: var(--glass-border-cyan);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .phase-filter-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .phase-btn {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .phase-btn:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+
+    .phase-btn.is-active {
+      background: var(--grad-cyan-gold-soft);
+      border-color: var(--primary);
+      color: var(--on-surface);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .phase-btn-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .phase-btn.is-active .phase-btn-num {
+      color: var(--secondary);
+    }
+
+    .phase-btn-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .filter-inputs-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .field-input, .field-select {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.65rem var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .field-select {
+      padding-right: 2.25rem;
+    }
+
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-reset {
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      border: var(--glass-border-gold);
+      border-radius: var(--rounded);
+      padding: 0.65rem var(--space-lg);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn-reset:hover {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-gold);
+    }
+
+    /* Interactive 12-Month Gantt Pipeline */
+    .gantt-wrapper {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+
+    .gantt-grid {
+      min-width: 720px;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .gantt-header {
+      display: grid;
+      grid-template-columns: 240px repeat(12, minmax(0, 1fr));
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      align-items: center;
+    }
+
+    .gantt-month {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-align: center;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) 0;
+    }
+
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 240px repeat(12, minmax(0, 1fr));
+      gap: var(--space-xs);
+      align-items: center;
+      padding: var(--space-xs) 0;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .gantt-row:hover {
+      background-color: var(--tint-surface-hover);
+    }
+
+    .gantt-row.is-dimmed {
+      opacity: 0.32;
+    }
+
+    .gantt-task-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      padding-right: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .gantt-phase-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .gantt-bar {
+      height: 22px;
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gantt-bar.p1 {
+      background: var(--tint-cyan);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+    .gantt-bar.p2 {
+      background: var(--tint-positive);
+      border: 1px solid var(--positive);
+      color: var(--positive);
+    }
+    .gantt-bar.p3 {
+      background: var(--tint-gold);
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+    }
+    .gantt-bar.p4 {
+      background: var(--grad-cyan-gold-soft);
+      border: 1px solid var(--secondary);
+      color: var(--on-surface);
+    }
+
+    /* Phase Cards Grid */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .phase-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .phase-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .phase-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .deliverable-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .deliverable-item {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .deliverable-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .deliverable-name {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .domain-chip {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--primary);
+      border: 1px solid var(--outline);
+    }
+
+    .deliverable-desc {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .milestone-footer {
+      margin-top: auto;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Master Deployment Matrix Table */
+    .table-wrap {
+      background: var(--surface-glass);
+      backdrop-filter: var(--backdrop-glass);
+      -webkit-backdrop-filter: var(--backdrop-glass);
+      border: var(--glass-border-neutral);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    tbody tr:hover {
+      background: var(--tint-surface-hover);
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: var(--space-md);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* ZK-Proof Security Status Indicators */
+    .zk-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .zk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .zk-card {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-family: var(--font-body);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .zk-card:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .zk-card.is-selected {
+      border-color: var(--secondary);
+      background: var(--surface-container-high);
+      box-shadow: var(--glow-gold);
+    }
+
+    .zk-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .zk-badge {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .zk-badge.verified {
+      background: var(--tint-positive);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+
+    .zk-badge.guarded {
+      background: var(--tint-cyan);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .zk-badge.immutable {
+      background: var(--tint-gold);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+
+    .zk-inspector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .spec-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .spec-kv {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .tier-ladder {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .tier-step {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .tier-step.is-gold {
+      border-left-color: var(--secondary);
+    }
+
+    /* SGEA Yield Simulator & Honor Pages */
+    .yield-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .honor-bars {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .honor-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .honor-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+
+    .progress-fill-cyan {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+    }
+
+    .progress-fill-gold {
+      height: 100%;
+      background: var(--secondary);
+      border-radius: var(--rounded-full);
+    }
+
+    .progress-fill-green {
+      height: 100%;
+      background: var(--positive);
+      border-radius: var(--rounded-full);
+    }
+
+    .progress-fill-indigo {
+      height: 100%;
+      background: var(--data-4);
+      border-radius: var(--rounded-full);
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .sim-outputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Code tag */
+    code.contract-tag {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      background: var(--surface-container-low);
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Special Footer Section (Replaces traditional Footer) */
+    .special-footer-section {
+      margin-top: var(--space-2xl);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .site-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+    }
+
+    .footer-list {
+      list-style: none;
+      margin: var(--space-sm) 0 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container);
+      border: var(--glass-border-gold);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .hero-section,
+      .zk-layout,
+      .yield-layout {
+        grid-template-columns: 1fr;
+      }
+      .phase-filter-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .site-footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .kpi-grid,
+      .filter-inputs-row,
+      .phase-filter-strip,
+      .spec-kv-grid,
+      .sim-controls,
+      .sim-outputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+  <!-- Special In-Page Menu Section (Replaces traditional Header) -->
+  <section class="special-menu-section" aria-label="WATO Navigation Menu">
+    <div class="site-header-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="var(--primary)" stroke-width="1.6"/>
+            <path d="M4.5 13.5C7 17.5 17 17.5 19.5 13.5" stroke="var(--secondary)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12 4.5V15.5" stroke="var(--on-surface)" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M8.5 8.5L12 5L15.5 8.5" stroke="var(--primary)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">World Aid and Trade Organization (WATO)</div>
+          <div class="brand-sub">Sovereign Economic Autonomy · Technical Roadmap Spec</div>
+        </div>
+      </div>
+      <div class="header-nav" aria-label="Primary specification navigation">
+        <a class="nav-link" href="#overview">Overview</a>
+        <a class="nav-link" href="#timeline">12-Month Timeline</a>
+        <a class="nav-link" href="#matrix">Deployment Matrix</a>
+        <a class="nav-link" href="#zk-security">ZK Security</a>
+        <a class="nav-link" href="#yield-architecture">SGEA Yield</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-grid">
+
+    <!-- HERO & EXECUTIVE METRICS -->
+    <section class="hero-section" id="overview">
+      <div class="hero-main">
+        <div class="hero-meta-bar">
+          <span class="spec-pill spec-pill-cyan">
+            <i data-lucide="cpu" width="14" height="14" aria-hidden="true"></i>
+            Chapter 12 / Appendix A · World White Book Vol. I
+          </span>
+          <span class="spec-pill spec-pill-gold">
+            <i data-lucide="shield-check" width="14" height="14" aria-hidden="true"></i>
+            OT for DaM Engineering Spec
+          </span>
+        </div>
+
+        <div>
+          <h1 class="display-title">
+            WATO <span class="gradient-accent">Technical Roadmap</span>
+          </h1>
+          <p class="subhead" style="margin-top: var(--space-md);">
+            12-Month Architectural Execution &amp; Systemic Deployment Specification for the independent
+            World Blockchain, SOFORA Asset Seizure Immunity vaults, Gold-Anchored WAC settlement,
+            and automated SGEA wealth redistribution.
+          </p>
+        </div>
+
+        <div class="glass-card is-cyan">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+            <div>
+              <div class="mono-label">Sovereign Concept &amp; Architectural Stewardship</div>
+              <div style="font-weight: 600; margin-top: 4px;">
+                SAN T. (Sani-The-Great) · Organizing Team for Development and Maintenance (OT for DaM)
+              </div>
+            </div>
+            <span class="spec-pill spec-pill-verified">
+              <i data-lucide="lock" width="13" height="13" aria-hidden="true"></i>
+              4-Phase Audit Standard
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <span class="mono-label">Execution Horizon</span>
+          <span class="kpi-value is-cyan">4 Phases / 12+ Mo</span>
+          <span class="kpi-caption">Genesis Block to Full Multilateral Trade Settlement</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">SGF Integrity Split</span>
+          <span class="kpi-value is-gold">99% / 1%</span>
+          <span class="kpi-caption">Untouchable World DAO Treasury vs. OT for DaM R&amp;D</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">Gold Monetary Peg</span>
+          <span class="kpi-value is-cyan">1 WAC = 1g 24k</span>
+          <span class="kpi-caption">100 Banc subunits · Protected by Chainlink DONs</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">WAP Utility Supply</span>
+          <span class="kpi-value is-green">1,000,000,000</span>
+          <span class="kpi-caption">100 Peace/WAP · 70% Sovereign / 30% Citizen SSR Pool</span>
+        </div>
+      </div>
+    </section>
+	  <img src="images/technicalroadmapimages/technicalroadmapimage1.jpg" alt="Banner" style="width: 100%; height: auto; display: block;">
+
+    <!-- INTERACTIVE 12-MONTH TIMELINE & PHASE FILTER -->
+    <section class="section-block" id="timeline">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Interactive Deployment Pipeline</span>
+          <h2 class="section-title">12-Month Four-Phase Execution Architecture</h2>
+        </div>
+        <span class="mono-label" id="active-filter-readout">Showing All 4 Phases · 16 Deliverables</span>
+      </div>
+
+      <div class="controls-panel">
+        <div class="phase-filter-strip" role="group" aria-label="Filter roadmap by deployment phase">
+          <button type="button" class="phase-btn is-active" id="btn-phase-all" onclick="setPhaseFilter('all')">
+            <span class="phase-btn-num">All Phases · M1–M12+</span>
+            <span class="phase-btn-title">Complete Master Pipeline</span>
+          </button>
+          <button type="button" class="phase-btn" id="btn-phase-1" onclick="setPhaseFilter('1')">
+            <span class="phase-btn-num">Phase 1 · Months 1–3</span>
+            <span class="phase-btn-title">Cryptographic Foundations &amp; Audits</span>
+          </button>
+          <button type="button" class="phase-btn" id="btn-phase-2" onclick="setPhaseFilter('2')">
+            <span class="phase-btn-num">Phase 2 · Months 4–6</span>
+            <span class="phase-btn-title">Public Testnet &amp; Community Onboarding</span>
+          </button>
+          <button type="button" class="phase-btn" id="btn-phase-3" onclick="setPhaseFilter('3')">
+            <span class="phase-btn-num">Phase 3 · Months 7–9</span>
+            <span class="phase-btn-title">Sovereign Vaults &amp; Trading Engines</span>
+          </button>
+          <button type="button" class="phase-btn" id="btn-phase-4" onclick="setPhaseFilter('4')">
+            <span class="phase-btn-num">Phase 4 · Months 10–12+</span>
+            <span class="phase-btn-title">Live Mainnet &amp; SGEA Yield Matrix</span>
+          </button>
+        </div>
+
+        <div class="filter-inputs-row">
+          <div class="field-group">
+            <label for="search-deliverables" class="field-label">Search Deliverables, Contracts, or Protocols</label>
+            <input type="text" id="search-deliverables" class="field-input" placeholder="e.g., SOFORA, Chainlink, 99/1, PoC, SGEA_WAC..." oninput="handleSearchInput(this.value)">
+          </div>
+          <div class="field-group">
+            <label for="domain-filter" class="field-label">Architectural Domain</label>
+            <select id="domain-filter" class="field-select" onchange="setDomainFilter(this.value)">
+              <option value="all">All Engineering Domains</option>
+              <option value="Consensus &amp; L1">Consensus &amp; Layer-1</option>
+              <option value="Security &amp; ZK">Security Audits &amp; ZK-Proofs</option>
+              <option value="Oracles &amp; Vaults">Oracles &amp; SOFORA Vaults</option>
+              <option value="Tokenomics &amp; Yield">Tokenomics &amp; SGEA Yield</option>
+            </select>
+          </div>
+          <button type="button" class="btn-reset" onclick="resetFilters()">
+            <i data-lucide="rotate-ccw" width="14" height="14" aria-hidden="true"></i>
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- 12-Month Gantt Pipeline Visualizer -->
+      <div class="gantt-wrapper" aria-label="12-month technical deliverable Gantt chart">
+        <div class="gantt-grid" id="gantt-container"></div>
+      </div>
+
+      <!-- Detailed Phase Documentation Cards -->
+      <div class="phases-grid" id="phases-container"></div>
+    </section>
+
+	  <img src="images/technicalroadmapimages/technicalroadmaptable1.jpg" alt="Banner" style="width: 100%; height: auto; display: block;">
+    <!-- MASTER 12-MONTH DEPLOYMENT MATRIX TABLE -->
+    <section class="section-block" id="matrix">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker-gold">Institutional Specification</span>
+          <h2 class="section-title">Master 12-Month Deployment Matrix</h2>
+        </div>
+        <span class="mono-label">Synchronized with Phase Filter</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Execution Phase</th>
+              <th>Core Objective</th>
+              <th>Primary Technical Deliverables</th>
+              <th>Cryptographic / Audit Gate</th>
+              <th>Target Milestone</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ZK-PROOFS & 4-TIER SECURITY STATUS INDICATORS -->
+    <section class="section-block" id="zk-security">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Zero-Knowledge &amp; Multi-Layer Defense</span>
+          <h2 class="section-title">ZK-Proof Security Status Indicators</h2>
+        </div>
+        <span class="mono-label">Select any protocol module to inspect verification parameters</span>
+      </div>
+
+      <div class="zk-layout">
+        <div class="zk-grid" id="zk-grid"></div>
+
+        <div class="glass-card is-gold zk-inspector" id="zk-inspector">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- 4-Tier Smart Contract Security Hierarchy -->
+      <div class="glass-card is-cyan">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="mono-label">Code is Law · Defense-in-Depth</span>
+            <h3 style="font-size: 1.15rem; margin-top: 2px;">Four-Tier Smart Contract Security Hierarchy</h3>
+          </div>
+          <span class="spec-pill spec-pill-cyan">EVM + OpenZeppelin Standard</span>
+        </div>
+        <div class="tier-ladder">
+          <div class="tier-step">
+            <span class="mono-label" style="color: var(--primary);">Tier 1</span>
+            <div>
+              <strong>Cryptographic Non-Reentrancy Guards &amp; ZK-SNARK Privacy</strong>
+              <div style="font-size: 0.88rem; color: var(--on-surface-variant);">
+                Protects <code class="contract-tag">SGEA_WAC.sol</code>, <code class="contract-tag">SGEA_WAP.sol</code>, and <code class="contract-tag">WAC_BANCOR_Swap.sol</code> against reentrancy exploits while cloaking sovereign reserve coordinates.
+              </div>
+            </div>
+          </div>
+          <div class="tier-step">
+            <span class="mono-label" style="color: var(--primary);">Tier 2</span>
+            <div>
+              <strong>Multi-Sig Timelock Governance &amp; World DAO Consensus</strong>
+              <div style="font-size: 0.88rem; color: var(--on-surface-variant);">
+                Enforces Quadratic Voting (Voting Power = &radic;Tokens Committed) for World DAO Treasury (WDT) allocations and 3-of-5 Multisig2 escrow arbitration.
+              </div>
+            </div>
+          </div>
+          <div class="tier-step is-gold">
+            <span class="mono-label" style="color: var(--secondary);">Tier 3</span>
+            <div>
+              <strong>Flash-Loan Defense Engines &amp; Anti-Arbitrage Oracle Locks</strong>
+              <div style="font-size: 0.88rem; color: var(--on-surface-variant);">
+                Chainlink <code class="contract-tag">AggregatorV3</code> TWAP pricing across LBMA, Zurich, Dubai, and Shanghai with a 0.5% deviation cap and mandatory multi-block minting cooldowns.
+              </div>
+            </div>
+          </div>
+          <div class="tier-step is-gold">
+            <span class="mono-label" style="color: var(--secondary);">Tier 4</span>
+            <div>
+              <strong>SOFORA Immunity Vaults &amp; Formal Mathematical Verification</strong>
+              <div style="font-size: 0.88rem; color: var(--on-surface-variant);">
+                5-Key cryptographic covenant securing domestic bullion custody against external sanctions, backed by CertiK, OpenZeppelin, Hacken, and Quantstamp audits.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 4 AUTOMATED SGEA YIELD & HONOR PAGES SIMULATOR -->
+    <section class="section-block" id="yield-architecture">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker kicker-gold">Phase 4 Mainnet Economics</span>
+          <h2 class="section-title">Automated SGEA Yield &amp; Honor Pages Matrix</h2>
+        </div>
+        <span class="mono-label">Decoupled SGEA_WAC.sol &amp; SGEA_WAP.sol Engine</span>
+      </div>
+
+      <div class="yield-layout">
+        <div class="glass-card is-cyan" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div>
+            <span class="mono-label">Systemic Fee Redistribution (1%–3% Stream)</span>
+            <h3 style="font-size: 1.2rem; margin-top: 4px;">Four Honor Pages Allocation</h3>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0 0;">
+              Phase 4 activates programmatic SGEA yield routing across verified ecosystem pillars, paired with the 75% Active Countries (<code class="contract-tag">WACR</code>), 10% World DAO Members (<code class="contract-tag">WMR</code>), and 3% W3+ Soldiers systemic commission engine.
+            </p>
+          </div>
+
+          <div class="honor-bars" id="honor-bars">
+            <div class="honor-row">
+              <div class="honor-row-top">
+                <strong>Diamond Page · Sovereign Infrastructure &amp; Anchor</strong>
+                <span class="mono-label" style="color: var(--primary);">35%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill-cyan" style="width: 35%;"></div></div>
+            </div>
+            <div class="honor-row">
+              <div class="honor-row-top">
+                <strong>Golden Page · Core Engineers, Auditors &amp; Legal Scholars</strong>
+                <span class="mono-label" style="color: var(--secondary);">30%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill-gold" style="width: 30%;"></div></div>
+            </div>
+            <div class="honor-row">
+              <div class="honor-row-top">
+                <strong>Silver Page · Regional Validators &amp; W3+ Vanguard</strong>
+                <span class="mono-label" style="color: var(--positive);">20%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill-green" style="width: 20%;"></div></div>
+            </div>
+            <div class="honor-row">
+              <div class="honor-row-top">
+                <strong>Bronze Page · Civic Participation &amp; Grassroots Nodes</strong>
+                <span class="mono-label" style="color: var(--data-4);">15%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill-indigo" style="width: 15%;"></div></div>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-md); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm);">
+            <div class="spec-kv">
+              <div class="mono-label">WACR Countries</div>
+              <div style="font-weight: 700; color: var(--primary); font-size: 1.05rem;">75.0%</div>
+            </div>
+            <div class="spec-kv">
+              <div class="mono-label">WMR DAO Vote</div>
+              <div style="font-weight: 700; color: var(--secondary); font-size: 1.05rem;">10.0%</div>
+            </div>
+            <div class="spec-kv">
+              <div class="mono-label">W3+ Soldiers</div>
+              <div style="font-weight: 700; color: var(--positive); font-size: 1.05rem;">3.0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive SGEA Yield Calculator -->
+        <div class="glass-card is-gold" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <div>
+            <span class="mono-label">Interactive Parameter Model</span>
+            <h3 style="font-size: 1.2rem; margin-top: 4px;">Daily Settlement &amp; Yield Stream Simulator</h3>
+            <p style="font-size: 0.88rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0 0;">
+              Model daily multilateral WAC trade volume (e.g., 100B WAC reference benchmark from the World White Book) and SGEA transaction yield tier.
+            </p>
+          </div>
+
+          <div class="sim-controls">
+            <div class="field-group">
+              <label for="slider-volume" class="field-label">Daily WAC Trade Volume (Billions)</label>
+              <input type="range" id="slider-volume" min="1" max="200" step="1" value="100" oninput="syncVolumeFromSlider(this.value)">
+              <input type="number" id="input-volume" class="field-input" min="1" max="500" step="1" value="100" oninput="syncVolumeFromNumber(this.value)" aria-label="Daily WAC trade volume in billions">
+            </div>
+            <div class="field-group">
+              <label for="select-rate" class="field-label">SGEA Yield Stream Rate</label>
+              <select id="select-rate" class="field-select" onchange="updateYieldSimulation()">
+                <option value="0.01">1.0% — Standard Systemic Stream</option>
+                <option value="0.02">2.0% — Accelerated Growth Stream</option>
+                <option value="0.03" selected>3.0% — Full SGEA Honor Pages Matrix</option>
+              </select>
+              <div style="font-size: 0.8rem; color: var(--on-surface-variant); margin-top: 4px;">
+                Plus 0.1%–0.5% OT for DaM protocol efficiency benchmark.
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-outputs" id="sim-outputs"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Special Footer Section (Replaces traditional Footer) -->
+  <section class="special-footer-section" aria-label="WATO Footer Specification">
+    <div class="site-footer-inner">
+      <div>
+        <div class="brand-title" style="color: var(--primary);">World Aid and Trade Organization (WATO)</div>
+        <p style="font-size: 0.88rem; color: var(--on-surface-variant); max-width: 50ch; margin: var(--space-sm) 0 0 0;">
+          A supranational economic sanctuary restoring monetary autonomy, eradicating predatory debt traps, and deploying Mercy Logic across all sovereign nations.
+        </p>
+        <div class="mono-label" style="margin-top: var(--space-md); color: var(--secondary);">
+          Portal Reference: www.wato.world · CC BY-NC-SA 4.0
+        </div>
+      </div>
+      <div>
+        <div class="mono-label" style="color: var(--on-surface);">Source Specification</div>
+        <ul class="footer-list">
+          <li>WATO Technical Roadmap Specification (Ch. 12 / Appendix A)</li>
+          <li>The World White Book — Vol. I: The Genesis Edition</li>
+          <li>Decoupled Contracts: SGEA_WAC.sol &amp; SGEA_WAP.sol</li>
+          <li>Sovereign Architect: SAN T. (OT for DaM)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="mono-label" style="color: var(--on-surface);">Volume II Continuity</div>
+        <ul class="footer-list">
+          <li>Live SOFORA Proof-of-Asset Mapping Audits</li>
+          <li>Decoupled Sovereign Exchange (DSX) Settlement Metrics</li>
+          <li>Full Production Solidity Source Code Disclosures</li>
+          <li>Ecosystem Supporters &amp; Honor Roll Memorialization</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (100% grounded in WATO Technical Roadmap & White Book)
+    // =========================================================================
+    const ROADMAP_PHASES = [
+      {
+        id: `1`,
+        code: `Phase 1`,
+        window: `Months 1–3`,
+        title: `Immutable Cryptographic Foundations & Audits`,
+        specSubtitle: `Genesis & Security Architecture`,
+        objective: `Establish the immutable mathematical and cryptographic foundation of the WATO ecosystem by deploying core smart contracts and completing 4-phase third-party security audits.`,
+        milestone: `CertiK & OpenZeppelin Verification`,
+        accent: `cyan`,
+        deliverables: [
+          {
+            name: `Layer-1 EVM Genesis Specification`,
+            domain: `Consensus & L1`,
+            startMonth: 1,
+            endMonth: 3,
+            contract: `WorldBlockchainGenesis`,
+            desc: `Core Layer-1 architecture of the independent World Blockchain using EVM-compatible Proof-of-Sovereign-Stake (PoSS) consensus across 1,000 validator nodes per nation and satellite mesh fallbacks.`
+          },
+          {
+            name: `99/1 Integrity Split Smart Contract`,
+            domain: `Tokenomics & Yield`,
+            startMonth: 1,
+            endMonth: 2,
+            contract: `SGF_99_1_Splitter.sol`,
+            desc: `Immutable Sovereign Genesis Fund (SGF) contract routing 99% of contributed capital directly to the untouchable World DAO Treasury (WDT) and 1% to OT for DaM maintenance—zero admin backdoors.`
+          },
+          {
+            name: `4-Phase Direct Settlement Security Audit`,
+            domain: `Security & ZK`,
+            startMonth: 2,
+            endMonth: 3,
+            contract: `OpenZeppelin / CertiK`,
+            desc: `Static analysis, manual code review, formal mathematical verification, and gas optimization executed with CertiK, OpenZeppelin, Hacken, and Quantstamp.`
+          },
+          {
+            name: `Polygon PoS SGF Capitalization Bridge`,
+            domain: `Consensus & L1`,
+            startMonth: 2,
+            endMonth: 3,
+            contract: `PolygonSGFBridge.sol`,
+            desc: `Interim Web3 utility portal deployed on Polygon PoS to support early capitalization and Sovereign Solidarity Registry (SSR) onboarding prior to independent mainnet migration.`
+          }
+        ]
+      },
+      {
+        id: `2`,
+        code: `Phase 2`,
+        window: `Months 4–6`,
+        title: `Public Testnet & Community Onboarding`,
+        specSubtitle: `Testnet & W3+ PoC Deployment`,
+        objective: `Transition theoretical models into live public stress-testing, deploy transparency tooling, and mobilize the decentralized human vanguard via Zero-Knowledge Proof-of-Competence.`,
+        milestone: `Developer Testnet & 100k PoC Registrations`,
+        accent: `cyan`,
+        deliverables: [
+          {
+            name: `WATO Public Testnet & Satellite RPC Nodes`,
+            domain: `Consensus & L1`,
+            startMonth: 4,
+            endMonth: 6,
+            contract: `RPC-Mesh-v1`,
+            desc: `Distributed public testnet environments and high-availability satellite-backed RPC nodes enabling global developer integration and peak transaction throughput stress-testing.`
+          },
+          {
+            name: `WATO Scan & World Native Wallet (WNW)`,
+            domain: `Consensus & L1`,
+            startMonth: 4,
+            endMonth: 6,
+            contract: `WNW / WATO-Scan`,
+            desc: `Public block explorer for end-to-end ledger transparency paired with non-custodial World Native Wallet applications supporting 1 WAP (100 Peace) and WAC grants.`
+          },
+          {
+            name: `W3+ Soldiers Proof-of-Competence (PoC) Engine`,
+            domain: `Security & ZK`,
+            startMonth: 5,
+            endMonth: 6,
+            contract: `ZK-ID / PoC-API`,
+            desc: `Automated API verification onboarding software engineers, legal scholars, macroeconomists, and journalists under Zero-Knowledge Identity (ZK-ID) with zero centralized PII collection.`
+          },
+          {
+            name: `Decentralized Resource Oracles (DRO) & Mineral Mapping`,
+            domain: `Oracles & Vaults`,
+            startMonth: 5,
+            endMonth: 6,
+            contract: `PoAM_DRO.sol`,
+            desc: `Satellite hyperspectral imaging and LiDAR audits of unmined mineral deposits, verified by 3 independent Geological Consensus Nodes to populate the Sovereign Resilience Index (SRI).`
+          }
+        ]
+      },
+      {
+        id: `3`,
+        code: `Phase 3`,
+        window: `Months 7–9`,
+        title: `Sovereign Reserve Vaults & Decentralized Trading Engines`,
+        specSubtitle: `SOFORA Vaults & DEX Pairing`,
+        objective: `Provision sovereign state treasuries with un-freezable domestic bullion custody, 5-key cryptographic covenants, and anti-arbitrage peer-to-peer trade clearing.`,
+        milestone: `Sovereign State Vault Onboarding`,
+        accent: `gold`,
+        deliverables: [
+          {
+            name: `SOFORA Vaults & Asset Seizure Immunity`,
+            domain: `Oracles & Vaults`,
+            startMonth: 7,
+            endMonth: 9,
+            contract: `SOFORA_Vault.sol`,
+            desc: `Sovereign Foreign Reserve Accounts keeping 100% physical gold bullion inside domestic state vaults, cryptographically verified on-chain via PoAM and ZKPs for absolute sanction immunity.`
+          },
+          {
+            name: `5-Key Cryptographic Multi-Signature Covenant`,
+            domain: `Security & ZK`,
+            startMonth: 7,
+            endMonth: 8,
+            contract: `MPC-TSS-5Key`,
+            desc: `Threshold signature authorization requiring simultaneous sign-off from Head of State, Finance Minister, Foreign Affairs Minister, Central Bank Governor, and World DAO Representative.`
+          },
+          {
+            name: `WAC Sovereign DEX & Decoupled Exchange (DSX)`,
+            domain: `Tokenomics & Yield`,
+            startMonth: 8,
+            endMonth: 9,
+            contract: `WAC_BANCOR_Swap.sol`,
+            desc: `Internal P2P sovereign settlement engine enforcing the immutable 1 WAC = 100 Banc ratio while prohibiting external CEX speculation to insulate trade from flash-loan attacks.`
+          },
+          {
+            name: `Anti-Arbitrage Chainlink DONs & Circuit Breakers`,
+            domain: `Oracles & Vaults`,
+            startMonth: 8,
+            endMonth: 9,
+            contract: `OCMC_DON_V3.sol`,
+            desc: `Multi-source Chainlink AggregatorV3 price feeds across London LBMA, Zurich, Dubai, and Shanghai using TWAP calculations, 0.5% max deviation caps, and multi-block cooldowns.`
+          }
+        ]
+      },
+      {
+        id: `4`,
+        code: `Phase 4`,
+        window: `Months 10–12+`,
+        title: `Live Mainnet & Automated SGEA Yield Distributions`,
+        specSubtitle: `Mainnet & Global Yield Matrix`,
+        objective: `Activate full World Blockchain Mainnet consensus, release the decoupled dual-token monetary engine, and trigger automated SGEA Honor Pages yield distributions.`,
+        milestone: `Full Multilateral Trade Settlement`,
+        accent: `gold`,
+        deliverables: [
+          {
+            name: `World Blockchain Mainnet Genesis & 30-Day Fail-Safe`,
+            domain: `Consensus & L1`,
+            startMonth: 10,
+            endMonth: 11,
+            contract: `Mainnet-Genesis`,
+            desc: `Live Layer-1 consensus across sovereign validator nodes and satellite mesh fallbacks, encoding the 30-Day Protocol of Strategic Absence handover to Team 15.`
+          },
+          {
+            name: `Dual-Token Rollout (WAC & 1B Capped WAP)`,
+            domain: `Tokenomics & Yield`,
+            startMonth: 10,
+            endMonth: 12,
+            contract: `WAC.sol / WAP.sol`,
+            desc: `Full operational release of gold-pegged WAC (1g 24k Gold) and 1B hard-capped WAP driving the 70/30 depletion and citizen Banc reacquisition loop.`
+          },
+          {
+            name: `Decoupled SGEA 1%–3% Systemic Yield Stream`,
+            domain: `Tokenomics & Yield`,
+            startMonth: 11,
+            endMonth: 12,
+            contract: `SGEA_WAC.sol / SGEA_WAP.sol`,
+            desc: `Automated commission routing across Diamond (35%), Golden (30%), Silver (20%), and Bronze (15%) Honor Pages alongside 75% WACR, 10% WMR, and 3% W3+ Soldiers rewards.`
+          },
+          {
+            name: `Multilateral GO for GORGE & SOB Integration`,
+            domain: `Oracles & Vaults`,
+            startMonth: 11,
+            endMonth: 12,
+            contract: `SOB / WGFA / Multisig2`,
+            desc: `Onboarding central banks, Sovereign Operational Banks (SOB), World Gas Fee Account (WGFA) sponsorship, and 3-of-5 Multisig2 P2P escrow into sanction-proof global trade.`
+          }
+        ]
+      }
+    ];
+
+    const ZK_SECURITY_MODULES = [
+      {
+        id: `poam-zkp`,
+        name: `PoAM ZKP Mineral Cloaking`,
+        badgeLabel: `ZKP Active Spec`,
+        badgeClass: `verified`,
+        phase: `Phase 2–3`,
+        threatMitigated: `Foreign reconnaissance & sovereign resource under-valuation`,
+        verificationMethod: `Zero-Knowledge Proofs (ZK-SNARK) paired with LEO satellite Hyperspectral Imaging, LiDAR, and 3-node Geological Consensus.`,
+        onChainParam: `3-of-3 Geological Signatures · Zero Coordinate Exposure`,
+        auditStandard: `Proof-of-Asset Mapping (PoAM) Protocol`
+      },
+      {
+        id: `zk-id`,
+        name: `ZK-ID W3+ PoC Verification`,
+        badgeLabel: `Zero-KYC Guarded`,
+        badgeClass: `verified`,
+        phase: `Phase 2`,
+        threatMitigated: `Political surveillance, doxxing & centralized KYC data breaches`,
+        verificationMethod: `Cryptographic Proof-of-Competence (PoC) attesting contributor credentials without storing names, emails, or physical addresses.`,
+        onChainParam: `48/24h Algorithmic Cadence · Anti-Wash-Trading Engine`,
+        auditStandard: `W3+ Soldiers Operational Matrix`
+      },
+      {
+        id: `sgf-99-1`,
+        name: `99/1 SGF Treasury Isolation`,
+        badgeLabel: `Immutable Split`,
+        badgeClass: `immutable`,
+        phase: `Phase 1`,
+        threatMitigated: `Administrative leakage, developer rug-pulls & centralized treasury capture`,
+        verificationMethod: `OpenZeppelin ReentrancyGuard and immutable splitter logic eliminating developer admin keys or withdrawal overrides over the 99% WDT.`,
+        onChainParam: `99% WDT / 1% OT for DaM · 3+ WAP Governance Passport`,
+        auditStandard: `CertiK, OpenZeppelin, Hacken, Quantstamp (4-Phase)`
+      },
+      {
+        id: `don-twap`,
+        name: `Chainlink DON & TWAP Lock`,
+        badgeLabel: `Oracle Guarded`,
+        badgeClass: `guarded`,
+        phase: `Phase 3`,
+        threatMitigated: `Flash-loan atomicity & spot DEX oracle price manipulation`,
+        verificationMethod: `Multi-source Chainlink AggregatorV3 Global Reference Price across LBMA, Zurich, Dubai, and Shanghai with Time-Weighted Average Price.`,
+        onChainParam: `0.5% Max Deviation Cap · Multi-Block Minting Cooldown`,
+        auditStandard: `Oracle & Chainlink Manager Contract (OCMC)`
+      },
+      {
+        id: `sofora-5key`,
+        name: `5-Key MPC/TSS SOFORA Covenant`,
+        badgeLabel: `Seizure Immune`,
+        badgeClass: `immutable`,
+        phase: `Phase 3`,
+        threatMitigated: `Single-key coercion, foreign asset freezes & unilateral sanctions`,
+        verificationMethod: `Multi-Party Computation (MPC) & Threshold Signature Scheme requiring simultaneous state executive and World DAO authorization.`,
+        onChainParam: `5-of-5 Sovereign Keys · 100% Domestic Bullion Custody`,
+        auditStandard: `GO for GORGE Security Architecture`
+      },
+      {
+        id: `strategic-absence`,
+        name: `30-Day Strategic Absence Fail-Safe`,
+        badgeLabel: `Autonomous Continuity`,
+        badgeClass: `guarded`,
+        phase: `Phase 4`,
+        threatMitigated: `Founder compromise, physical detention or single-point operational halt`,
+        verificationMethod: `Hardcoded cryptographic heartbeat monitor; 30 silent days trigger automatic fallback key activation for the Team 15 Executive Committee.`,
+        onChainParam: `30-Day Silent Threshold · Team 15 Fallback Activation`,
+        auditStandard: `Supranational Operational Command Protocol`
+      }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const appState = {
+      phaseFilter: `all`,
+      domainFilter: `all`,
+      searchQuery: ``,
+      selectedZkId: `poam-zkp`,
+      dailyVolumeBillions: 100,
+      yieldRate: 0.03
+    };
+
+    // =========================================================================
+    // FILTERING & TIMELINE LOGIC
+    // =========================================================================
+    function getFilteredPhases() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return ROADMAP_PHASES
+        .filter(function(phase) {
+          if (appState.phaseFilter !== `all` && phase.id !== appState.phaseFilter) {
+            return false;
+          }
+          return true;
+        })
+        .map(function(phase) {
+          const matchedDeliverables = phase.deliverables.filter(function(item) {
+            const domainOk = appState.domainFilter === `all` || item.domain === appState.domainFilter;
+            const searchOk = !q ||
+              item.name.toLowerCase().includes(q) ||
+              item.desc.toLowerCase().includes(q) ||
+              item.contract.toLowerCase().includes(q) ||
+              item.domain.toLowerCase().includes(q) ||
+              phase.title.toLowerCase().includes(q) ||
+              phase.milestone.toLowerCase().includes(q);
+            return domainOk && searchOk;
+          });
+          return Object.assign({}, phase, { deliverables: matchedDeliverables });
+        })
+        .filter(function(phase) {
+          return phase.deliverables.length > 0;
+        });
+    }
+
+    function setPhaseFilter(phaseId) {
+      appState.phaseFilter = phaseId;
+      updatePhaseButtons();
+      renderRoadmapViews();
+    }
+
+    function setDomainFilter(domain) {
+      appState.domainFilter = domain;
+      renderRoadmapViews();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      renderRoadmapViews();
+    }
+
+    function resetFilters() {
+      appState.phaseFilter = `all`;
+      appState.domainFilter = `all`;
+      appState.searchQuery = ``;
+      const searchEl = document.getElementById(`search-deliverables`);
+      const domainEl = document.getElementById(`domain-filter`);
+      if (searchEl) searchEl.value = ``;
+      if (domainEl) domainEl.value = `all`;
+      updatePhaseButtons();
+      renderRoadmapViews();
+    }
+
+    function updatePhaseButtons() {
+      const ids = [`all`, `1`, `2`, `3`, `4`];
+      ids.forEach(function(id) {
+        const btn = document.getElementById(`btn-phase-${id}`);
+        if (btn) {
+          if (appState.phaseFilter === id) {
+            btn.classList.add(`is-active`);
+          } else {
+            btn.classList.remove(`is-active`);
+          }
+        }
+      });
+    }
+
+    function renderGanttChart() {
+      const container = document.getElementById(`gantt-container`);
+      if (!container) return;
+
+      const filtered = getFilteredPhases();
+      const activeNames = new Set();
+      filtered.forEach(function(p) {
+        p.deliverables.forEach(function(d) {
+          activeNames.add(d.name);
+        });
+      });
+
+      let headerHtml = `<div class="gantt-header"><div class="mono-label">Deliverable Track</div>`;
+      for (let m = 1; m <= 12; m++) {
+        const label = m === 12 ? `M12+` : `M${m}`;
+        headerHtml += `<div class="gantt-month">${label}</div>`;
+      }
+      headerHtml += `</div>`;
+
+      let rowsHtml = ``;
+      ROADMAP_PHASES.forEach(function(phase) {
+        phase.deliverables.forEach(function(item) {
+          const isMatch = activeNames.has(item.name);
+          const colStart = item.startMonth + 1;
+          const colEnd = item.endMonth + 2;
+          const dimmedClass = isMatch ? `` : ` is-dimmed`;
+          rowsHtml += `
+            <div class="gantt-row${dimmedClass}" onclick="setPhaseFilter('${phase.id}')" title="Click to focus ${phase.code}">
+              <div class="gantt-task-label">
+                <span>${item.name}</span>
+                <span class="gantt-phase-tag">P${phase.id}</span>
+              </div>
+              <div class="gantt-bar p${phase.id}" style="grid-column: ${colStart} / ${colEnd};">
+                ${item.contract}
+              </div>
+            </div>
+          `;
+        });
+      });
+
+      container.innerHTML = headerHtml + rowsHtml;
+    }
+
+    function renderPhaseCards() {
+      const container = document.getElementById(`phases-container`);
+      const readout = document.getElementById(`active-filter-readout`);
+      if (!container) return;
+
+      const filtered = getFilteredPhases();
+      let totalDeliverables = 0;
+      filtered.forEach(function(p) {
+        totalDeliverables += p.deliverables.length;
+      });
+
+      if (readout) {
+        readout.textContent = `Showing ${filtered.length} Phase${filtered.length === 1 ? `` : `s`} · ${totalDeliverables} Deliverable${totalDeliverables === 1 ? `` : `s`}`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="mono-label" style="color: var(--secondary);">No Matching Deliverables</div>
+            <p style="margin: 0; color: var(--on-surface-variant); max-width: 48ch;">
+              No technical deliverables match the current phase, domain, and search query combination. Clear the active filters to inspect the full 12-month pipeline.
+            </p>
+            <button type="button" class="btn-reset" onclick="resetFilters()">Restore Full 12-Month View</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      filtered.forEach(function(phase) {
+        const cardBorder = phase.accent === `gold` ? `is-gold` : `is-cyan`;
+        const pillClass = phase.accent === `gold` ? `spec-pill-gold` : `spec-pill-cyan`;
+        let itemsHtml = ``;
+        phase.deliverables.forEach(function(item) {
+          const monthSpan = item.endMonth === 12 ? `M${item.startMonth}–M12+` : `M${item.startMonth}–M${item.endMonth}`;
+          itemsHtml += `
+            <div class="deliverable-item">
+              <div class="deliverable-top">
+                <span class="deliverable-name">${item.name}</span>
+                <div style="display: flex; gap: var(--space-xs); align-items: center;">
+                  <code class="contract-tag">${item.contract}</code>
+                  <span class="domain-chip">${monthSpan}</span>
+                </div>
+              </div>
+              <p class="deliverable-desc">${item.desc}</p>
+            </div>
+          `;
+        });
+
+        html += `
+          <article class="glass-card ${cardBorder} phase-card">
+            <div class="phase-card-head">
+              <div>
+                <div class="mono-label" style="color: ${phase.accent === `gold` ? `var(--secondary)` : `var(--primary)`};">
+                  ${phase.code} · ${phase.window} · ${phase.specSubtitle}
+                </div>
+                <h3 class="phase-title" style="margin-top: 4px;">${phase.title}</h3>
+              </div>
+              <span class="spec-pill ${pillClass}">${phase.deliverables.length} Modules</span>
+            </div>
+            <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+              ${phase.objective}
+            </p>
+            <div class="deliverable-list">
+              ${itemsHtml}
+            </div>
+            <div class="milestone-footer">
+              <span class="mono-label">Target Milestone</span>
+              <span class="spec-pill spec-pill-verified">${phase.milestone}</span>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderDeploymentMatrix() {
+      const tbody = document.getElementById(`matrix-tbody`);
+      if (!tbody) return;
+
+      const filtered = getFilteredPhases();
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align: center; color: var(--on-surface-variant); padding: var(--space-xl);">
+              No matrix rows match the active filter criteria.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      let rowsHtml = ``;
+      filtered.forEach(function(phase) {
+        const deliverablesBullets = phase.deliverables.map(function(d) {
+          return `<li>${d.name} (<code class="contract-tag">${d.contract}</code>)</li>`;
+        }).join(``);
+
+        const gateText = phase.id === `1`
+          ? `4-Phase Audit + OpenZeppelin ReentrancyGuard`
+          : phase.id === `2`
+          ? `ZK-ID Zero-KYC + PoAM 3-Node Consensus`
+          : phase.id === `3`
+          ? `5-Key MPC/TSS + Chainlink TWAP 0.5% Cap`
+          : `30-Day Fail-Safe + Decoupled SGEA Guards`;
+
+        rowsHtml += `
+          <tr>
+            <td>
+              <strong style="color: ${phase.accent === `gold` ? `var(--secondary)` : `var(--primary)`};">${phase.code}</strong>
+              <div class="mono-label" style="margin-top: 4px;">${phase.window}</div>
+            </td>
+            <td><strong>${phase.specSubtitle}</strong></td>
+            <td><ul class="bullet-list">${deliverablesBullets}</ul></td>
+            <td>${gateText}</td>
+            <td><span class="spec-pill spec-pill-verified">${phase.milestone}</span></td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rowsHtml;
+    }
+
+    function renderRoadmapViews() {
+      renderGanttChart();
+      renderPhaseCards();
+      renderDeploymentMatrix();
+    }
+
+    // =========================================================================
+    // ZK-PROOF SECURITY INDICATORS
+    // =========================================================================
+    function selectZkModule(id) {
+      appState.selectedZkId = id;
+      renderZkSection();
+    }
+
+    function renderZkSection() {
+      const gridEl = document.getElementById(`zk-grid`);
+      const inspectorEl = document.getElementById(`zk-inspector`);
+      if (!gridEl || !inspectorEl) return;
+
+      let cardsHtml = ``;
+      let selected = ZK_SECURITY_MODULES[0];
+
+      ZK_SECURITY_MODULES.forEach(function(mod) {
+        const isSelected = mod.id === appState.selectedZkId;
+        if (isSelected) selected = mod;
+        cardsHtml += `
+          <button type="button" class="zk-card${isSelected ? ` is-selected` : ``}" onclick="selectZkModule('${mod.id}')">
+            <div class="zk-status-row">
+              <span class="mono-label">${mod.phase}</span>
+              <span class="zk-badge ${mod.badgeClass}">${mod.badgeLabel}</span>
+            </div>
+            <strong style="color: var(--on-surface); font-size: 0.98rem;">${mod.name}</strong>
+            <span style="font-size: 0.82rem; color: var(--on-surface-variant);">${mod.onChainParam}</span>
+          </button>
+        `;
+      });
+
+      gridEl.innerHTML = cardsHtml;
+
+      inspectorEl.innerHTML = `
+        <div class="zk-status-row">
+          <span class="mono-label" style="color: var(--secondary);">Security Module Inspector · ${selected.phase}</span>
+          <span class="zk-badge ${selected.badgeClass}">${selected.badgeLabel}</span>
+        </div>
+        <h3 style="font-size: 1.25rem;">${selected.name}</h3>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+          ${selected.verificationMethod}
+        </p>
+        <div class="spec-kv-grid">
+          <div class="spec-kv">
+            <div class="mono-label">Threat Mitigated</div>
+            <div style="font-size: 0.86rem; margin-top: 4px; color: var(--on-surface);">${selected.threatMitigated}</div>
+          </div>
+          <div class="spec-kv">
+            <div class="mono-label">Audit / Protocol Standard</div>
+            <div style="font-size: 0.86rem; margin-top: 4px; color: var(--primary);">${selected.auditStandard}</div>
+          </div>
+        </div>
+        <div class="spec-kv">
+          <div class="mono-label">Enforced On-Chain Parameter</div>
+          <div style="font-family: var(--font-label); font-size: 0.85rem; margin-top: 4px; color: var(--secondary);">
+            ${selected.onChainParam}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SGEA YIELD SIMULATOR (Dual-Input Sync)
+    // =========================================================================
+    function syncVolumeFromSlider(val) {
+      const num = Math.max(1, Math.min(500, Number(val) || 100));
+      appState.dailyVolumeBillions = num;
+      const inputEl = document.getElementById(`input-volume`);
+      if (inputEl) inputEl.value = String(num);
+      updateYieldSimulation();
+    }
+
+    function syncVolumeFromNumber(val) {
+      const num = Math.max(1, Math.min(500, Number(val) || 1));
+      appState.dailyVolumeBillions = num;
+      const sliderEl = document.getElementById(`slider-volume`);
+      if (sliderEl) sliderEl.value = String(Math.min(200, num));
+      updateYieldSimulation();
+    }
+
+    function formatWacMillions(millions) {
+      if (millions >= 1000) {
+        return `${(millions / 1000).toFixed(2)}B WAC`;
+      }
+      return `${millions.toFixed(1)}M WAC`;
+    }
+
+    function updateYieldSimulation() {
+      const rateEl = document.getElementById(`select-rate`);
+      if (rateEl) {
+        appState.yieldRate = Number(rateEl.value) || 0.03;
+      }
+      const outputsEl = document.getElementById(`sim-outputs`);
+      if (!outputsEl) return;
+
+      const volumeMillions = appState.dailyVolumeBillions * 1000;
+      const dailyStreamMillions = volumeMillions * appState.yieldRate;
+      const diamondMillions = dailyStreamMillions * 0.35;
+      const goldenMillions = dailyStreamMillions * 0.30;
+      const silverMillions = dailyStreamMillions * 0.20;
+      const bronzeMillions = dailyStreamMillions * 0.15;
+      const otForDamMillions = volumeMillions * 0.005;
+
+      outputsEl.innerHTML = `
+        <div class="spec-kv" style="grid-column: 1 / -1; border-color: var(--primary);">
+          <div class="mono-label">Total Daily SGEA Yield Stream (${(appState.yieldRate * 100).toFixed(1)}%)</div>
+          <div class="kpi-value is-cyan" style="font-size: 1.5rem; margin-top: 4px;">${formatWacMillions(dailyStreamMillions)}</div>
+          <div style="font-size: 0.8rem; color: var(--on-surface-variant); margin-top: 2px;">
+            0.5% OT for DaM Benchmark Equivalent: <strong style="color: var(--secondary);">${formatWacMillions(otForDamMillions)}</strong> / day
+          </div>
+        </div>
+        <div class="spec-kv">
+          <div class="mono-label">Diamond Page (35%)</div>
+          <div style="font-weight: 700; color: var(--primary); font-size: 1.05rem; margin-top: 2px;">${formatWacMillions(diamondMillions)}</div>
+        </div>
+        <div class="spec-kv">
+          <div class="mono-label">Golden Page (30%)</div>
+          <div style="font-weight: 700; color: var(--secondary); font-size: 1.05rem; margin-top: 2px;">${formatWacMillions(goldenMillions)}</div>
+        </div>
+        <div class="spec-kv">
+          <div class="mono-label">Silver Page (20%)</div>
+          <div style="font-weight: 700; color: var(--positive); font-size: 1.05rem; margin-top: 2px;">${formatWacMillions(silverMillions)}</div>
+        </div>
+        <div class="spec-kv">
+          <div class="mono-label">Bronze Page (15%)</div>
+          <div style="font-weight: 700; color: var(--data-4); font-size: 1.05rem; margin-top: 2px;">${formatWacMillions(bronzeMillions)}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    document.addEventListener(`DOMContentLoaded`, function() {
+      renderRoadmapViews();
+      renderZkSection();
+      updateYieldSimulation();
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+  <div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+
+</body>
+</html>

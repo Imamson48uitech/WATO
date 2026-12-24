@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="layout.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Genesis Fund (SGF) | WATO Monetary Architecture</title>
+    <meta name="description" content="The Sovereign Genesis Fund (SGF) provides non-dilutive liquidity to sovereign nations and humanitarian causes under an immutable 99/1 Public Integrity Split.">
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --bg-card: rgba(17, 24, 39, 0.75);
+            --bg-card-hover: rgba(31, 41, 55, 0.85);
+            --accent-gold: #f59e0b;
+            --accent-gold-light: #fbbf24;
+            --accent-cyan: #06b6d4;
+            --accent-cyan-light: #22d3ee;
+            --accent-green: #10b981;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --border-color: rgba(245, 158, 11, 0.2);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --font-main: 'Inter', sans-serif;
+            --font-heading: 'Cinzel', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 45%);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--accent-gold-light);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 30%, var(--accent-gold-light) 70%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 { font-size: 4rem; }
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 850px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            backdrop-filter: blur(12px);
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-cyan));
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-gold-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* 99/1 Visual Breakdown Section */
+        .split-section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2.25rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 992px) {
+            .split-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .split-box-public {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            backdrop-filter: blur(12px);
+        }
+
+        .split-box-public::before {
+            content: '99%';
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: rgba(16, 185, 129, 0.2);
+        }
+
+        .split-box-op {
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            backdrop-filter: blur(129px);
+        }
+
+        .split-box-op::before {
+            content: '1%';
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: rgba(245, 158, 11, 0.2);
+        }
+
+        .box-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .box-title i {
+            font-size: 1.25rem;
+        }
+
+        .public-title { color: var(--accent-green); }
+        .op-title { color: var(--accent-gold); }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--accent-green);
+        }
+
+        .op-list li::before {
+            color: var(--accent-gold);
+        }
+
+        /* Pillars Grid */
+        .pillars-section {
+            padding: 4rem 0 6rem;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pillar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.1);
+        }
+
+        .pillar-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent-cyan-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .pillar-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .pillar-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Comparison Table Section */
+        .comparison-section {
+            padding: 4rem 0 6rem;
+            background: rgba(17, 24, 39, 0.4);
+            border-top: 1px solid var(--border-glass);
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid var(--border-glass);
+            background: var(--bg-card);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        th {
+            background: rgba(31, 41, 55, 0.6);
+            font-family: var(--font-heading);
+            color: var(--accent-gold-light);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        .tag-highlight {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .tag-bad {
+            color: #ef4444;
+            font-weight: 500;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 6rem 0;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+        }
+
+        .faq-item h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--accent-gold-light);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Call to Action */
+        .cta-section {
+            padding: 5rem 0 8rem;
+            text-align: center;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 4rem 2rem;
+            max-width: 950px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box h2 {
+            font-family: var(--font-heading);
+            font-size: 2.25rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold), #d97706);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+    <!-- Dynamic Header Placement -->
+    <div id="header-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <i class="fa-solid => fa-shield-halved"></i> Immutable On-Chain Treasury Engine
+            </div>
+            <h1>Sovereign Genesis Fund (SGF)</h1>
+            <p>Risk-Free, Non-Dilutive Liquidity for Sovereign Nations & Public Goods operating under a Cryptographically Enforced 99/1 Integrity Split.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">Public Treasury & Infrastructure</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1%</div>
+                    <div class="stat-label">Capped Developer Operational Stipend</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0%</div>
+                    <div class="stat-label">Debt Interest & Predatory Conditions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Smart Contract Enforced Audits</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 99/1 Integrity Split Section -->
+    <section class="split-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Immutable 99/1 Integrity Split</h2>
+                <p>Enforced at the protocol level at token minting, preventing self-enrichment and guaranteeing economic alignment with humanity.</p>
+            </div>
+
+            <div class="split-grid">
+                <!-- 99% Public Reserve -->
+                <div class="split-box-public">
+                    <div class="box-title public-title">
+                        <i class="fa-solid fa-earth-americas"></i> 99% Public World DAO Treasury
+                    </div>
+                    <p style="color: var(--text-secondary);">Direct liquidity reserve untouchable by core developers or private shareholders. Funds are algorithmically distributed to sovereign development projects, public goods, and humanitarian relief.</p>
+                    <ul class="feature-list">
+                        <li><strong>Non-Dilutive State Grants:</strong> Zero-interest economic aid for developing economies without IMF/World Bank structural adjustment traps.</li>
+                        <li><strong>Global Satellite Mesh Network:</strong> Autonomous funding for off-grid satellite validator nodes guaranteeing continuous uptime.</li>
+                        <li><strong>Public Goods & Infrastructure:</strong> Transparent financing for clean energy, sovereign healthcare, and agricultural independence.</li>
+                        <li><strong>WAP Community Liquidity Pools:</strong> Funding decentralized market-making mechanisms for fair public distribution.</li>
+                    </ul>
+                </div>
+
+                <!-- 1% Operational Stipend -->
+                <div class="split-box-op">
+                    <div class="box-title op-title">
+                        <i class="fa-solid fa-code"></i> 1% OT for DaM Operational Stipend
+                    </div>
+                    <p style="color: var(--text-secondary);">Strictly capped operational allocation reserved exclusively for ongoing maintenance, infrastructure security, and legal protections.</p>
+                    <ul class="feature-list op-list">
+                        <li><strong>Server & Infrastructure Costs:</strong> Protocol cloud, RPC node upkeep, and satellite bandwidth relay fees.</li>
+                        <li><strong>CertiK & OpenZeppelin Audits:</strong> Continuous smart contract auditing and zero-knowledge proof verification.</li>
+                        <li><strong>Developer Maintenance Capping:</strong> Adherence to the <em>Satoshi Precedent</em> preventing personal wealth hoarding.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Architectural Pillars -->
+    <section class="pillars-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Core Architectural Pillars</h2>
+                <p>Designed to eradicate predatory debt cycles and establish an incorruptible global financial sanctuary.</p>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <h3>Risk-Free Liquidity</h3>
+                    <p>Unlike traditional fiat loans that impose high interest rates and political leverage, SGF grants provide non-dilutive liquidity directly to sovereign treasuries for domestic development.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-icon"><i class="fa-solid fa-lock"></i></div>
+                    <h3>Satoshi Precedent Alignment</h3>
+                    <p>Core developers and architects receive no pre-mine, no private token allocations, and no governance privileges over public treasury reserves. Code integrity is absolute.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-icon"><i class="fa-solid fa-users-rectangle"></i></div>
+                    <h3>World DAO Governance</h3>
+                    <p>Disbursement of the 99% Public Treasury is executed exclusively through Quadratic Voting by the World DAO, preventing financial oligarchy dominance.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3>Automated Yield Engine</h3>
+                    <p>Micro-commissions captured across the World Blockchain automatically top up the Sovereign Genesis Fund, creating a self-sustaining perpetual aid mechanism.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Matrix -->
+    <section class="comparison-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>SGF vs. Traditional Centralized Lending</h2>
+                <p>How WATO's Sovereign Genesis Fund replaces predatory global financial mechanisms.</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Architectural Feature</th>
+                            <th>Traditional Fiat Lending (IMF / World Bank)</th>
+                            <th>WATO Sovereign Genesis Fund (SGF)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Funding Mechanism</strong></td>
+                            <td class="tag-bad">Debt-Based Loans with Compound Interest</td>
+                            <td class="tag-highlight">Non-Dilutive Public Grants & Liquidity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Governance & Oversight</strong></td>
+                            <td class="tag-bad">Controlled by Superpower Creditors</td>
+                            <td class="tag-highlight">Decentralized World DAO Quadratic Voting</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sovereignty & Conditions</strong></td>
+                            <td class="tag-bad">Mandatory Structural Adjustments & Privatization</td>
+                            <td class="tag-highlight">100% Asset & Policy Immunity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Allocation Transparency</strong></td>
+                            <td class="tag-bad">Opaque Banking Intermediaries</td>
+                            <td class="tag-highlight">100% On-Chain Real-Time Public Ledger</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Developer / Executive Split</strong></td>
+                            <td class="tag-bad">Extensive Management & Banker Bonuses</td>
+                            <td class="tag-highlight">Immutable 99% Public / 1% Capped Stipend</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4><i class="fa-solid fa-circle-question"></i> How is the 99/1 split enforced against developer tampering?</h4>
+                    <p>The 99/1 split is hardcoded into the core Layer-1 minting smart contracts. When assets are created or captured, the protocol smart contract automatically routes 99% to the World DAO Multi-Sig Treasury address and 1% to the OT for DaM operational vault. No admin key or human intervention can alter this ratio.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4><i class="fa-solid fa-circle-question"></i> How do sovereign nations apply for SGF grants?</h4>
+                    <p>Central Banks and Finance Ministries submit development proposals on-chain through the Sovereign Banking Interface (SOB). Once verified by the International Law Chamber and voted on by the World DAO, grants are disbursed directly into the state's SOFORA Vault.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4><i class="fa-solid fa-circle-question"></i> What happens to unspent operational funds in the 1% pool?</h4>
+                    <p>Unused operational funds remain strictly capped and audited. Any surplus beyond protocol maintenance and security reserve thresholds is automatically recycled back into the 99% Public Treasury.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Empour Sovereign Economies Today</h2>
+                <p>Explore the full technical breakdown of the Sovereign Genesis Fund and join the movement towards a debt-free global financial architecture.</p>
+                <div class="btn-group">
+                    <a href="whitepaper.html" class="btn btn-primary"><i class="fa-solid fa-file-contract"></i> Read Whitepaper</a>
+                    <a href="world-dao.html" class="btn btn-secondary"><i class="fa-solid fa-check-to-slot"></i> Explore World DAO</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Footer Placement -->
+    <div id="footer-container"></div>
+
+    <!-- Component Loader Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Load Dynamic Header
+            fetch('header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                })
+                .catch(err => console.log('Header loading standard context:', err));
+
+            // Load Dynamic Footer
+            fetch('footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(err => console.log('Footer loading standard context:', err));
+        });
+    </script>
+	<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+
+</body>
+</html>

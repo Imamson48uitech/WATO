@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="layout.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WATO Sovereign Banking — SOFORA Vaults & Asset Seizure Immunity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --bg-card: rgba(18, 26, 43, 0.7);
+            --gold-primary: #f3ba2f;
+            --gold-secondary: #d4af37;
+            --cyan-glow: #00f2fe;
+            --text-main: #f0f4fc;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(243, 186, 47, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Glow Effect */
+        .ambient-glow {
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(243, 186, 47, 0.08) 0%, rgba(0, 242, 254, 0.03) 40%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(243, 186, 47, 0.1);
+            border: 1px solid var(--gold-primary);
+            border-radius: 50px;
+            color: var(--gold-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #f3ba2f 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            max-width: 820px;
+            margin: 0 auto 36px;
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+
+        /* Spec Grid */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 12px 40px rgba(243, 186, 47, 0.12);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(243, 186, 47, 0.1);
+            border: 1px solid var(--gold-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--gold-primary);
+            margin-bottom: 24px;
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-list li i {
+            color: var(--cyan-glow);
+            margin-top: 4px;
+        }
+
+        /* Architecture Deep Dive */
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.4rem;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* 5-Key Table & Matrix */
+        .key-matrix {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 24px;
+        }
+
+        .matrix-table th, .matrix-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .matrix-table th {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 1rem;
+            background: rgba(11, 15, 25, 0.6);
+        }
+
+        .matrix-table td {
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .key-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid var(--cyan-glow);
+            border-radius: 6px;
+            color: var(--cyan-glow);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-banner {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, rgba(243, 186, 47, 0.08) 0%, rgba(18, 26, 43, 0.9) 100%);
+            border: 1px solid var(--gold-primary);
+            border-radius: 20px;
+            margin-bottom: 60px;
+        }
+
+        .cta-banner h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%);
+            color: #000;
+            font-weight: 700;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(243, 186, 47, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .matrix-table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+    <div class="ambient-glow"></div>
+
+    <!-- Dynamic Header Placement -->
+    <div id="header-container"></div>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="badge">
+                <i class="fa-solid => fa-shield-halved"></i> Immutable Sovereign Architecture
+            </div>
+            <h1>Sovereign Banking & Reserve Vaults</h1>
+            <p>
+                Empowering central banks, national treasuries, and sovereign funds with <strong>SOFORA Vault Infrastructure</strong>—a decentralized financial sanctuary offering cryptographic multi-sig security and legal immunity from unilateral asset seizures, foreign court orders, and economic blockades.
+            </p>
+        </section>
+
+        <!-- Core Architectural Pillars -->
+        <section class="spec-grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-vault"></i>
+                </div>
+                <h3>SOFORA Reserve Vaults</h3>
+                <p>
+                    Non-custodial, state-dedicated reserve smart contracts built directly on the sovereign layer of the World Blockchain.
+                </p>
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-check"></i> 100% On-Chain Gold Reserve Backing</li>
+                    <li><i class="fa-solid fa-check"></i> Automated Zero-Knowledge Solvency Proofs</li>
+                    <li><i class="fa-solid fa-check"></i> Isolated Sovereign Balance Sheets</li>
+                </ul>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-gavel"></i>
+                </div>
+                <h3>Asset Seizure Immunity</h3>
+                <p>
+                    Shielding state reserves from arbitrary freezes by extraterritorial tribunals, unilateral sanctions, or predatory debt seizures.
+                </p>
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-check"></i> Treaty-Backed Diplomatic Protection</li>
+                    <li><i class="fa-solid fa-check"></i> Immutable Cryptographic Time-Locks</li>
+                    <li><i class="fa-solid fa-check"></i> Multi-Polar Neutral Clearance</li>
+                </ul>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3>5-Key Multi-Sig Governance</h3>
+                <p>
+                    Ensuring zero single point of failure or corruption by requiring consensus across sovereign executive keys and governance Oracles.
+                </p>
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-check"></i> Head of State & Central Bank Key Alignment</li>
+                    <li><i class="fa-solid fa-check"></i> Sovereign Auditor Verification</li>
+                    <li><i class="fa-solid fa-check"></i> World DAO Custodial Oversight</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 5-Key Authorization Matrix -->
+        <section>
+            <div class="section-header">
+                <h2>5-Key Cryptographic Authorization Matrix</h2>
+                <p>Every sovereign treasury movement within the SOFORA Banking Protocol requires cryptographic validation across five distinct keys.</p>
+            </div>
+
+            <div class="key-matrix">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Key Identifier</th>
+                            <th>Designated Authority</th>
+                            <th>Role & Responsibility</th>
+                            <th>Cryptographic Spec</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="key-tag">KEY 01</span></td>
+                            <td>Head of State / Executive Sovereign</td>
+                            <td>State-level authorization for sovereign reserve deployments and grant acceptances.</td>
+                            <td>ECDSA / Ed25519 Hardware Multi-Sig</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-tag">KEY 02</span></td>
+                            <td>Minister of Finance / Central Bank Governor</td>
+                            <td>Operational treasury management and internal liquidity clearance via sDEX.</td>
+                            <td>Threshold MPC (Multi-Party Computation)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-tag">KEY 03</span></td>
+                            <td>Sovereign Auditor General</td>
+                            <td>Independent verification of national solvency and 99/1 SGF compliance.</td>
+                            <td>ZK-SNARK Non-Interactive Proof Key</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-tag">KEY 04</span></td>
+                            <td>World DAO Custodial Representative</td>
+                            <td>Ensuring network-wide protocol harmony and anti-collusion validation.</td>
+                            <td>Decentralized Governance Multisig Key</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-tag">KEY 05</span></td>
+                            <td>ZK-Oracle & Cryptographic Time-Lock</td>
+                            <td>Algorithmic safeguard enforcing automated settlement delay and protocol integrity.</td>
+                            <td>Smart Contract Time-Lock (24h Delay)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-banner">
+            <h2>Integrate Sovereign Banking Infrastructure</h2>
+            <p style="color: var(--text-muted); max-width: 650px; margin: 0 auto 24px;">
+                Central banks and sovereign entities can request private onboarding and technical integration specifications directly through our secure sovereign portal.
+            </p>
+            <a href="https://account.wato.world" class="btn-gold">
+                <i class="fa-solid fa-building-columns"></i> Access Sovereign Portal
+            </a>
+        </section>
+    </main>
+
+    <!-- Dynamic Footer Placement -->
+    <div id="footer-container"></div>
+
+    <!-- Dynamic Header & Footer Fetch Script -->
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-container').innerHTML = data;
+            })
+            .catch(err => console.log('Header load error:', err));
+
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            })
+            .catch(err => console.log('Footer load error:', err));
+    </script>
+	<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+
+</body>
+</html>

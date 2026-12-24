@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="layout.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribute & Participate | WATO - World Aid and Trade Organization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: rgba(18, 26, 43, 0.7);
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --cyan-accent: #00f2fe;
+            --border-glow: rgba(212, 175, 55, 0.25);
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+        }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(212, 175, 55, 0.15);
+        }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fff3b0 0%, #d4af37 50%, #aa7c11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
+            color: #0b0f19;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-black">
+<div id="header-placeholder"></div>
+    <main class="flex-grow pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        
+        <section class="text-center mb-16 relative">
+            <div class="absolute inset-0 -z-10 flex items-center justify-center">
+                <div class="w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
+            </div>
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-mono tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/30 mb-4 uppercase">
+                Sovereign Network Participation
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold font-cinzel text-gold-gradient tracking-tight mb-6">
+                Contribute to the WATO Protocol
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto font-light leading-relaxed">
+                Join a nationless, gold-backed economic network. Whether you are a grassroots participant, cryptographer, institutional liquidity provider, or state delegate, discover how to contribute to sovereign global aid and trade.
+            </p>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold font-cinzel text-slate-100">Four Pathways of Contribution</h2>
+                <p class="text-slate-400 mt-2">Aligned with WATO SGEA 4-Tier Honor Matrix and Satoshi Precedent</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl mb-4">
+                            <i class="fa-solid font-bold fa-landmark"></i>
+                        </div>
+                        <span class="text-xs font-mono text-amber-400 uppercase tracking-wider">Tier I Leadership</span>
+                        <h3 class="text-xl font-bold font-cinzel text-slate-100 mt-1 mb-3">State & Central Bank Delegates</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Ratify sovereign trade agreements, deploy physical SOFORA Vaults for 24K gold reserves, and clear debt-free bilateral trade via the internal WAC engine.
+                        </p>
+                    </div>
+                    <a href="sovereign-banking.html" class="inline-flex items-center text-xs font-semibold text-amber-400 hover:text-amber-300 gap-2">
+                        SOFORA Vault Protocol <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl mb-4">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider">Tier II Technical</span>
+                        <h3 class="text-xl font-bold font-cinzel text-slate-100 mt-1 mb-3">Developers & Node Operators</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Operate Satellite Mesh Validator Nodes, audit Zero-Knowledge (ZK-SNARK) smart contracts, and build open-source tools for World Blockchain.
+                        </p>
+                    </div>
+                    <a href="technical-roadmap.html" class="inline-flex items-center text-xs font-semibold text-cyan-400 hover:text-cyan-300 gap-2">
+                        Validator Spec <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl mb-4">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <span class="text-xs font-mono text-purple-400 uppercase tracking-wider">Tier III Governance</span>
+                        <h3 class="text-xl font-bold font-cinzel text-slate-100 mt-1 mb-3">Legal & Diplomatic Advocates</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Help enforce diplomatic immunity for SOFORA Vaults under international law, draft multilateral trade accords, and advise the World White Committee.
+                        </p>
+                    </div>
+                    <a href="world-white-committee.html" class="inline-flex items-center text-xs font-semibold text-purple-400 hover:text-purple-300 gap-2">
+                        Committee Accords <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4">
+                            <i class="fa-solid fa-users-rays"></i>
+                        </div>
+                        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Tier IV Grassroots</span>
+                        <h3 class="text-xl font-bold font-cinzel text-slate-100 mt-1 mb-3">W3+ Members & Public Liquidity</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Hold WAP utility tokens, participate in Quadratic Voting on World DAO proposals, and spread awareness of the debt-free economic movement.
+                        </p>
+                    </div>
+                    <a href="w3-soldiers.html" class="inline-flex items-center text-xs font-semibold text-emerald-400 hover:text-emerald-300 gap-2">
+                        Join Network <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-3xl p-8 md:p-12 mb-20 relative overflow-hidden border border-amber-500/30">
+            <div class="grid lg:grid-cols-3 gap-8 items-center">
+                <div class="lg:col-span-2">
+                    <span class="text-xs font-mono text-amber-400 uppercase tracking-widest">Incorruptible Architecture</span>
+                    <h2 class="text-3xl font-bold font-cinzel text-slate-100 mt-2 mb-4">
+                        The 99/1 Wealth Distribution Guarantee
+                    </h2>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        Unlike traditional crypto ventures with predatory insider allocations, 99% of all Sovereign Genesis Fund (SGF) resources flow directly into the untouchable Public World DAO Treasury. The Organizing Team (OT for DaM) operates strictly on a 1% capped operational stipend.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-black/40 px-4 py-3 rounded-xl border border-slate-700">
+                            <span class="block text-2xl font-bold font-mono text-amber-400">99%</span>
+                            <span class="text-xs text-slate-400">Public DAO Treasury & Infra</span>
+                        </div>
+                        <div class="bg-black/40 px-4 py-3 rounded-xl border border-slate-700">
+                            <span class="block text-2xl font-bold font-mono text-cyan-400">1%</span>
+                            <span class="text-xs text-slate-400">Capped OT Stipend</span>
+                        </div>
+                        <div class="bg-black/40 px-4 py-3 rounded-xl border border-slate-700">
+                            <span class="block text-2xl font-bold font-mono text-emerald-400">0%</span>
+                            <span class="text-xs text-slate-400">Pre-Mine / VCs</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center lg:text-right">
+                    <a href="sovereign-genesis-fund.html" class="btn-gold px-8 py-4 rounded-xl text-sm uppercase tracking-wider inline-block">
+                        Explore SGF Protocol
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold font-cinzel text-slate-100 mb-4">Ready to Build the Future of Global Trade?</h2>
+            <p class="text-slate-400 mb-8">
+                Connect with our team or join our official decentralized channels to contribute code, register as a delegate, or join the W3+ movement.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://account.wato.world" target="_blank" class="btn-gold px-6 py-3.5 rounded-xl font-bold text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-wallet"></i> Access WATO Portal
+                </a>
+                <a href="#" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-6 py-3.5 rounded-xl font-bold text-sm text-slate-200 flex items-center gap-2 transition-all">
+                    <i class="fa-brands fa-github"></i> GitHub Repository
+                </a>
+            </div>
+        </section>
+
+    </main>
+<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+
+</body>
+</html>

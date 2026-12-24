@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="layout.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The 7 Diplomatic Communiqués — WATO Sovereign Economic Constitution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne base adapted to WATO Midnight Navy & Metallic Gold Imperial Palette */
+      --background: #060B19;               /* Deep Midnight Dark */
+      --surface-container-low: #0B132B;    /* Imperial Navy */
+      --surface-container: #101A38;        /* Elevated Imperial Glass Base */
+      --surface-container-high: #17254D;   /* Active / Hover Glass Tier */
+      --glass-bg: rgba(11, 19, 43, 0.72);
+      --glass-bg-elevated: rgba(16, 26, 56, 0.84);
+      --glass-bg-recessed: rgba(6, 11, 25, 0.78);
+
+      /* Text */
+      --on-surface: #F2ECE1;               /* Warm Parchment Ivory */
+      --on-surface-variant: #B3C0D9;       /* Cool Starlight Slate */
+
+      /* Borders & Rules */
+      --outline: #564A32;                  /* Antique Gold Border */
+      --outline-variant: rgba(197, 160, 89, 0.24);
+      --outline-gold-strong: rgba(197, 160, 89, 0.58);
+      --outline-navy: #21304D;
+
+      /* Accents */
+      --primary: #C5A059;                  /* WATO Metallic Gold */
+      --primary-bright: #DFBC78;           /* Burnished Highlight Gold */
+      --on-primary: #060B19;
+      --primary-container: rgba(197, 160, 89, 0.14);
+      --on-primary-container: #F5E0B5;
+      --secondary: #7586A6;                /* Muted Slate (icons/baselines only) */
+      --tertiary: #7CC4E8;                 /* Horizon Sky (coordinates & protocol IDs) */
+      --error: #F27474;
+      --on-error: #1A0606;
+
+      /* Data series */
+      --data-1: #C5A059;
+      --data-2: #7CC4E8;
+      --data-3: #52D19C;
+      --data-4: #E07A5F;
+      --data-context: #4A5D80;
+
+      /* Semantic */
+      --positive: #52D19C;
+      --warning: #DFAA5B;
+      --focus: #C5A059;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.45rem, 1.5rem + 3.6vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-xl: 1rem;
+      --rounded-full: 9999px;
+
+      /* Glassmorphism & Imperial Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline-gold-strong);
+      --hairline-navy: 1px solid var(--outline-navy);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.08);
+      --gold-shadow: 0 16px 42px rgba(2, 5, 14, 0.62), 0 0 0 1px rgba(197, 160, 89, 0.12);
+      --gold-glow-active: 0 0 28px rgba(197, 160, 89, 0.16), inset 0 1px 0 rgba(245, 224, 181, 0.18);
+      --ambient-backdrop:
+        radial-gradient(ellipse 65% 45% at 88% 4%, rgba(197, 160, 89, 0.13), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 10% 24%, rgba(124, 196, 232, 0.07), transparent 62%),
+        radial-gradient(ellipse 60% 50% at 75% 78%, rgba(197, 160, 89, 0.07), transparent 65%);
+      --sky-tint: rgba(124, 196, 232, 0.11);
+      --sky-border: rgba(124, 196, 232, 0.32);
+      --gold-tint: rgba(197, 160, 89, 0.14);
+      --gold-pill-shadow: 0 0 18px rgba(197, 160, 89, 0.25);
+      --gold-focus-ring: 0 0 0 2px rgba(197, 160, 89, 0.22);
+      --sky-chip-glow: 0 0 14px rgba(124, 196, 232, 0.2);
+      --sky-card-glow: 0 0 24px rgba(124, 196, 232, 0.2), var(--panel-highlight);
+      --table-row-hover: rgba(197, 160, 89, 0.06);
+      --mint-tint: rgba(82, 209, 156, 0.12);
+      --mint-border: rgba(82, 209, 156, 0.34);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 440ms;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--ambient-backdrop);
+      background-attachment: fixed;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.07;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.15;
+    }
+
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .prose-lead {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .prose-body {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Glassmorphism Panels */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight), var(--gold-shadow);
+      border-radius: var(--rounded-xl);
+    }
+
+    /* Hero / Opening Dossier Section */
+    .imperial-opening {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding: var(--space-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .imperial-opening::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary), var(--tertiary), transparent);
+      opacity: 0.7;
+    }
+
+    .opening-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--gold-tint);
+      color: var(--primary-bright);
+      border: var(--hairline);
+    }
+
+    .seal-badge.sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: var(--sky-border);
+    }
+
+    /* Right-side Constitutional Anchor Rail */
+    .constitution-rail {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .anchor-stat {
+      background: var(--glass-bg-recessed);
+      border: var(--hairline-navy);
+      border-left: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .anchor-stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem);
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .anchor-stat-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Section Header Pattern */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Controls Toolbar */
+    .diplomatic-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+    }
+
+    .controls-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .pill-btn {
+      appearance: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      background: var(--glass-bg-recessed);
+      border: var(--hairline-navy);
+      border-radius: var(--rounded-full);
+      padding: 0.625rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        color var(--dur-micro) var(--ease-out),
+        border-color var(--dur-micro) var(--ease-out),
+        box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline-gold-strong);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+      box-shadow: var(--gold-pill-shadow);
+    }
+
+    .search-and-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .input-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .imperial-input {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--glass-bg-recessed);
+      border: var(--hairline-navy);
+      border-radius: var(--rounded);
+      padding: 0.625rem 0.875rem;
+      min-height: 44px;
+      min-width: 220px;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .imperial-input:hover {
+      border-color: var(--outline-gold-strong);
+    }
+
+    .imperial-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--gold-focus-ring);
+    }
+
+    .action-btn {
+      appearance: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 0.625rem 1rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--gold-tint);
+      color: var(--primary-bright);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        color var(--dur-micro) var(--ease-out),
+        transform var(--dur-micro) var(--ease-out);
+    }
+
+    .action-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .action-btn:active {
+      transform: translateY(1px);
+    }
+
+    .action-btn.ghost {
+      background: transparent;
+      border-color: var(--outline-navy);
+      color: var(--on-surface-variant);
+    }
+
+    .action-btn.ghost:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline-gold-strong);
+      color: var(--on-surface);
+    }
+
+    /* Mechanism Lens Strip */
+    .mechanism-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline-navy);
+    }
+
+    .mech-chip {
+      appearance: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.4rem 0.75rem;
+      min-height: 36px;
+      border-radius: var(--rounded);
+      background: transparent;
+      border: var(--hairline-navy);
+      color: var(--tertiary);
+      cursor: pointer;
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        border-color var(--dur-micro) var(--ease-out),
+        color var(--dur-micro) var(--ease-out);
+    }
+
+    .mech-chip:hover {
+      background: var(--sky-tint);
+      border-color: var(--sky-border);
+    }
+
+    .mech-chip.active {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+      box-shadow: var(--sky-chip-glow);
+    }
+
+    .results-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-left: auto;
+    }
+
+    /* 7 Letters Interactive Card Grid */
+    .letters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .letter-wrapper {
+      container-type: inline-size;
+    }
+
+    .letter-wrapper.featured-span {
+      grid-column: 1 / -1;
+    }
+
+    .letter-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight), var(--gold-shadow);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      position: relative;
+      transition:
+        transform var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out),
+        box-shadow var(--dur-short) var(--ease-out),
+        background-color var(--dur-short) var(--ease-out);
+    }
+
+    .letter-card:hover {
+      border-color: var(--outline-gold-strong);
+      background: var(--glass-bg-elevated);
+      transform: translateY(-2px);
+    }
+
+    .letter-card.is-expanded {
+      border-color: var(--primary);
+      background: var(--glass-bg-elevated);
+      box-shadow: var(--gold-glow-active), var(--gold-shadow);
+    }
+
+    .letter-card.is-highlighted {
+      border-color: var(--tertiary);
+      box-shadow: var(--sky-card-glow);
+    }
+
+    .letter-card.is-dimmed {
+      opacity: 0.42;
+    }
+
+    .letter-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .letter-number-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .letter-sphere-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--rounded);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+    }
+
+    .letter-sphere-badge.humanitarian {
+      background: var(--mint-tint);
+      color: var(--positive);
+      border-color: var(--mint-border);
+    }
+
+    .letter-recipient {
+      font-family: var(--font-headline);
+      font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem);
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .letter-subject {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--primary-bright);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .letter-summary {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .letter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .proto-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      background: var(--glass-bg-recessed);
+      border: var(--hairline-navy);
+      border-radius: var(--rounded);
+      padding: 0.22rem 0.55rem;
+    }
+
+    .letter-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline-navy);
+    }
+
+    .read-toggle-btn {
+      appearance: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      background: var(--gold-tint);
+      color: var(--primary-bright);
+      border: var(--hairline-strong);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        color var(--dur-micro) var(--ease-out);
+    }
+
+    .read-toggle-btn:hover,
+    .read-toggle-btn[aria-expanded="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    .copy-ref-btn {
+      appearance: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: var(--hairline-navy);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition:
+        border-color var(--dur-micro) var(--ease-out),
+        color var(--dur-micro) var(--ease-out),
+        background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .copy-ref-btn:hover {
+      border-color: var(--outline-gold-strong);
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+
+    /* Expanded Communiqué Dossier Panel */
+    .letter-dossier {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .letter-card.is-expanded .letter-dossier {
+      display: flex;
+      animation: dossierReveal var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes dossierReveal {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dispatch-quote-well {
+      background: var(--glass-bg-recessed);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .dispatch-quote-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+      font-style: italic;
+      margin: 0;
+    }
+
+    .dispatch-source-note {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      letter-spacing: 0.03em;
+    }
+
+    .dossier-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 540px) {
+      .dossier-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dossier-box {
+      background: var(--glass-bg-recessed);
+      border: var(--hairline-navy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .dossier-box-title {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .dossier-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    .signatory-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-primary-container);
+    }
+
+    /* Architectural Bridge SVG Diagram */
+    .schematic-card {
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .schematic-frame {
+      background: var(--glass-bg-recessed);
+      border: var(--hairline-navy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      min-width: 680px;
+      display: block;
+    }
+
+    /* Reconciliation Matrix Table */
+    .matrix-card {
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--hairline-navy);
+      border-radius: var(--rounded-lg);
+      background: var(--glass-bg-recessed);
+    }
+
+    .reconciliation-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      text-align: left;
+    }
+
+    .reconciliation-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+
+    .reconciliation-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline-navy);
+      vertical-align: top;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
+
+    .reconciliation-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .reconciliation-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .reconciliation-table tbody tr:hover {
+      background: var(--table-row-hover);
+    }
+
+    .table-entity {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .table-ref {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+
+    .table-jump-btn {
+      appearance: none;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.45rem 0.75rem;
+      min-height: 36px;
+      border-radius: var(--rounded);
+      background: var(--gold-tint);
+      border: var(--hairline);
+      color: var(--primary-bright);
+      cursor: pointer;
+    }
+
+    .table-jump-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-xl);
+      grid-column: 1 / -1;
+    }
+
+    .empty-state.visible {
+      display: flex;
+    }
+
+    /* Constitutional Legal & Archival Notice */
+    .archival-covenant {
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      border-top: 2px solid var(--primary);
+    }
+
+    .covenant-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    .covenant-meta {
+      background: var(--glass-bg-recessed);
+      border: var(--hairline-navy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .covenant-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline-navy);
+      font-size: 0.875rem;
+    }
+
+    .covenant-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .covenant-key {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .covenant-val {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--primary-bright);
+      text-align: right;
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .imperial-opening,
+      .archival-covenant {
+        grid-template-columns: 1fr;
+      }
+
+      .letters-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .letter-wrapper.featured-span {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+
+      .imperial-opening,
+      .diplomatic-controls,
+      .letter-card,
+      .schematic-card,
+      .matrix-card,
+      .archival-covenant {
+        padding: var(--space-md);
+      }
+
+      .imperial-input {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .search-and-actions {
+        width: 100%;
+      }
+
+      .results-status {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+  <main class="page-grid">
+    <!-- Opening Sovereign Dossier -->
+    <section class="glass-panel imperial-opening" aria-labelledby="page-title">
+      <div class="opening-copy">
+        <div class="meta-strip">
+          <span class="seal-badge">
+            <i data-lucide="scroll-text" width="14" height="14" aria-hidden="true"></i>
+            The World White Book · Vol. I
+          </span>
+          <span class="seal-badge sky">
+            <i data-lucide="shield-check" width="14" height="14" aria-hidden="true"></i>
+            Chapter XV · Section III
+          </span>
+        </div>
+
+        <h1 id="page-title" class="hero-title">
+          The Seven Diplomatic <em>Communiqués</em>
+        </h1>
+
+        <p class="deck-brass">
+          World Aid and Trade Organization (WATO) · Sovereign Economic Autonomy &amp; Reconciliation Dossier
+        </p>
+
+        <p class="prose-lead">
+          Promulgated by the Organizing Team for Development and Maintenance (OT for DaM) under Sovereign Architect SAN T., these seven formal letters summon legacy monetary institutions, geopolitical coalitions, and frontline humanitarian agencies to board humanity’s macroeconomic “Noah’s Ark.”
+        </p>
+
+        <p class="prose-body">
+          WATO does not issue these dispatches as an act of economic hostility. Rather, they codify a peaceful architectural transition away from the 1944 Bretton Woods debt-hegemony regime toward <strong>Mercy Logic</strong>, <strong>Goldconomics</strong>, and cryptographic <strong>Asset Seizure Immunity</strong>—preserving global stability for developing and industrialized nations alike.
+        </p>
+      </div>
+
+      <aside class="constitution-rail" aria-label="Core Monetary Pillars">
+        <div class="anchor-stat">
+          <span class="coord-label">Systemic Clearing Anchor · WAC</span>
+          <span class="anchor-stat-value">1 WAC = 1g 24k Gold</span>
+          <span class="anchor-stat-note">
+            World Aid Currency settles sovereign trade at 1 WAC = 100 Banc (Bancor), verified by Chainlink Decentralized Oracle Networks and immune from exchange speculation.
+          </span>
+        </div>
+
+        <div class="anchor-stat">
+          <span class="coord-label">Universal Utility Key · WAP</span>
+          <span class="anchor-stat-value">1,000,000,000 Cap</span>
+          <span class="anchor-stat-note">
+            WorldAid PAQET (1 WAP = 100 Peace) enforces a 70% Institutional Reserve / 30% Public Liquidity split to unlock non-dilutive sovereign grants.
+          </span>
+        </div>
+
+        <div class="anchor-stat">
+          <span class="coord-label">Programmatic Integrity · SGF</span>
+          <span class="anchor-stat-value">99% WDT / 1% OpEx</span>
+          <span class="anchor-stat-note">
+            The Sovereign Genesis Fund routes 99% of capital directly to the untouchable World DAO Treasury and 1% to OT for DaM infrastructure.
+          </span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Interactive Filter & Protocol Lens Controls -->
+    <section class="glass-panel diplomatic-controls" aria-label="Filter and Explore the 7 Diplomatic Communiqués">
+      <div class="controls-top-row">
+        <div class="filter-group">
+          <span class="input-label">Institutional Sphere</span>
+          <div class="filter-pills" role="group" aria-label="Filter letters by recipient sphere">
+            <button type="button" class="pill-btn active" data-sphere="all" onclick="setSphereFilter('all', this)">
+              All 7 Communiqués
+            </button>
+            <button type="button" class="pill-btn" data-sphere="bretton-woods" onclick="setSphereFilter('bretton-woods', this)">
+              Bretton Woods Legacy (2)
+            </button>
+            <button type="button" class="pill-btn" data-sphere="sovereign-blocs" onclick="setSphereFilter('sovereign-blocs', this)">
+              Sovereign Blocs (3)
+            </button>
+            <button type="button" class="pill-btn" data-sphere="humanitarian" onclick="setSphereFilter('humanitarian', this)">
+              Humanitarian Organs (2)
+            </button>
+          </div>
+        </div>
+
+        <div class="search-and-actions">
+          <div class="input-stack">
+            <label for="letter-search" class="input-label">Filter by Institution or Mechanism</label>
+            <input
+              type="search"
+              id="letter-search"
+              class="imperial-input"
+              placeholder="e.g., SOFORA, BRICS, Bancor, IFRC…"
+              oninput="handleSearchInput(this.value)"
+            >
+          </div>
+          <button type="button" class="action-btn" id="toggle-all-btn" onclick="toggleAllLetters()">
+            <i data-lucide="chevrons-down" width="16" height="16" aria-hidden="true"></i>
+            Expand All Dossiers
+          </button>
+        </div>
+      </div>
+
+      <div class="mechanism-strip">
+        <span class="coord-label">Highlight Shared Protocol:</span>
+        <button type="button" class="mech-chip" data-mech="mercy-logic" onclick="toggleMechanismHighlight('mercy-logic', this)">Mercy Logic</button>
+        <button type="button" class="mech-chip" data-mech="sofora" onclick="toggleMechanismHighlight('sofora', this)">SOFORA Immunity</button>
+        <button type="button" class="mech-chip" data-mech="sri" onclick="toggleMechanismHighlight('sri', this)">SRI Auditing</button>
+        <button type="button" class="mech-chip" data-mech="wac-bancor" onclick="toggleMechanismHighlight('wac-bancor', this)">WAC / Bancor</button>
+        <button type="button" class="mech-chip" data-mech="wap-peace" onclick="toggleMechanismHighlight('wap-peace', this)">WAP &amp; Peace Rewards</button>
+        <button type="button" class="mech-chip" data-mech="qv" onclick="toggleMechanismHighlight('qv', this)">Quadratic Voting</button>
+        <span class="results-status" id="results-status">Showing 7 of 7 diplomatic communiqués</span>
+      </div>
+    </section>
+
+    <!-- Main Interactive 7 Letters Grid -->
+    <section aria-labelledby="letters-heading">
+      <div class="section-head" style="margin-bottom: var(--space-lg);">
+        <span class="coord-label">Official Sovereign Dispatches · 01 through 07</span>
+        <div class="section-head-row">
+          <h2 id="letters-heading" class="section-title">
+            Interactive Diplomatic <em>Dossiers</em>
+          </h2>
+          <p class="prose-body">
+            Select any communiqué to inspect its primary textual dispatch, legacy systemic friction, and WATO constitutional mechanism.
+          </p>
+        </div>
+      </div>
+
+      <div class="letters-grid" id="letters-grid"></div>
+
+      <div class="glass-panel empty-state" id="empty-state">
+        <span class="coord-label">No Matching Communiqués</span>
+        <p class="prose-body">
+          No diplomatic letters matched your current sphere filter and keyword query. Clear the search filter or reset to view all seven dispatches.
+        </p>
+        <button type="button" class="action-btn" onclick="resetAllFilters()">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Architectural Flow Schematic -->
+    <section class="glass-panel schematic-card" aria-labelledby="schematic-heading">
+      <div class="section-head">
+        <span class="coord-label">Macroeconomic Transition Architecture</span>
+        <h2 id="schematic-heading" class="section-title">
+          From Unipolar Leverage to <em>Neutral Clearing</em>
+        </h2>
+        <p class="prose-body">
+          How the seven diplomatic communiqués link legacy monetary, geopolitical, and humanitarian institutions into the decoupled WATO World Currency Infrastructure.
+        </p>
+      </div>
+
+      <div class="schematic-frame">
+        <svg class="schematic-svg" viewBox="0 0 920 310" role="img" aria-label="Diagram mapping the 7 WATO Diplomatic Communiqués into the GO for GORGE, SOFORA, WAC/Bancor, and SGEA architecture">
+          <defs>
+            <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+            </marker>
+            <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)" />
+            </marker>
+          </defs>
+
+          <!-- Column Titles -->
+          <text x="24" y="26" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.2">1. COUNTERPARTIES ADDRESSED</text>
+          <text x="348" y="26" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.2">2. SOVEREIGN ON-RAMP &amp; SHIELD</text>
+          <text x="665" y="26" fill="var(--positive)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.2">3. PROGRAMMATIC OUTCOME</text>
+
+          <!-- Left Boxes: 3 Spheres -->
+          <rect x="24" y="48" width="248" height="68" rx="8" fill="var(--surface-container)" stroke="var(--outline-gold-strong)" stroke-width="1" />
+          <text x="40" y="73" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="18" font-weight="500">Bretton Woods Pillars</text>
+          <text x="40" y="96" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">01 IMF · 02 World Bank Group</text>
+
+          <rect x="24" y="132" width="248" height="68" rx="8" fill="var(--surface-container)" stroke="var(--outline-gold-strong)" stroke-width="1" />
+          <text x="40" y="157" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="18" font-weight="500">Sovereign Power Blocs</text>
+          <text x="40" y="180" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">03 US &amp; G7 · 04 BRICS · 05 EU</text>
+
+          <rect x="24" y="216" width="248" height="68" rx="8" fill="var(--surface-container)" stroke="var(--mint-border)" stroke-width="1" />
+          <text x="40" y="241" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="18" font-weight="500">Humanitarian Vanguard</text>
+          <text x="40" y="264" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">06 United Nations · 07 IFRC</text>
+
+          <!-- Center Core: WATO Sovereign Protocols -->
+          <rect x="348" y="48" width="246" height="104" rx="8" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.4" />
+          <text x="366" y="76" fill="var(--primary-bright)" font-family="EB Garamond, serif" font-size="19" font-weight="500">GO for GORGE &amp; SOFORA</text>
+          <text x="366" y="99" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">5-Key Multi-Signature Custody</text>
+          <text x="366" y="118" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11">Asset Seizure Immunity · SRI Audit</text>
+          <text x="366" y="137" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10.5">1 Nation = 1 Equal Vote (No Veto)</text>
+
+          <rect x="348" y="172" width="246" height="112" rx="8" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.2" />
+          <text x="366" y="200" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="19" font-weight="500">Dual-Asset Architecture</text>
+          <text x="366" y="223" fill="var(--primary-bright)" font-family="JetBrains Mono, monospace" font-size="11.5">WAC: 1g 24k Gold (100 Banc)</text>
+          <text x="366" y="243" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11.5">WAP: 1B Hard Cap (100 Peace)</text>
+          <text x="366" y="264" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">70% Institutional / 30% Public Split</text>
+
+          <!-- Right Column: Outcomes -->
+          <rect x="665" y="48" width="231" height="68" rx="8" fill="var(--surface-container)" stroke="var(--outline-gold-strong)" stroke-width="1" />
+          <text x="682" y="73" fill="var(--primary-bright)" font-family="EB Garamond, serif" font-size="18" font-weight="500">Mercy Logic Grants</text>
+          <text x="682" y="96" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">99% SGF → WDT · Zero Debt Trap</text>
+
+          <rect x="665" y="132" width="231" height="68" rx="8" fill="var(--surface-container)" stroke="var(--sky-border)" stroke-width="1" />
+          <text x="682" y="157" fill="var(--on-surface)" font-family="EB Garamond, serif" font-size="18" font-weight="500">Neutral DSX Clearing</text>
+          <text x="682" y="180" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">Sanction-Proof Trade &amp; QV DAO</text>
+
+          <rect x="665" y="216" width="231" height="68" rx="8" fill="var(--surface-container)" stroke="var(--mint-border)" stroke-width="1" />
+          <text x="682" y="241" fill="var(--positive)" font-family="EB Garamond, serif" font-size="18" font-weight="500">SGEA Relief Stream</text>
+          <text x="682" y="264" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">2% Fees + 10% WAP → Frontlines</text>
+
+          <!-- Connectors Left to Center -->
+          <path d="M 272 82 L 344 82" stroke="var(--primary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-gold)" />
+          <path d="M 272 166 L 310 166 L 310 112 L 344 112" stroke="var(--primary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-gold)" />
+          <path d="M 272 166 L 344 214" stroke="var(--tertiary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-sky)" />
+          <path d="M 272 250 L 344 250" stroke="var(--tertiary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-sky)" />
+
+          <!-- Connectors Center to Right -->
+          <path d="M 594 82 L 661 82" stroke="var(--primary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-gold)" />
+          <path d="M 594 128 L 628 128 L 628 166 L 661 166" stroke="var(--primary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-gold)" />
+          <path d="M 594 210 L 661 174" stroke="var(--tertiary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-sky)" />
+          <path d="M 594 250 L 661 250" stroke="var(--tertiary)" stroke-width="1.5" fill="none" marker-end="url(#arrow-sky)" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Comparative Diplomatic Reconciliation Matrix -->
+    <section class="glass-panel matrix-card" aria-labelledby="matrix-heading">
+      <div class="section-head">
+        <span class="coord-label">Cross-Institutional Reference Matrix</span>
+        <h2 id="matrix-heading" class="section-title">
+          The Seven Counterparties at a <em>Glance</em>
+        </h2>
+        <p class="prose-body">
+          A comparative synthesis of each communiqué’s historical critique, constitutional instrument, and programmatic allocation inside The World White Book.
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="reconciliation-table">
+          <thead>
+            <tr>
+              <th>Communiqué &amp; Recipient</th>
+              <th>Legacy Friction Addressed</th>
+              <th>WATO Constitutional Instrument</th>
+              <th>Dedicated Mandate / Allocation</th>
+              <th>Inspect</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Archival Notice & Constitutional Disclaimer (No Footer Navigation Placeholder) -->
+    <section class="glass-panel archival-covenant" aria-labelledby="covenant-heading">
+      <div>
+        <span class="coord-label">Constitutional Notice · Creative Commons &amp; Legal Disclaimer</span>
+        <h2 id="covenant-heading" class="section-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">
+          Public-Good Mandate &amp; <em>Non-Commercial</em> Covenant
+        </h2>
+        <ol class="covenant-list">
+          <li>
+            <strong>No Financial or Investment Advice:</strong> All frameworks, diplomatic communiqués, and macroeconomic models compiled from <em>The World White Book (Volume I: The Genesis Edition)</em> are presented strictly for educational, strategic, and diplomatic research purposes.
+          </li>
+          <li>
+            <strong>Voluntary Public-Good Infrastructure:</strong> Capital routed through the Sovereign Genesis Fund (SGF) or World DAO Treasury (WDT) operates programmatically as voluntary public-good contributions under the 99/1 integrity split, never as securities, equities, or debt obligations.
+          </li>
+          <li>
+            <strong>Systemic Neutrality:</strong> World Aid Currency (WAC) and WorldAid PAQET (WAP) are engineered as nationless, permissionless global currency infrastructure independent of any sovereign faction, corporate bank, or speculative exchange.
+          </li>
+        </ol>
+      </div>
+
+      <div class="covenant-meta">
+        <span class="deck-brass">Archival Provenance</span>
+        <div class="covenant-row">
+          <span class="covenant-key">Source Treatise</span>
+          <span class="covenant-val">The World White Book (Vol. I)</span>
+        </div>
+        <div class="covenant-row">
+          <span class="covenant-key">Sovereign Architect</span>
+          <span class="covenant-val">SAN T. (Sani-The-Great)</span>
+        </div>
+        <div class="covenant-row">
+          <span class="covenant-key">Executing Organ</span>
+          <span class="covenant-val">OT for DaM</span>
+        </div>
+        <div class="covenant-row">
+          <span class="covenant-key">License Standard</span>
+          <span class="covenant-val">CC BY-NC-SA 4.0</span>
+        </div>
+        <div class="covenant-row">
+          <span class="covenant-key">Institutional Motto</span>
+          <span class="covenant-val">Global Currency, Saving Lives</span>
+        </div>
+        <div class="covenant-row">
+          <span class="covenant-key">Official Portal</span>
+          <span class="covenant-val">wato.world</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const COMMUNIQUES = [
+      {
+        id: 'imf',
+        num: '01',
+        refCode: 'WATO-DIP-01 · IMF',
+        recipient: 'International Monetary Fund (IMF)',
+        sphere: 'bretton-woods',
+        sphereLabel: 'Bretton Woods Legacy',
+        subject: `Transition from Predatory Debt Conditionality to "Mercy Logic" Grants`,
+        summary: `Formally notifies IMF directors that utilizing balance-of-payments deficits to impose forced austerity, structural adjustment programs, and currency devaluations is at an end—proposing SGF non-dilutive liquidity grants and the Sovereign Resilience Index (SRI).`,
+        verbatimQuote: `"We formally advise the executive board of the International Monetary Fund that the era of predatory conditionalities, forced austerity, and engineered currency devaluations has come to an end. WATO establishes the Sovereign Genesis Fund (SGF) to provide non-dilutive WAC liquidity grants to sovereign states. We invite the IMF to cease enforcing public sector cuts on developing nations and adopt the Sovereign Resilience Index (SRI) to foster genuine industrial productivity without debt liabilities."`,
+        quoteSource: `Chapter XV, Section III & Official Letter 1 to the IMF — The World White Book`,
+        legacyFriction: `Balance-of-payments conditionalities, forced public-sector austerity, structural adjustment mandates, and engineered fiat currency devaluations.`,
+        watoSolution: `Non-dilutive WAC liquidity grants funded by the 99/1 Sovereign Genesis Fund (SGF) and GO for GORGE, paired with the asset-backed Sovereign Resilience Index (SRI) replacing Nominal GDP.`,
+        mandateBadge: `SGF 99/1 · SRI Auditing`,
+        mechanisms: ['mercy-logic', 'sri', 'wac-bancor'],
+        tags: ['Mercy Logic', 'SGF 99/1 Split', 'Sovereign Resilience Index (SRI)', 'GO for GORGE'],
+        featured: false
+      },
+      {
+        id: 'world-bank',
+        num: '02',
+        refCode: 'WATO-DIP-02 · WBG',
+        recipient: 'World Bank Group',
+        sphere: 'bretton-woods',
+        sphereLabel: 'Bretton Woods Legacy',
+        subject: `Securing Non-Dilutive, Debt-Free Infrastructure Funding`,
+        summary: `Challenges multi-generational debt spirals caused by interest-bearing development loans and invites the World Bank Group to coordinate with the World DAO Treasury (WDT) on public-good reconstruction.`,
+        verbatimQuote: `"Your historical paradigm of issuing interest-bearing loans for basic infrastructure has trapped developing nations in generational debt cycles. Through the 'Mercy Logic' engine, WATO constructs debt-free infrastructure financed directly via the World DAO Treasury (WDT) and WAP allocations. We call upon the World Bank Group to collaborate with the World DAO to ensure that global development serves as a bridge to national self-determination."`,
+        quoteSource: `Chapter XV, Section III & Official Letter 2 to the World Bank Group — The World White Book`,
+        legacyFriction: `Interest-bearing infrastructure loans that lock emerging nations into generational debt spirals and sovereign asset distress.`,
+        watoSolution: `Programmatic wealth redistribution from global transaction commissions through GO for GORGE, financed directly via the untouchable World DAO Treasury (WDT) and WAP allocations.`,
+        mandateBadge: `WDT · WAP 70/30 Grants`,
+        mechanisms: ['mercy-logic', 'wap-peace'],
+        tags: ['World DAO Treasury (WDT)', 'WAP Allocations', 'GO for GORGE', 'Debt-Free Infrastructure'],
+        featured: false
+      },
+      {
+        id: 'us-g7',
+        num: '03',
+        refCode: 'WATO-DIP-03 · US & G7',
+        recipient: 'United States Government & G7 Nations',
+        sphere: 'sovereign-blocs',
+        sphereLabel: 'Sovereign Power Bloc',
+        subject: `Transitioning from Dollar Hegemony to Sovereign Autonomy`,
+        summary: `Clarifies that WATO's gold-anchored World Aid Currency (WAC) is not economic warfare against the US Dollar or G7 economies, but a neutral mathematical sanctuary protecting all treasuries from systemic debt-contagion collapse.`,
+        verbatimQuote: `"The 1944 Bretton Woods agreement weaponized the US Dollar into a tool of unilateral sanctions and foreign policy coercion. WATO deploys the World Aid Currency (WAC) as a neutral, supranational unit of account featuring Asset Seizure Immunity. This is not an act of economic warfare against the US Dollar or G7 economies; it is a mathematical safeguard designed to protect all treasuries—including your own—from systemic debt-contagion collapse."`,
+        quoteSource: `Chapter XV, Section III (Communiqué 3) — The World White Book`,
+        legacyFriction: `Weaponization of the 1944 Bretton Woods reserve currency via unilateral sanctions, foreign policy coercion, and escalating sovereign debt contagion.`,
+        watoSolution: `Neutral clearing in gold-backed WAC (1 WAC = 1g 24k Fine Gold / 100 Banc) paired with SOFORA 5-Key Cryptographic Vaults guaranteeing Asset Seizure Immunity for every nation, including G7 treasuries.`,
+        mandateBadge: `SOFORA Immunity · WAC`,
+        mechanisms: ['sofora', 'wac-bancor'],
+        tags: ['1944 Bretton Woods', 'SOFORA 5-Key Vault', 'Asset Seizure Immunity', 'WAC / Bancor'],
+        featured: false
+      },
+      {
+        id: 'brics',
+        num: '04',
+        refCode: 'WATO-DIP-04 · BRICS',
+        recipient: 'The BRICS Coalition',
+        sphere: 'sovereign-blocs',
+        sphereLabel: 'Sovereign Power Bloc',
+        subject: `Strategic Warning Against Industrial Colonization and "The Unit" Trap`,
+        summary: `Acknowledges BRICS efforts to bypass dollar dominance while warning member states that "The Unit" and CIPS trade one geopolitical master for another—offering Quadratic Voting (QV) where no superpower holds veto leverage.`,
+        verbatimQuote: `"While we commend your efforts to construct alternatives to dollar dominance, we formally warn all BRICS member states that 'The Unit' currency and CIPS network represent a dangerous geopolitical trap. Replacing Western dollar hegemony with Chinese industrial dominance ('The Crocodile's Mouth') merely exchanges one master for another. WATO presents the only truly nationless, permissionless architecture governed by Quadratic Voting (QV) where no single superpower holds veto leverage."`,
+        quoteSource: `Chapter XV, Section III (Communiqué 4) — The World White Book`,
+        legacyFriction: `Replacing Western reserve hegemony with concentrated industrial dominance ("The Crocodile's Mouth") and state-controlled clearing networks.`,
+        watoSolution: `A nationless, permissionless ledger governed by Sybil-resistant Quadratic Voting (Voting Power = √WAP Committed) and absolute sovereign equality (1 Nation = 1 Equal Vote, zero veto power).`,
+        mandateBadge: `Quadratic Voting · No Veto`,
+        mechanisms: ['qv', 'sofora'],
+        tags: ['Quadratic Voting (QV)', 'Nationless Architecture', 'Zero Veto Power', 'Anti-Hegemony'],
+        featured: false
+      },
+      {
+        id: 'eu',
+        num: '05',
+        refCode: 'WATO-DIP-05 · EU',
+        recipient: 'European Union & Eurozone Monetary Authorities',
+        sphere: 'sovereign-blocs',
+        sphereLabel: 'Sovereign Power Bloc',
+        subject: `Shielding European Reserves from Eurozone Structural Volatility via WAC & Bancor`,
+        summary: `Addresses the structural vulnerabilities of fiat monetary unions outlined in Chapter XV and summons European central banks to enroll in GO for GORGE and adopt the neutral WAC/Bancor clearing standard—honoring John Maynard Keynes's 1944 European legacy.`,
+        verbatimQuote: `Constitutional Mandate (Chapter XV & Landing Specification): WATO issues an irrevocable invitation to the European Union, establishing that WATO is not an adversary to the Euro, but its macroeconomic Noah's Ark. Addressing the structural fault lines of the Eurozone forecast in Chapter XV, WATO summons European central banks to enroll in GO for GORGE, restore the Keynesian Bancor clearing standard (1 WAC = 100 Banc), and anchor national reserves inside SOFORA vaults with absolute Asset Seizure Immunity.`,
+        quoteSource: `Chapter XV (Section 2: Eurozone Structural Forecast) & WATO Institutional Web Copy Specification — The World White Book`,
+        legacyFriction: `Structural fiscal divergence inside a fiat monetary union, sovereign bond fragility, and exposure to inflationary devaluation.`,
+        watoSolution: `Dual-tiered clearing separating sovereign inter-bank settlement (gold-backed WAC) from cross-border citizen retail commerce (Bancor / Banc), fulfilling Keynes's 1944 multilateral clearing union.`,
+        mandateBadge: `GO for GORGE · Bancor`,
+        mechanisms: ['wac-bancor', 'sofora'],
+        tags: ['Eurozone Resilience', 'Keynesian Bancor', 'GO for GORGE', 'SOFORA Sanctuary'],
+        featured: false
+      },
+      {
+        id: 'un',
+        num: '06',
+        refCode: 'WATO-DIP-06 · UN',
+        recipient: 'United Nations (UN) & Transnational Humanitarian Organs',
+        sphere: 'humanitarian',
+        sphereLabel: 'Humanitarian Organ',
+        subject: `Post-Hegemonic Relief Architecture, SGEA Endowment & 70% Institutional WAP Grants`,
+        summary: `Codifies permanent coordination between the World White Committee, WATO National Country Delegations, and the United Nations—replacing politicized relief bottlenecks with direct, non-dilutive institutional WAP grants and SRI crisis monitoring.`,
+        verbatimQuote: `Constitutional Mandate (Chapter I, IV & XVI): Under the universal banner "Global Currency, Saving Lives," WATO integrates the United Nations directly into its transnational humanitarian and endowment architecture. Alongside sovereign heads of state, UN leadership is recognized on the Diamond Page Honor Roll, while the Sovereign Global Endowment Allocation (SGEA) smart contract and the 70% Institutional WAP Reserve programmatically channel non-dilutive relief liquidity to crisis zones without bureaucratic delay or debt conditionalities.`,
+        quoteSource: `Chapters I, IV, XVI (SGEA) & World White Team Diplomatic Outreach Matrix — The World White Book`,
+        legacyFriction: `Politicized humanitarian funding pledges, donor conditionality delays, and administrative leakage during sovereign and conflict emergencies.`,
+        watoSolution: `Direct allocation of 70% institutional WAP grants for sovereign and multilateral relief, SGEA automated smart-contract routing, and real-time Sovereign Resilience Index (SRI) humanitarian auditing.`,
+        mandateBadge: `SGEA Contract · 70% WAP`,
+        mechanisms: ['mercy-logic', 'wap-peace', 'sri'],
+        tags: ['UN Relief Coordination', 'SGEA Smart Contract', '70% Institutional WAP', 'Diamond Page'],
+        featured: false
+      },
+      {
+        id: 'ifrc',
+        num: '07',
+        refCode: 'WATO-DIP-07 · IFRC',
+        recipient: 'International Federation of Red Cross & Red Crescent Societies (IFRC)',
+        sphere: 'humanitarian',
+        sphereLabel: 'Humanitarian Organ',
+        subject: `Automated "Peace Rewards" & Programmatic Liquidity for Humanitarian Frontlines`,
+        summary: `Provisions IFRC frontline responders in conflict zones—including Palestine, Lebanon, Syria, Yemen, and Sudan—with direct WAP Treasury access, 2% of global transaction commissions, a 10% WAP allocation, and legislative voting equity via Peace subunits.`,
+        verbatimQuote: `"Your personnel operate at the hazardous frontlines of geopolitical conflict in Palestine, Yemen, Lebanon, and across the globe. WATO programmatically routes exactly 2% of global transaction commissions and a dedicated 10% WAP allocation to the IFRC to fund crisis operations. Through the WAP-to-WAC matrix, your field workers can be directly rewarded with Peace subunits (fractional WAP), granting them direct governance equity and financial voice within the World DAO."`,
+        quoteSource: `Chapter XV, Section III & Official Letter 7 to the IFRC — The World White Book`,
+        legacyFriction: `Bureaucratic delays in emergency liquidity disbursement and zero institutional governance voice for frontline humanitarian field responders.`,
+        watoSolution: `Programmatic routing of 2% global transaction commissions plus a dedicated 10% WAP allocation to IFRC, alongside automated Peace subunit rewards (1 WAP = 100 Peace) granting World DAO voting equity.`,
+        mandateBadge: `2% SGEA + 10% WAP · Peace`,
+        mechanisms: ['mercy-logic', 'wap-peace', 'qv'],
+        tags: ['2% Transaction Commissions', '10% WAP Allocation', 'Peace Subunits', 'World DAO Voting'],
+        featured: true
+      }
+    ];
+
+    const state = {
+      sphere: 'all',
+      search: '',
+      activeMech: null,
+      expandedIds: new Set(['imf']),
+      allExpanded: false
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFilteredLetters() {
+      const q = state.search.trim().toLowerCase();
+      return COMMUNIQUES.filter((item) => {
+        const matchesSphere = state.sphere === 'all' || item.sphere === state.sphere;
+        if (!matchesSphere) return false;
+        if (!q) return true;
+        const haystack = `${item.refCode} ${item.recipient} ${item.subject} ${item.summary} ${item.verbatimQuote} ${item.tags.join(' ')} ${item.watoSolution}`.toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderLetters() {
+      const grid = document.getElementById('letters-grid');
+      const empty = document.getElementById('empty-state');
+      const status = document.getElementById('results-status');
+      if (!grid || !empty || !status) return;
+
+      const filtered = getFilteredLetters();
+      status.textContent = `Showing ${filtered.length} of ${COMMUNIQUES.length} diplomatic communiqués`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.add('visible');
+        return;
+      }
+
+      empty.classList.remove('visible');
+
+      grid.innerHTML = filtered.map((item) => {
+        const isExpanded = state.expandedIds.has(item.id);
+        const mechActive = state.activeMech !== null;
+        const isHighlighted = mechActive && item.mechanisms.includes(state.activeMech);
+        const isDimmed = mechActive && !isHighlighted;
+        const badgeClass = item.sphere === 'humanitarian' ? 'letter-sphere-badge humanitarian' : 'letter-sphere-badge';
+        const spanClass = item.featured && filtered.length % 2 === 1 ? 'letter-wrapper featured-span' : 'letter-wrapper';
+
+        const cardClasses = [
+          'letter-card',
+          isExpanded ? 'is-expanded' : '',
+          isHighlighted ? 'is-highlighted' : '',
+          isDimmed ? 'is-dimmed' : ''
+        ].filter(Boolean).join(' ');
+
+        return `
+          <article class="${spanClass}" id="letter-${escapeHtml(item.id)}">
+            <div class="${cardClasses}">
+              <div class="letter-top-bar">
+                <span class="letter-number-tag">
+                  <i data-lucide="feather" width="14" height="14" aria-hidden="true"></i>
+                  ${escapeHtml(item.refCode)}
+                </span>
+                <span class="${badgeClass}">${escapeHtml(item.sphereLabel)}</span>
+              </div>
+
+              <h3 class="letter-recipient">${escapeHtml(item.recipient)}</h3>
+              <p class="letter-subject">${escapeHtml(item.subject)}</p>
+              <p class="letter-summary">${escapeHtml(item.summary)}</p>
+
+              <div class="letter-tags">
+                ${item.tags.map((tag) => `<span class="proto-tag">${escapeHtml(tag)}</span>`).join('')}
+              </div>
+
+              <div class="letter-card-actions">
+                <button
+                  type="button"
+                  class="read-toggle-btn"
+                  aria-expanded="${isExpanded ? 'true' : 'false'}"
+                  onclick="toggleLetter('${escapeHtml(item.id)}')"
+                >
+                  <i data-lucide="${isExpanded ? 'chevron-up' : 'book-open'}" width="15" height="15" aria-hidden="true"></i>
+                  ${isExpanded ? 'Close Dispatch' : 'Open Full Dispatch'}
+                </button>
+
+                <button
+                  type="button"
+                  class="copy-ref-btn"
+                  onclick="copyDispatch('${escapeHtml(item.id)}', this)"
+                >
+                  <i data-lucide="copy" width="14" height="14" aria-hidden="true"></i>
+                  Copy Citation
+                </button>
+              </div>
+
+              <div class="letter-dossier" aria-hidden="${isExpanded ? 'false' : 'true'}">
+                <div class="dispatch-quote-well">
+                  <span class="coord-label">Primary Communiqué Record</span>
+                  <p class="dispatch-quote-text">${escapeHtml(item.verbatimQuote)}</p>
+                  <span class="dispatch-source-note">${escapeHtml(item.quoteSource)}</span>
+                </div>
+
+                <div class="dossier-columns">
+                  <div class="dossier-box">
+                    <span class="dossier-box-title">Legacy Systemic Friction</span>
+                    <p>${escapeHtml(item.legacyFriction)}</p>
+                  </div>
+                  <div class="dossier-box">
+                    <span class="dossier-box-title">WATO Constitutional Remedy</span>
+                    <p>${escapeHtml(item.watoSolution)}</p>
+                  </div>
+                </div>
+
+                <div class="signatory-line">
+                  <span>Sovereign Signature — Sani-The-Great (SAN T., Leader, OT for DaM)</span>
+                  <span>Mandate: ${escapeHtml(item.mandateBadge)}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderMatrix() {
+      const tbody = document.getElementById('matrix-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = COMMUNIQUES.map((item) => `
+        <tr>
+          <td>
+            <span class="table-ref">${escapeHtml(item.refCode)}</span>
+            <span class="table-entity">${escapeHtml(item.recipient)}</span>
+          </td>
+          <td>${escapeHtml(item.legacyFriction)}</td>
+          <td>${escapeHtml(item.watoSolution)}</td>
+          <td><span class="proto-tag">${escapeHtml(item.mandateBadge)}</span></td>
+          <td>
+            <button type="button" class="table-jump-btn" onclick="jumpToLetter('${escapeHtml(item.id)}')">
+              Open #${escapeHtml(item.num)}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleLetter(id) {
+      if (state.expandedIds.has(id)) {
+        state.expandedIds.delete(id);
+      } else {
+        state.expandedIds.add(id);
+      }
+      syncExpandAllButton();
+      renderLetters();
+    }
+
+    function toggleAllLetters() {
+      const filtered = getFilteredLetters();
+      if (state.allExpanded) {
+        filtered.forEach((item) => state.expandedIds.delete(item.id));
+        state.allExpanded = false;
+      } else {
+        filtered.forEach((item) => state.expandedIds.add(item.id));
+        state.allExpanded = true;
+      }
+      syncExpandAllButton();
+      renderLetters();
+    }
+
+    function syncExpandAllButton() {
+      const btn = document.getElementById('toggle-all-btn');
+      if (!btn) return;
+      if (state.allExpanded) {
+        btn.innerHTML = `<i data-lucide="chevrons-up" width="16" height="16" aria-hidden="true"></i> Collapse All Dossiers`;
+      } else {
+        btn.innerHTML = `<i data-lucide="chevrons-down" width="16" height="16" aria-hidden="true"></i> Expand All Dossiers`;
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function setSphereFilter(sphere, btnEl) {
+      state.sphere = sphere;
+      document.querySelectorAll('.pill-btn').forEach((el) => el.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderLetters();
+    }
+
+    function handleSearchInput(val) {
+      state.search = val || '';
+      renderLetters();
+    }
+
+    function toggleMechanismHighlight(mech, btnEl) {
+      if (state.activeMech === mech) {
+        state.activeMech = null;
+        if (btnEl) btnEl.classList.remove('active');
+      } else {
+        state.activeMech = mech;
+        document.querySelectorAll('.mech-chip').forEach((el) => el.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+      }
+      renderLetters();
+    }
+
+    function resetAllFilters() {
+      state.sphere = 'all';
+      state.search = '';
+      state.activeMech = null;
+      const searchInput = document.getElementById('letter-search');
+      if (searchInput) searchInput.value = '';
+      document.querySelectorAll('.pill-btn').forEach((el) => {
+        el.classList.toggle('active', el.dataset.sphere === 'all');
+      });
+      document.querySelectorAll('.mech-chip').forEach((el) => el.classList.remove('active'));
+      renderLetters();
+    }
+
+    function jumpToLetter(id) {
+      state.sphere = 'all';
+      state.search = '';
+      const searchInput = document.getElementById('letter-search');
+      if (searchInput) searchInput.value = '';
+      document.querySelectorAll('.pill-btn').forEach((el) => {
+        el.classList.toggle('active', el.dataset.sphere === 'all');
+      });
+      state.expandedIds.add(id);
+      renderLetters();
+      const target = document.getElementById(`letter-${id}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function copyDispatch(id, btnEl) {
+      const item = COMMUNIQUES.find((entry) => entry.id === id);
+      if (!item || !btnEl) return;
+      const payload = `${item.refCode} | ${item.recipient}\nSubject: ${item.subject}\n${item.verbatimQuote}\nSource: ${item.quoteSource} (wato.world)`;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(payload).then(() => {
+          showCopiedState(btnEl);
+        }).catch(() => {
+          fallbackCopy(payload, btnEl);
+        });
+      } else {
+        fallbackCopy(payload, btnEl);
+      }
+    }
+
+    function fallbackCopy(text, btnEl) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showCopiedState(btnEl);
+      } catch (e) {
+        btnEl.textContent = 'Copy unavailable';
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showCopiedState(btnEl) {
+      const original = btnEl.innerHTML;
+      btnEl.innerHTML = `<i data-lucide="check" width="14" height="14" aria-hidden="true"></i> Copied`;
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      setTimeout(() => {
+        btnEl.innerHTML = original;
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }, 1600);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLetters();
+      renderMatrix();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+  <div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+</body>
+</html>

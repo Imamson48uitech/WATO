@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="layout.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGEA — Sovereign Global Endowment Allocation | WATO Protocol</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: rgba(15, 23, 42, 0.75);
+            --border-color: rgba(212, 175, 55, 0.2);
+            --gold-primary: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --cyan-accent: #00f3ff;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 60px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold-primary);
+            border-radius: 50px;
+            color: var(--gold-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+
+        /* Feature Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 4-Tier Matrix Section */
+        .matrix-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--text-main);
+        }
+
+        .tier-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .tier-item {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            gap: 24px;
+            transition: border-color 0.3s ease;
+        }
+
+        .tier-item:hover {
+            border-color: var(--cyan-accent);
+        }
+
+        .tier-badge {
+            min-width: 90px;
+            height: 90px;
+            border-radius: 12px;
+            background: rgba(0, 243, 255, 0.08);
+            border: 1px solid var(--cyan-accent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyan-accent);
+            font-weight: 700;
+        }
+
+        .tier-badge span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .tier-content h4 {
+            font-size: 1.25rem;
+            color: var(--gold-primary);
+            margin-bottom: 6px;
+        }
+
+        .tier-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Specification Highlights Box */
+        .spec-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(11, 15, 25, 0.9) 100%);
+            border: 1px solid var(--gold-primary);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+
+        .spec-box h2 {
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+        }
+
+        .spec-box ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .spec-box li {
+            position: relative;
+            padding-left: 28px;
+            color: var(--text-muted);
+        }
+
+        .spec-box li::before {
+            content: "\f058";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--gold-primary);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .tier-item { flex-direction: column; text-align: center; }
+            .tier-badge { width: 100%; height: 60px; flex-direction: row; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+    <!-- Dynamic Header Placement -->
+    <div id="header-container"></div>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="badge">SGEA Framework</span>
+            <h1>Sovereign Global Endowment Allocation</h1>
+            <p>An automated, zero-friction fee-splitting mechanism designed to capture transactional micro-commissions across the World Blockchain and continuously reward societal tiers through honor-based wealth redistribution.</p>
+        </section>
+
+        <!-- Key Features Grid -->
+        <section class="grid">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+                <h3>Automated Micro-Commissions</h3>
+                <p>Captures fractional protocol transaction fees on-chain, eliminating intermediary administrative costs and ensuring instantaneous settlement.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-award"></i></div>
+                <h3>4 Honor Pages Structure</h3>
+                <p>Systematically categorizes participants into transparent on-chain honor registers based on their contribution, expertise, and leadership.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Incorruptible Yield Engine</h3>
+                <p>Enforces immutable smart contract distribution logic, shielding allocation funds from political tampering or unauthorized diversion.</p>
+            </div>
+        </section>
+
+        <!-- 4-Tier Matrix Section -->
+        <section class="matrix-section">
+            <h2 class="section-title">The 4-Tier Honor Distribution Matrix</h2>
+            <div class="tier-list">
+                <div class="tier-item">
+                    <div class="tier-badge">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Tier I</span>
+                    </div>
+                    <div class="tier-content">
+                        <h4>Sovereign & Executive Leadership</h4>
+                        <p>Reserved for participating Heads of State, Central Bank Governors, and National Economic Authorities adopting the WATO monetary framework.</p>
+                    </div>
+                </div>
+
+                <div class="tier-item">
+                    <div class="tier-badge">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Tier II</span>
+                    </div>
+                    <div class="tier-content">
+                        <h4>Core Engineering & Security Architects</h4>
+                        <p>Allocated to cryptographers, smart contract developers, satellite network engineers, and system auditors maintaining protocol resilience.</p>
+                    </div>
+                </div>
+
+                <div class="tier-item">
+                    <div class="tier-badge">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>Tier III</span>
+                    </div>
+                    <div class="tier-content">
+                        <h4>Diplomatic & International Law Jurists</h4>
+                        <p>Dedicated to international legal scholars, SOFORA treaty negotiators, and diplomatic envoys safeguarding national sovereign immunity.</p>
+                    </div>
+                </div>
+
+                <div class="tier-item">
+                    <div class="tier-badge">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Tier IV</span>
+                    </div>
+                    <div class="tier-content">
+                        <h4>Grassroots & W3+ Soldiers Movement</h4>
+                        <p>Programmatically distributed to registered global citizens, node operators, and early ecosystem supporters backing the World White Movement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Specification Box -->
+        <section class="spec-box">
+            <h2>SGEA Protocol Guarantees</h2>
+            <ul>
+                <li>100% On-Chain Transparent Accounting</li>
+                <li>Zero Administrative Friction or Overhead Loss</li>
+                <li>Immutable Yield Splitting via Layer-1 Smart Contracts</li>
+                <li>Direct Vault Deposition & Multi-Sig Custody</li>
+                <li>Non-Dilutive Global Endowment Distribution</li>
+                <li>Harmonized Integration with WAC Settlement Fees</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Dynamic Footer Placement -->
+    <div id="footer-container"></div>
+
+    <!-- Script to Load Dynamic Header & Footer -->
+    <script>
+        fetch('header.html')
+            .then(res => res.text())
+            .then(data => { document.getElementById('header-container').innerHTML = data; })
+            .catch(err => console.log('Header load error:', err));
+
+        fetch('footer.html')
+            .then(res => res.text())
+            .then(data => { document.getElementById('footer-container').innerHTML = data; })
+            .catch(err => console.log('Footer load error:', err));
+    </script>
+	<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+
+</body>
+</html>

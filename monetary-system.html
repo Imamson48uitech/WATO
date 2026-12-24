@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="layout.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WATO Decoupled Monetary Framework | Official Specification</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Outward Web3 Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-card: rgba(18, 26, 43, 0.75);
+            --bg-card-hover: rgba(26, 38, 63, 0.85);
+            --border-color: rgba(212, 175, 55, 0.2);
+            --border-glow: rgba(0, 242, 254, 0.4);
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #f39c12 0%, #d4af37 50%, #f1c40f 100%);
+            --cyan-accent: #00f2fe;
+            --cyan-gradient: linear-gradient(135deg, #00c6ff 0%, #00f2fe 100%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-main: 'Inter', sans-serif;
+            --font-heading: 'Outfit', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 85% 60%, rgba(0, 242, 254, 0.05) 0%, transparent 40%);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Feature Cards Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon.cyan {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--cyan-accent);
+        }
+
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .card-list {
+            list-style: none;
+        }
+
+        .card-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--gold-primary);
+        }
+
+        /* Comparison Section */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: #ffffff;
+        }
+
+        .comparison-table-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 4rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            background: rgba(212, 175, 55, 0.08);
+            font-family: var(--font-heading);
+            color: var(--gold-primary);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Loop Process Steps */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .process-step {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .step-title {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .comparison-table-wrapper {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="header-placeholder"></div>
+
+    <!-- DYNAMIC HEADER CONTAINER -->
+    <div id="header-container"></div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="container">
+        
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <span class="badge"><i class="fa-solid fa-coins"></i> Global Macroeconomic Architecture</span>
+            <h1 class="hero-title">Decoupled Monetary Framework</h1>
+            <p class="hero-subtitle">
+                Harmonizing Sovereign Trade Settlement (WAC) with Public Wealth Redistribution (WAP) to dismantle predatory fiat debt traps and guarantee asset seizure immunity.
+            </p>
+        </section>
+
+        <!-- DUAL ASSET ENGINE GRID -->
+        <div class="grid-2">
+            <!-- WAC CARD -->
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-vault"></i>
+                </div>
+                <h3 class="card-title">World Aid Currency (WAC)</h3>
+                <p style="color: var(--gold-primary); font-weight: 600; margin-bottom: 1rem;">
+                    1 WAC = 1 Gram 24k Fine Gold (100 Banc)
+                </p>
+                <ul class="card-list">
+                    <li><strong>100% Physical Gold Peg:</strong> Verified continuously via Chainlink Decentralized Oracle Networks (DONs V3).</li>
+                    <li><strong>Public Exchange Listing Prohibition:</strong> Strictly barred from external CEX/DEX platforms to eliminate flash-loan attacks and speculative shorting.</li>
+                    <li><strong>SOFORA Seizure Immunity:</strong> Retained directly within domestic sovereign vaults with zero vulnerability to unilateral foreign sanctions.</li>
+                    <li><strong>Internal Sovereign DEX:</strong> Operates exclusively as a neutral multi-polar trade clearing unit for central banks and treasuries.</li>
+                </ul>
+            </div>
+
+            <!-- WAP CARD -->
+            <div class="card">
+                <div class="card-icon cyan">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3 class="card-title">WorldAid PAQET (WAP)</h3>
+                <p style="color: var(--cyan-accent); font-weight: 600; margin-bottom: 1rem;">
+                    Hard Cap: 1,000,000,000 WAP (100 Peace)
+                </p>
+                <ul class="card-list">
+                    <li><strong>Universal Utility Asset:</strong> Serves as the cryptographic "Sovereign Key" required by nation-states to unlock non-dilutive WAC liquidity grants.</li>
+                    <li><strong>70/30 Master Split:</strong> 70% (700M WAP) locked in Sovereign Institutional Reserve; 30% (300M WAP) allocated to global citizens via SSR.</li>
+                    <li><strong>Dynamic Market Pricing:</strong> Subject to open market discovery across public CEX/DEX exchanges reflecting global utility demand.</li>
+                    <li><strong>Zero Inflationary Minting:</strong> Immutable hard-capped supply guaranteeing perpetual scarcity and public civic value.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- THE CLOSED-LOOP WEALTH REDISTRIBUTION ENGINE -->
+        <section class="section-header">
+            <h2>The Closed-Loop Wealth Redistribution Loop</h2>
+            <p style="color: var(--text-muted); max-width: 700px; margin: 0.5rem auto 0;">
+                How WATO forces sovereign treasuries to continuously transfer state capital directly into the hands of everyday global citizens.
+            </p>
+        </section>
+
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4 class="step-title">Aid Request & WAP Burn</h4>
+                <p class="step-desc">Sovereign state submits an aid request to the World DAO and programmatically burns/locks institutional WAP reserves.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4 class="step-title">Quota Depletion</h4>
+                <p class="step-desc">When a state exhausts its 70% institutional WAP allocation, its key to request further non-dilutive WAC aid is automatically suspended.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4 class="step-title">Public Buyback Loop</h4>
+                <p class="step-desc">To restore aid eligibility, the state treasury MUST acquire WAP from the 30% public market pool held by citizens using Banc (WAC subunits).</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4 class="step-title">Direct Public Wealth Flow</h4>
+                <p class="step-desc">State capital flows directly to everyday global citizens, establishing a self-sustaining engine of universal economic equity.</p>
+            </div>
+        </div>
+
+        <!-- COMPARISON MATRIX SECTION -->
+        <section class="section-header">
+            <h2>Decoupled Sovereign Exchange (DSX) vs. SWIFT</h2>
+        </section>
+
+        <div class="comparison-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Architectural Vector</th>
+                        <th>Legacy SWIFT / Fiat System</th>
+                        <th>WATO Decoupled Framework (DSX)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Reserve Baseline</strong></td>
+                        <td style="color: #ef4444;">Unbacked Fiat Debt & Paper Liabilities</td>
+                        <td style="color: #10b981;">100% Physical 24k Fine Gold Anchor (Chainlink DONs)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Asset Security</strong></td>
+                        <td style="color: #ef4444;">Vulnerable to Foreign Asset Freezes & Sanctions</td>
+                        <td style="color: #10b981;">Absolute SOFORA Seizure Immunity (5-Key Multi-Sig)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Liquidity Model</strong></td>
+                        <td style="color: #ef4444;">Interest-Bearing Debt Loans & Forced Austerity</td>
+                        <td style="color: #10b981;">Non-Dilutive Mercy Logic Grants (Zero Interest)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Governance</strong></td>
+                        <td style="color: #ef4444;">Unipolar Superpower Veto & Hegemony</td>
+                        <td style="color: #10b981;">Nationless World DAO & Quadratic Voting (QV)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Wealth Flow</strong></td>
+                        <td style="color: #ef4444;">Concentrated Centralized Banker Exploitation</td>
+                        <td style="color: #10b981;">Programmatic 70/30 Citizen Wealth Redistribution</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- DYNAMIC FOOTER CONTAINER -->
+    <div id="footer-container"></div>
+
+    <!-- COMPONENT LOADER SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Load Header Component
+            fetch('header.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Header not found');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                })
+                .catch(err => console.log('Header component notice:', err));
+
+            // Load Footer Component
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Footer not found');
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(err => console.log('Footer component notice:', err));
+        });
+    </script>
+	<div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+
+</body>
+</html>

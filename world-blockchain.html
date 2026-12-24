@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Blockchain Architecture & Satellite Mesh Network | WATO</title>
+    <meta name="description" content="Explore the technical architecture of World Blockchain — WATO's censorship-resistant Layer-1 network powered by satellite mesh validator nodes and ZK-SNARK privacy.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome & Tailwind -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#F3E5AB',
+                            500: '#D4AF37',
+                            600: '#AA7C11',
+                            700: '#8B6508',
+                        },
+                        dark: {
+                            900: '#06080C',
+                            800: '#0A0D14',
+                            700: '#121824',
+                            600: '#1E2638',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #06080C; color: #E2E8F0; font-family: 'Inter', sans-serif; }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF5C0 0%, #D4AF37 50%, #996515 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border { border-color: rgba(212, 175, 55, 0.25); }
+        .glass-card {
+            background: rgba(18, 24, 36, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-gold-500 selection:text-black">
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        
+        <!-- Hero Section -->
+        <div class="text-center max-w-4xl mx-auto mb-16">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card gold-border mb-6 text-xs font-mono text-gold-400">
+                <i class="fa-solid fa-network-wired text-gold-500"></i>
+                <span>INDEPENDENT LAYER-1 INFRASTRUCTURE</span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight gold-gradient-text mb-6">
+                World Blockchain & Satellite Mesh Network
+            </h1>
+            <p class="text-slate-300 text-lg leading-relaxed max-w-3xl mx-auto">
+                An un-freezable, high-throughput Layer-1 public ledger designed for sovereign trade settlement, powered by off-grid satellite validator nodes independent of terrestrial internet censorship.
+            </p>
+        </div>
+
+        <!-- Technical Specification Highlights -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            <div class="glass-card rounded-2xl p-6 gold-border">
+                <div class="text-gold-500 text-3xl font-mono font-bold mb-2">100,000+</div>
+                <div class="text-white font-serif font-semibold mb-1">TPS Capacity</div>
+                <div class="text-slate-400 text-xs">Sub-second finality with zero-knowledge batch compression.</div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 gold-border">
+                <div class="text-gold-500 text-3xl font-mono font-bold mb-2">100%</div>
+                <div class="text-white font-serif font-semibold mb-1">Orbital Uptime</div>
+                <div class="text-slate-400 text-xs">Satellite mesh validator nodes bypassing terrestrial internet blackouts.</div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 gold-border">
+                <div class="text-gold-500 text-3xl font-mono font-bold mb-2">EVM</div>
+                <div class="text-white font-serif font-semibold mb-1">Interoperability</div>
+                <div class="text-slate-400 text-xs">Full compatibility with Ethereum tooling and smart contract specs.</div>
+            </div>
+            <div class="glass-card rounded-2xl p-6 gold-border">
+                <div class="text-gold-500 text-3xl font-mono font-bold mb-2">ZK-SNARK</div>
+                <div class="text-white font-serif font-semibold mb-1">State Privacy</div>
+                <div class="text-slate-400 text-xs">Cryptographic zero-knowledge proofs protecting state-level reserves.</div>
+            </div>
+        </div>
+
+        <!-- Core Architectural Pillars -->
+        <div class="space-y-12 mb-16">
+            <div class="text-center">
+                <h2 class="font-serif text-3xl font-bold gold-gradient-text mb-3">Core Infrastructure Pillars</h2>
+                <p class="text-slate-400 text-sm max-w-xl mx-auto">Engineered to shield state trade reserves from asset seizure, political blockades, and centralized exchange downtime.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Pillar 1: Satellite Mesh Network -->
+                <div class="glass-card rounded-2xl p-8 gold-border flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-6 text-2xl">
+                            <i class="fa-solid fa-satellite-dish"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-3">Satellite Mesh Validator Nodes</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Validators operate via low-Earth orbit satellite communications. Transactions propagate peer-to-peer even if terrestrial submarine cables or national ISPs are shut down.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 text-xs font-mono text-gold-400">
+                        <i class="fa-solid fa-check-circle mr-1"></i> Off-Grid Censorship Immunity
+                    </div>
+                </div>
+
+                <!-- Pillar 2: EVM Interoperability & sDEX -->
+                <div class="glass-card rounded-2xl p-8 gold-border flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-6 text-2xl">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-3">EVM Engine & Sovereign DEX</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Houses the Private Sovereign DEX (sDEX) for internal clearing of World Aid Currency (WAC) anchored to 1g 24K Gold, completely decoupled from speculative public trading.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 text-xs font-mono text-gold-400">
+                        <i class="fa-solid fa-check-circle mr-1"></i> Decoupled Trade Clearing
+                    </div>
+                </div>
+
+                <!-- Pillar 3: ZK Oracles & Multi-Sig Vaults -->
+                <div class="glass-card rounded-2xl p-8 gold-border flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 mb-6 text-2xl">
+                            <i class="fa-solid fa-shield-virus"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-3">SOFORA Reserve Vault Integration</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            Enforces 5-Key Cryptographic Multi-Signature authorization (Head of State, Central Bank, Auditor, DAO Custodian, ZK Oracle) to ensure un-freezable asset immunity.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 text-xs font-mono text-gold-400">
+                        <i class="fa-solid fa-check-circle mr-1"></i> 5-Key Multi-Sig Consensus
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Technical Comparison Matrix -->
+        <div class="glass-card rounded-2xl p-8 mb-16 gold-border">
+            <h3 class="font-serif text-2xl font-bold text-white mb-2">Layer-1 Architecture Comparison</h3>
+            <p class="text-slate-400 text-sm mb-6">How World Blockchain compares against traditional fiat clearing networks and public blockchains.</p>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-slate-300">
+                    <thead class="bg-dark-900 text-gold-400 font-mono text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="py-4 px-4 rounded-l-lg">Feature Vector</th>
+                            <th class="py-4 px-4 text-gold-400 font-bold">World Blockchain (WATO)</th>
+                            <th class="py-4 px-4">Traditional SWIFT</th>
+                            <th class="py-4 px-4 rounded-r-lg">Standard Public L1s</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60">
+                        <tr>
+                            <td class="py-4 px-4 font-semibold text-white">Underlying Anchor</td>
+                            <td class="py-4 px-4 text-gold-400 font-mono">Physical 24K Gold (1 WAC = 1g)</td>
+                            <td class="py-4 px-4 text-slate-400">Fiat Debt & Inflationary Bonds</td>
+                            <td class="py-4 px-4 text-slate-400">Speculative Market Volatility</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-4 font-semibold text-white">Network Transit</td>
+                            <td class="py-4 px-4 text-gold-400 font-mono">Satellite Mesh Nodes (Off-Grid)</td>
+                            <td class="py-4 px-4 text-slate-400">Terrestrial Centralized Servers</td>
+                            <td class="py-4 px-4 text-slate-400">Terrestrial Public Cloud / ISPs</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-4 font-semibold text-white">Asset Seizure Risk</td>
+                            <td class="py-4 px-4 text-emerald-400 font-mono font-bold">0% (Immune by Protocol)</td>
+                            <td class="py-4 px-4 text-red-400">High (Sanctions & Freezes)</td>
+                            <td class="py-4 px-4 text-slate-400">Moderate (MEV & CEX Blacklisting)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-4 font-semibold text-white">Voter Representation</td>
+                            <td class="py-4 px-4 text-gold-400 font-mono">Quadratic Voting (World DAO)</td>
+                            <td class="py-4 px-4 text-slate-400">Hegemonic Superpower Control</td>
+                            <td class="py-4 px-4 text-slate-400">Plutocratic (Whale-Dominated)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-4 font-semibold text-white">Fee Split Standard</td>
+                            <td class="py-4 px-4 text-gold-400 font-mono">99% Public DAO / 1% Developer</td>
+                            <td class="py-4 px-4 text-slate-400">100% Intermediary Bank Extraction</td>
+                            <td class="py-4 px-4 text-slate-400">Variable Miner/Validator Tip Fees</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="text-center glass-card rounded-2xl p-10 gold-border bg-gradient-to-b from-dark-800 to-dark-900">
+            <h2 class="font-serif text-3xl font-bold text-white mb-4">Connect to the Sovereign World Blockchain</h2>
+            <p class="text-slate-300 text-base max-w-2xl mx-auto mb-8">
+                Explore the technical deployment roadmap, review ZK smart contract security audits, or access the Sovereign Portal.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="technical-roadmap.html" class="px-8 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-black font-bold font-mono text-xs tracking-wider transition-all shadow-lg hover:shadow-gold-500/20">
+                    VIEW TECHNICAL ROADMAP <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+                <a href="https://account.wato.world" target="_blank" rel="noopener" class="px-8 py-3.5 rounded-xl glass-card text-white hover:text-gold-400 font-bold font-mono text-xs tracking-wider border border-slate-700 hover:border-gold-500/40 transition-all">
+                    ENTER PORTAL <i class="fa-solid fa-wallet ml-2"></i>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

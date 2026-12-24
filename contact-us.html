@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="layout.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>WATO — Diplomatic Dispatch &amp; Institutional Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne base + 2. User-requested Dark Cyberpunk & Gold Glassmorphism */
+      --background: #060913;
+      --surface-container-low: #0a1020;
+      --surface-container: rgba(14, 21, 40, 0.76);
+      --surface-container-solid: #0e1528;
+      --surface-container-high: rgba(22, 33, 62, 0.88);
+      --surface-well: rgba(6, 9, 19, 0.82);
+
+      /* Ink */
+      --on-surface: #f4efe6;
+      --on-surface-variant: #a3b1cc;
+
+      /* Rules & Glassmorphism Borders */
+      --outline: rgba(229, 184, 75, 0.42);
+      --outline-variant: rgba(229, 184, 75, 0.16);
+      --cyber-grid-line: rgba(103, 232, 249, 0.045);
+      --cyber-gold-line: rgba(229, 184, 75, 0.04);
+
+      /* Accents */
+      --primary: #e5b84b;
+      --on-primary: #060913;
+      --primary-container: rgba(229, 184, 75, 0.12);
+      --on-primary-container: #fae5a5;
+      --secondary: #38bdf8;
+      --tertiary: #67e8f9;
+      --error: #f87171;
+      --on-error: #1a0606;
+
+      /* Gold Gradient & Glass Effects */
+      --gold-grad-start: #fdf0b8;
+      --gold-grad-mid: #e5b84b;
+      --gold-grad-end: #b8841c;
+      --gold-gradient: linear-gradient(135deg, var(--gold-grad-start) 0%, var(--gold-grad-mid) 48%, var(--gold-grad-end) 100%);
+      --glass-catchlight: inset 0 1px 0 rgba(253, 240, 184, 0.16), 0 20px 44px rgba(2, 4, 12, 0.6);
+      --glass-hover-shadow: inset 0 1px 0 rgba(253, 240, 184, 0.28), 0 0 24px rgba(229, 184, 75, 0.14);
+      --brass-glow: radial-gradient(circle at 82% 8%, rgba(229, 184, 75, 0.11), transparent 44%), radial-gradient(circle at 14% 22%, rgba(56, 189, 248, 0.08), transparent 42%);
+      --cyan-tint: rgba(103, 232, 249, 0.1);
+      --cyan-border: rgba(103, 232, 249, 0.28);
+      --brass-tint: rgba(229, 184, 75, 0.1);
+      --brass-border: rgba(229, 184, 75, 0.34);
+      --positive-tint: rgba(52, 211, 153, 0.12);
+      --positive-border: rgba(52, 211, 153, 0.34);
+      --warning-tint: rgba(251, 191, 36, 0.12);
+      --warning-border: rgba(251, 191, 36, 0.34);
+
+      /* Fonts */
+      --font-headline: 'Cinzel', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #34d399;
+      --warning: #fbbf24;
+      --focus: #e5b84b;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.05rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+      --body-size: clamp(0.96875rem, 0.94rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    body {
+      background-color: var(--background);
+      background-image:
+        var(--brass-glow),
+        linear-gradient(to right, var(--cyber-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--cyber-gold-line) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+      background-attachment: fixed;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography Helpers */
+    .gold-gradient-text {
+      color: var(--primary);
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.16;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Glassmorphism Containers */
+    .glass-panel {
+      background: var(--surface-container);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--glass-catchlight);
+      padding: var(--space-lg);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .glass-panel-featured {
+      border-color: var(--outline);
+    }
+
+    .glass-panel-interactive:hover {
+      border-color: var(--outline);
+      box-shadow: var(--glass-hover-shadow);
+    }
+
+    /* Focus States */
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Diplomatic Telemetry Bar */
+    .sovereign-masthead {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-well);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .seal-emblem {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--primary-container);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      color: var(--on-surface);
+    }
+
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .telemetry-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--cyan-border);
+      background: var(--cyan-tint);
+      color: var(--tertiary);
+    }
+
+    .status-pill.is-gold {
+      border-color: var(--brass-border);
+      background: var(--brass-tint);
+      color: var(--on-primary-container);
+    }
+
+    .status-pill.is-positive {
+      border-color: var(--positive-border);
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+
+    /* Hero Block */
+    .hero-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .hero-lede {
+      max-width: 64ch;
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .hero-lede strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .hero-spec-card {
+      display: grid;
+      gap: var(--space-sm);
+      background: var(--surface-well);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .spec-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .spec-key {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+    }
+
+    .spec-val {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-align: right;
+    }
+
+    /* Main Dispatch Workspace (Asymmetric 1.35fr / 1fr) */
+    .dispatch-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Left Panel: Tally.so Iframe & Pre-Dispatch Router */
+    .dispatch-console {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .panel-title {
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+
+    .panel-subtitle {
+      margin-top: var(--space-xs);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+    }
+
+    /* Channel Routing Selector Bar */
+    .router-box {
+      background: var(--surface-well);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .router-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .cyber-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-solid);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--primary) 50%), linear-gradient(135deg, var(--primary) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .cyber-select:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .router-brief {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .router-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .ref-code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--rounded);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container-solid);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+
+    .btn-ghost:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.7rem;
+    }
+
+    .btn.is-copied {
+      background: var(--positive-tint);
+      border-color: var(--positive-border);
+      color: var(--positive);
+    }
+
+    /* Mode Switcher inside Dispatch Console */
+    .view-switch {
+      display: inline-flex;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      background: var(--surface-well);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .switch-tab {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .switch-tab[aria-selected="true"] {
+      background: var(--primary-container);
+      border-color: var(--outline);
+      color: var(--primary);
+    }
+
+    /* Tally.so Embed Frame */
+    .tally-frame-shell {
+      position: relative;
+      background: var(--surface-well);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .tally-frame-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .tally-embed-container {
+      position: relative;
+      width: 100%;
+      min-height: 490px;
+    }
+
+    .tally-embed-iframe {
+      width: 100%;
+      min-height: 490px;
+      height: 560px;
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      display: block;
+    }
+
+    .tally-status-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    .dossier-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--surface-well);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .dossier-panel.is-visible {
+      display: flex;
+    }
+
+    .tally-frame-shell.is-hidden {
+      display: none;
+    }
+
+    .dossier-steps {
+      display: grid;
+      gap: var(--space-md);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dossier-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .dossier-step:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .step-index {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--primary-container);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Right Column: Institutional Support Desks */
+    .channels-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .channel-card {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .channel-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .channel-icon-wrap {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--primary-container);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .channel-tag {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--cyan-border);
+      background: var(--cyan-tint);
+      color: var(--tertiary);
+    }
+
+    .channel-title {
+      font-size: 1.12rem;
+      color: var(--on-surface);
+    }
+
+    .channel-desc {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    .endpoint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-well);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .endpoint-address {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--on-primary-container);
+      word-break: break-all;
+    }
+
+    .channel-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Section 2: Filterable Institutional Protocol Directory */
+    .directory-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-well);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .protocol-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 720px;
+    }
+
+    .protocol-table th {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      padding: var(--space-md);
+      background: var(--surface-well);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .protocol-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .protocol-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .protocol-table tbody tr:hover td {
+      background: var(--surface-container-high);
+    }
+
+    .table-cell-title {
+      font-family: var(--font-headline);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .table-cell-mono {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      color: var(--tertiary);
+    }
+
+    /* Section 3: Constitutional Safeguards & Legal Notices */
+    .safeguards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .safeguard-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .safeguard-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--warning);
+    }
+
+    .safeguard-kicker.is-cyan {
+      color: var(--tertiary);
+    }
+
+    .safeguard-kicker.is-positive {
+      color: var(--positive);
+    }
+
+    /* Inline Toast Feedback (replaces alert/confirm) */
+    .inline-feedback {
+      min-height: 1.4em;
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      color: var(--positive);
+    }
+
+    /* Standalone Footer */
+    .sovereign-footer {
+      margin-top: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-motto {
+      color: var(--primary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Container Queries & Responsive Rules */
+    @container (max-width: 360px) {
+      .endpoint-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-block,
+      .dispatch-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+
+      .router-controls {
+        grid-template-columns: 1fr;
+      }
+
+      .glass-panel {
+        padding: var(--space-md);
+      }
+
+      .tally-frame-shell {
+        padding: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+<div id="header-placeholder"></div>
+    <!-- Sovereign Masthead -->
+    <header class="sovereign-masthead">
+      <div class="telemetry-strip">
+        <div class="brand-mark">
+          <div class="seal-emblem" aria-hidden="true">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <div>
+            <div class="brand-title">WORLD AID AND TRADE ORGANIZATION</div>
+            <div class="brand-sub">WATO.WORLD // SUPRANATIONAL DIPLOMATIC GATEWAY</div>
+          </div>
+        </div>
+        <div class="telemetry-badges">
+          <span class="status-pill is-gold">1 WAC = 1G 24K GOLD</span>
+          <span class="status-pill">99/1 SGF DOCTRINE</span>
+          <span class="status-pill is-positive">NATIONLESS &amp; PERMISSIONLESS</span>
+        </div>
+      </div>
+
+      <div class="hero-block">
+        <div class="hero-copy">
+          <span class="mono-label">PAGE 02 // INSTITUTIONAL DISPATCH &amp; SOVEREIGN LIAISON</span>
+          <h1 class="hero-title gold-gradient-text">Diplomatic Dispatch &amp; Institutional Contact</h1>
+          <p class="hero-lede">
+            Official communications interface for <strong>Central Banks</strong>, <strong>Sovereign Foreign Reserve Accounts (SOFORA)</strong>, the <strong>Team 15 Physical Executive Committee</strong>, and <strong>World DAO Governance</strong> delegations. Built on Mercy Logic and Goldconomics for sovereign financial autonomy.
+          </p>
+        </div>
+
+        <aside class="hero-spec-card" aria-label="Protocol Telemetry">
+          <div class="spec-row">
+            <span class="spec-key">Monetary Architecture</span>
+            <span class="spec-val">WAC (100 Banc) &middot; WAP (100 Peace)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Phase 1 Supporter Cap</span>
+            <span class="spec-val">$50,000 USD &rarr; Phase 2 WDT</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Vault Custody Standard</span>
+            <span class="spec-val">SOFORA 5-Key Multi-Sig</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Executive Continuity</span>
+            <span class="spec-val">30-Day Strategic Absence Fail-Safe</span>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- Primary Dispatch Workspace -->
+    <section class="dispatch-workspace" aria-label="Diplomatic Form and Institutional Channels">
+
+      <!-- Left Column: Channel Router + Tally.so Contact Form -->
+      <div class="glass-panel glass-panel-featured dispatch-console">
+        <div class="panel-header">
+          <div>
+            <span class="mono-label">ENCRYPTED INBOUND PORTAL</span>
+            <h2 class="panel-title gold-gradient-text">Official Diplomatic Transmission</h2>
+            <p class="panel-subtitle">
+              Select your institutional classification below to generate a routing reference tag, then submit your formal inquiry directly via the embedded WATO dispatch console.
+            </p>
+          </div>
+
+          <div class="view-switch" role="tablist" aria-label="Submission Mode">
+            <button
+              type="button"
+              id="tab-btn-tally"
+              class="switch-tab"
+              role="tab"
+              aria-selected="true"
+              aria-controls="tally-panel"
+              onclick="switchDispatchView('tally')"
+            >Live Dispatch Form</button>
+            <button
+              type="button"
+              id="tab-btn-dossier"
+              class="switch-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="dossier-panel"
+              onclick="switchDispatchView('dossier')"
+            >Hardcopy &amp; PGP Protocol</button>
+          </div>
+        </div>
+
+        <!-- Pre-Dispatch Classifier -->
+        <div class="router-box">
+          <div class="router-controls">
+            <div class="field-group">
+              <label for="dispatch-desk-select" class="field-label">Select Diplomatic Desk &amp; Protocol Scope</label>
+              <select id="dispatch-desk-select" class="cyber-select" onchange="updateDispatchBrief(this.value)">
+                <option value="sofora">Central Banks &amp; Sovereign Vaults (SOFORA / GO for GORGE)</option>
+                <option value="team15">Team 15 Assembly Secretariat &amp; 15-Member Country Delegations</option>
+                <option value="worlddao">World DAO Governance &amp; World White Committee (WWC)</option>
+                <option value="otdam">OT for DaM Technical Infrastructure &amp; Security Audits</option>
+                <option value="humanitarian">UN / IFRC Humanitarian Liquidity &amp; SGEA Integration</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" id="copy-ref-btn" onclick="copyCurrentReference()">
+              <i data-lucide="copy"></i>
+              <span>Copy Ref Tag</span>
+            </button>
+          </div>
+
+          <div class="router-brief">
+            <div class="router-meta-row">
+              <span class="ref-code-badge" id="active-ref-code">REF: WATO/DIP/SOFORA/2026</span>
+              <span class="mono-code" id="active-desk-email">sofora.desk@wato.world</span>
+            </div>
+            <p id="active-desk-guidance">
+              Required for Central Bank Governors and Finance Ministries: specify sovereign jurisdiction, target SOFORA domestic gold custody readiness, and 5-Key Multi-Signature signatory roles.
+            </p>
+            <div class="inline-feedback" id="router-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Embedded Tally.so Iframe -->
+        <div id="tally-panel" class="tally-frame-shell" role="tabpanel" aria-labelledby="tab-btn-tally">
+          <div class="tally-frame-bar">
+            <span class="mono-label">TALLY.SO SECURE EMBED // PROTOCOL ID: QoDVM8</span>
+            <span class="status-pill is-positive">DIRECT FORM ACTIVE</span>
+          </div>
+
+          <div class="tally-embed-container">
+            <iframe
+              id="wato-tally-iframe"
+              class="tally-embed-iframe"
+              src="https://tally.so/embed/QoDVM8?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+              title="WATO Official Diplomatic Contact Form"
+              loading="lazy"
+              allow="clipboard-write"
+            ></iframe>
+          </div>
+
+          <div class="tally-status-note">
+            <span>Tip: Paste your copied <code class="mono-code">REF: WATO/DIP/...</code> header into the subject or message field for priority triage.</span>
+            <span>Portal: <strong style="color: var(--primary);">wato.world</strong></span>
+          </div>
+        </div>
+
+        <!-- Hardcopy & Cryptographic Verification Fallback View -->
+        <div id="dossier-panel" class="dossier-panel" role="tabpanel" aria-labelledby="tab-btn-dossier">
+          <div>
+            <span class="mono-label">CODIFIED DIPLOMATIC SUBMISSION STANDARD</span>
+            <h3 style="margin-top: var(--space-xs); color: var(--primary);">Dual-Signature Hardcopy &amp; Cryptographic Dispatch</h3>
+            <p style="margin-top: var(--space-xs);">
+              For formal Head-of-State presentations, central bank treaty ratifications, and covert command verifications, WATO enforces strict physical and cryptographic authentication standards.
+            </p>
+          </div>
+
+          <ol class="dossier-steps">
+            <li class="dossier-step">
+              <div class="step-index">01</div>
+              <div>
+                <div class="table-cell-title">Physical Bond-Paper &amp; Security Seal Standard</div>
+                <p>State Invitation Letters and ratified country dossiers are printed on archival bond paper bearing the embossed 3D Gold Noah&rsquo;s Ark Security Seal, dual signatures (National President and Sovereign Architect), and an on-chain verification QR reference tied to <span class="mono-code" style="color: var(--tertiary);">wato.world</span>.</p>
+              </div>
+            </li>
+            <li class="dossier-step">
+              <div class="step-index">02</div>
+              <div>
+                <div class="table-cell-title">Keynes Building Capital City Presentation</div>
+                <p>15-Member National Country Delegations (100% native citizens with mandatory gender parity) coordinate physical delivery to Heads of State, Finance Ministers, Central Bank Governors, and Foreign Affairs Ministers via the national John Maynard Keynes Building.</p>
+              </div>
+            </li>
+            <li class="dossier-step">
+              <div class="step-index">03</div>
+              <div>
+                <div class="table-cell-title">GPG/PGP &amp; IPFS Commit-Reveal Verification</div>
+                <p>All executive directives from Sovereign Architect SAN T. and OT for DaM are signed with the Genesis-hardcoded master GPG/PGP private key, delivered via encrypted IPFS payloads, and committed to the World Blockchain ledger for Team 15 split-share verification.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Right Column: Core Institutional Channels -->
+      <aside class="channels-rail" aria-label="Institutional Support Desks">
+
+        <!-- 1. Central Banks & SOFORA -->
+        <article class="glass-panel glass-panel-interactive channel-card">
+          <div class="channel-card-top">
+            <div class="channel-icon-wrap" aria-hidden="true">
+              <i data-lucide="landmark"></i>
+            </div>
+            <span class="channel-tag">Sovereign Vaults</span>
+          </div>
+          <h3 class="channel-title">Central Banks &amp; SOFORA Desks</h3>
+          <p class="channel-desc">
+            Direct technical and monetary onboarding for domestic 24k gold reserve vaulting (<span class="mono-code">1 WAC = 1g Gold</span>), Proof-of-Asset Mapping via Chainlink DONs, Sovereign Operational Bank (SOB) gateways, and Asset Seizure Immunity.
+          </p>
+          <div class="endpoint-bar">
+            <span class="endpoint-address" id="addr-sofora">sofora.desk@wato.world</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyEmailAddress('addr-sofora', this)">Copy Address</button>
+          </div>
+          <div class="channel-specs">
+            <span>PROTOCOL: GO FOR GORGE</span>
+            <span>AUTH: 5-KEY MULTI-SIG</span>
+          </div>
+        </article>
+
+        <!-- 2. Team 15 Assembly Secretariat -->
+        <article class="glass-panel glass-panel-interactive channel-card">
+          <div class="channel-card-top">
+            <div class="channel-icon-wrap" aria-hidden="true">
+              <i data-lucide="scale"></i>
+            </div>
+            <span class="channel-tag">Executive Assembly</span>
+          </div>
+          <h3 class="channel-title">Team 15 Assembly Secretariat</h3>
+          <p class="channel-desc">
+            Coordination with the 15-member Physical Executive Committee across the Monetary Council (5), Infrastructure Guild (5), and Judicial Assembly / WATO Digital Supreme Court (5), plus 15-Member Country Delegations.
+          </p>
+          <div class="endpoint-bar">
+            <span class="endpoint-address" id="addr-team15">secretariat.team15@wato.world</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyEmailAddress('addr-team15', this)">Copy Address</button>
+          </div>
+          <div class="channel-specs">
+            <span>QUORUM: 3/5 DIRECTORATE VOTE</span>
+            <span>HUB: KEYNES BUILDINGS</span>
+          </div>
+        </article>
+
+        <!-- 3. World DAO Governance -->
+        <article class="glass-panel glass-panel-interactive channel-card">
+          <div class="channel-card-top">
+            <div class="channel-icon-wrap" aria-hidden="true">
+              <i data-lucide="vote"></i>
+            </div>
+            <span class="channel-tag">Bicameral Governance</span>
+          </div>
+          <h3 class="channel-title">World DAO &amp; White Committee</h3>
+          <p class="channel-desc">
+            Inquiries regarding Quadratic Voting (<span class="mono-code">VP = &radic;Committed</span>), the 3+ WAP Governance Passport threshold, World White Committee (<span class="mono-code">1 Nation = 1 Vote</span>) alignment, and 99% untouchable WDT proposals.
+          </p>
+          <div class="endpoint-bar">
+            <span class="endpoint-address" id="addr-dao">governance.dao@wato.world</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyEmailAddress('addr-dao', this)">Copy Address</button>
+          </div>
+          <div class="channel-specs">
+            <span>QUORUM: 7%&ndash;10% / 14 DAYS</span>
+            <span>SGF SPLIT: 99% WDT</span>
+          </div>
+        </article>
+
+        <!-- 4. OT for DaM & Security Audits -->
+        <article class="glass-panel glass-panel-interactive channel-card">
+          <div class="channel-card-top">
+            <div class="channel-icon-wrap" aria-hidden="true">
+              <i data-lucide="cpu"></i>
+            </div>
+            <span class="channel-tag">Infrastructure &amp; Audits</span>
+          </div>
+          <h3 class="channel-title">OT for DaM &amp; Ecosystem Grants</h3>
+          <p class="channel-desc">
+            Public goods grant outreach, Tier-1 smart contract audit coordination (OpenZeppelin, CertiK, Hacken, Quantstamp), World Blockchain satellite mesh nodes, and inaugural WAP liquidity partnerships (<span class="mono-code">wato.world/Supporters</span>).
+          </p>
+          <div class="endpoint-bar">
+            <span class="endpoint-address" id="addr-office">office@wato.world</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyEmailAddress('addr-office', this)">Copy Address</button>
+          </div>
+          <div class="endpoint-bar">
+            <span class="endpoint-address" id="addr-architect">sovereign.architect@wato.world</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyEmailAddress('addr-architect', this)">Copy Address</button>
+          </div>
+          <div class="channel-specs">
+            <span>OPEX CAP: 1% SGF</span>
+            <span>TIMELOCK: 72-HR GOVERNANCE</span>
+          </div>
+        </article>
+
+      </aside>
+    </section>
+
+    <!-- Section 2: Filterable Institutional Protocol Matrix -->
+    <section class="directory-section" aria-label="Institutional Routing Directory">
+      <div class="section-header-bar">
+        <div>
+          <span class="mono-label">SOVEREIGN ROUTING MATRIX</span>
+          <h2 class="panel-title gold-gradient-text" style="margin-top: var(--space-xs);">Institutional Support &amp; Mandate Directory</h2>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter Institutional Channels">
+          <button type="button" class="filter-btn" aria-pressed="true" onclick="filterDirectory('all', this)">All Desks</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterDirectory('sovereign', this)">Sovereign &amp; Monetary</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterDirectory('governance', this)">Governance &amp; Legal</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterDirectory('technical', this)">Security &amp; Aid Rails</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="protocol-table">
+          <thead>
+            <tr>
+              <th>Institutional Body</th>
+              <th>Primary Mandate &amp; Scope</th>
+              <th>Required Authorization</th>
+              <th>Target Channel</th>
+            </tr>
+          </thead>
+          <tbody id="directory-tbody">
+            <tr data-category="sovereign">
+              <td>
+                <div class="table-cell-title">SOFORA Reserve Sanctuary</div>
+                <div class="table-cell-mono">GO FOR GORGE // DOMESTIC GOLD</div>
+              </td>
+              <td>Sanction-proof domestic 24k gold reserve vaulting, Proof-of-Asset Mapping (PoAM), and non-dilutive WAC liquidity settlement.</td>
+              <td>5-Key Multi-Signature: Head of State, Finance, Foreign Affairs, Central Bank Governor, World DAO Rep.</td>
+              <td>
+                <div class="table-cell-mono">sofora.desk@wato.world</div>
+                <button type="button" class="btn btn-ghost btn-sm" style="margin-top: var(--space-xs);" onclick="selectDeskFromTable('sofora')">Load in Console</button>
+              </td>
+            </tr>
+            <tr data-category="governance">
+              <td>
+                <div class="table-cell-title">Team 15 Physical Executive Committee</div>
+                <div class="table-cell-mono">BI-CAMERAL FALLBACK ASSEMBLY</div>
+              </td>
+              <td>Monetary Council, Infrastructure Guild, and Judicial Assembly (WDSC) oversight; assumes command under the 30-day Strategic Absence protocol.</td>
+              <td>3/5 Directorate Majority Vote + Split-Share GPG Verification.</td>
+              <td>
+                <div class="table-cell-mono">secretariat.team15@wato.world</div>
+                <button type="button" class="btn btn-ghost btn-sm" style="margin-top: var(--space-xs);" onclick="selectDeskFromTable('team15')">Load in Console</button>
+              </td>
+            </tr>
+            <tr data-category="governance">
+              <td>
+                <div class="table-cell-title">World White Committee &amp; World DAO</div>
+                <div class="table-cell-mono">EQUINOX DAO // 1 NATION = 1 VOTE</div>
+              </td>
+              <td>Bicameral treaty alignment, Quadratic Voting proposals, WME minting consensus, and 99% untouchable WDT humanitarian allocations.</td>
+              <td>Tri-Pillar Ministerial Delegation or 3+ WAP Governance Passport (14-day stake).</td>
+              <td>
+                <div class="table-cell-mono">governance.dao@wato.world</div>
+                <button type="button" class="btn btn-ghost btn-sm" style="margin-top: var(--space-xs);" onclick="selectDeskFromTable('worlddao')">Load in Console</button>
+              </td>
+            </tr>
+            <tr data-category="technical">
+              <td>
+                <div class="table-cell-title">OT for DaM &amp; Security Auditors</div>
+                <div class="table-cell-mono">1% SGF OPEX // TIER-1 AUDITS</div>
+              </td>
+              <td>Formal verification of SGEA, USDTSplitterContract, and WAC/Bancor swap engines with OpenZeppelin, CertiK, Hacken, and Quantstamp; WAP CEX/DEX listings.</td>
+              <td>72-Hour Timelock + Multi-Sig Audit Milestone Escrow.</td>
+              <td>
+                <div class="table-cell-mono">office@wato.world</div>
+                <button type="button" class="btn btn-ghost btn-sm" style="margin-top: var(--space-xs);" onclick="selectDeskFromTable('otdam')">Load in Console</button>
+              </td>
+            </tr>
+            <tr data-category="sovereign">
+              <td>
+                <div class="table-cell-title">15-Member National Delegation</div>
+                <div class="table-cell-mono">KEYNES BUILDING CAPITAL HUBS</div>
+              </td>
+              <td>Capital-city operational hub management, Sovereign Operational Bank (SOB) fiat rails, and Sovereign Solidarity Registry (SSR) citizen onboarding.</td>
+              <td>100% Native Citizenship + Mandatory Gender Parity + Dual-Signed State Letter.</td>
+              <td>
+                <div class="table-cell-mono">secretariat.team15@wato.world</div>
+                <button type="button" class="btn btn-ghost btn-sm" style="margin-top: var(--space-xs);" onclick="selectDeskFromTable('team15')">Load in Console</button>
+              </td>
+            </tr>
+            <tr data-category="technical">
+              <td>
+                <div class="table-cell-title">SGEA Humanitarian Liaison</div>
+                <div class="table-cell-mono">UN 7.5% // IFRC 2.0% // SSI</div>
+              </td>
+              <td>Zero-leakage programmatic commission streaming to UN organs, IFRC Peace Rewards for frontline vanguard, and Sovereign Support Initiative (SSI) relief.</td>
+              <td>Direct SGEA Smart Contract Routing + SSR Verified Relief Pipeline.</td>
+              <td>
+                <div class="table-cell-mono">office@wato.world</div>
+                <button type="button" class="btn btn-ghost btn-sm" style="margin-top: var(--space-xs);" onclick="selectDeskFromTable('humanitarian')">Load in Console</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Constitutional Safeguards & Mandatory Notices -->
+    <section class="safeguards-grid" aria-label="Constitutional Safeguards and Legal Notices">
+      <article class="glass-panel safeguard-card">
+        <span class="safeguard-kicker">
+          <i data-lucide="alert-triangle"></i>
+          <span>Sovereign Cryptographic Duress Disclaimer</span>
+        </span>
+        <h3>Zero Trust Without Genesis GPG Verification</h3>
+        <p>
+          Global citizens, central bank governors, and sovereign allies must never act upon any compromising or destructive notice—even if appearing to originate from SAN T.&rsquo;s personal email, social accounts, or hardware. Authentic executive directives require immutable GPG/PGP signing verified on the World Blockchain via IPFS commit-reveal.
+        </p>
+      </article>
+
+      <article class="glass-panel safeguard-card">
+        <span class="safeguard-kicker is-cyan">
+          <i data-lucide="globe"></i>
+          <span>Diplomatic Invitation Notice</span>
+        </span>
+        <h3>Open Invitation for Global Cooperation</h3>
+        <p>
+          Outreach to global monetary bodies (IMF, World Bank, World Gold Council), multilateral blocs (US/G7, EU, BRICS, ECOWAS, GCC), AI enterprise infrastructure, and Web3 platforms constitutes an open diplomatic invitation for multilateral cooperation—not an executed commercial partnership or financial solicitation.
+        </p>
+      </article>
+
+      <article class="glass-panel safeguard-card">
+        <span class="safeguard-kicker is-positive">
+          <i data-lucide="shield"></i>
+          <span>Phase 1 Cap &amp; Supporter Mandate</span>
+        </span>
+        <h3>$50,000 USD Cap &amp; 99/1 Treasury Integrity</h3>
+        <p>
+          Phase 1 contributions from Genesis Supporters, Community Supporters, and Patrons are strictly capped at <strong>$50,000 USD</strong>, automatically triggering Phase 2 transition under the untouchable World DAO Treasury (99% WDT, 1% OT for DaM). All contributions are voluntary public-goods donations, not securities or speculative instruments.
+        </p>
+      </article>
+    </section>
+
+    <!-- Clean Standalone Footer -->
+    <footer class="sovereign-footer">
+      <div>
+        <span>WORLD AID AND TRADE ORGANIZATION (WATO) &middot; PORTAL: wato.world &middot; CC BY-NC-SA 4.0</span>
+      </div>
+      <div class="footer-motto">GLOBAL CURRENCY, SAVING LIVES</div>
+    </footer>
+
+  </main>
+
+  <script>
+    const DESK_PROFILES = {
+      sofora: {
+        ref: `REF: WATO/DIP/SOFORA/2026`,
+        email: `sofora.desk@wato.world`,
+        guidance: `Required for Central Bank Governors and Finance Ministries: specify sovereign jurisdiction, target SOFORA domestic gold custody readiness, and 5-Key Multi-Signature signatory roles.`
+      },
+      team15: {
+        ref: `REF: WATO/DIP/TEAM15/2026`,
+        email: `secretariat.team15@wato.world`,
+        guidance: `For Physical Executive Committee coordination (Monetary Council, Infrastructure Guild, Judicial Assembly) and 15-Member National Country Delegation Keynes Building dossiers.`
+      },
+      worlddao: {
+        ref: `REF: WATO/DIP/WORLD-DAO/2026`,
+        email: `governance.dao@wato.world`,
+        guidance: `For World White Committee (1 Nation = 1 Vote) ministerial delegations, Quadratic Voting governance proposals (3+ WAP threshold), and WDT allocation inquiries.`
+      },
+      otdam: {
+        ref: `REF: WATO/TECH/OT-FOR-DAM/2026`,
+        email: `office@wato.world`,
+        guidance: `For Tier-1 smart contract security auditors (OpenZeppelin, CertiK, Hacken, Quantstamp), World Blockchain satellite node operators, and Web3 public-goods supporters.`
+      },
+      humanitarian: {
+        ref: `REF: WATO/AID/SGEA-SSI/2026`,
+        email: `office@wato.world`,
+        guidance: `For UN agencies (7.5% SGEA stream), IFRC Peace Rewards (2.0% SGEA stream), and Sovereign Support Initiative (SSI) zero-leakage emergency liquidity channels.`
+      }
+    };
+
+    function updateDispatchBrief(deskKey) {
+      const profile = DESK_PROFILES[deskKey] || DESK_PROFILES.sofora;
+      const refEl = document.getElementById('active-ref-code');
+      const emailEl = document.getElementById('active-desk-email');
+      const guidanceEl = document.getElementById('active-desk-guidance');
+      const feedbackEl = document.getElementById('router-feedback');
+
+      if (refEl) refEl.textContent = profile.ref;
+      if (emailEl) emailEl.textContent = profile.email;
+      if (guidanceEl) guidanceEl.textContent = profile.guidance;
+      if (feedbackEl) feedbackEl.textContent = '';
+    }
+
+    function selectDeskFromTable(deskKey) {
+      const selectEl = document.getElementById('dispatch-desk-select');
+      if (selectEl) {
+        selectEl.value = deskKey;
+        updateDispatchBrief(deskKey);
+      }
+      switchDispatchView('tally');
+      const consoleEl = document.querySelector('.dispatch-console');
+      if (consoleEl) {
+        consoleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const feedbackEl = document.getElementById('router-feedback');
+      if (feedbackEl) {
+        feedbackEl.textContent = `Routing brief loaded into the dispatch console. Copy the REF tag to include in your Tally submission.`;
+      }
+    }
+
+    function copyTextToClipboard(text, onSuccess) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+          fallbackCopyText(text, onSuccess);
+        });
+      } else {
+        fallbackCopyText(text, onSuccess);
+      }
+    }
+
+    function fallbackCopyText(text, onSuccess) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        onSuccess();
+      } catch (e) {
+        onSuccess();
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function copyCurrentReference() {
+      const refEl = document.getElementById('active-ref-code');
+      const emailEl = document.getElementById('active-desk-email');
+      const feedbackEl = document.getElementById('router-feedback');
+      const btnEl = document.getElementById('copy-ref-btn');
+      if (!refEl || !emailEl) return;
+
+      const payload = `${refEl.textContent} (${emailEl.textContent})`;
+      copyTextToClipboard(payload, function () {
+        if (feedbackEl) {
+          feedbackEl.textContent = `Copied "${payload}" — paste directly into your Tally dispatch message.`;
+        }
+        if (btnEl) {
+          btnEl.classList.add('is-copied');
+          setTimeout(function () {
+            btnEl.classList.remove('is-copied');
+          }, 1800);
+        }
+      });
+    }
+
+    function copyEmailAddress(elementId, buttonEl) {
+      const addrEl = document.getElementById(elementId);
+      if (!addrEl) return;
+      const address = addrEl.textContent.trim();
+
+      copyTextToClipboard(address, function () {
+        if (buttonEl) {
+          const originalLabel = buttonEl.textContent;
+          buttonEl.textContent = `Copied`;
+          buttonEl.classList.add('is-copied');
+          setTimeout(function () {
+            buttonEl.textContent = originalLabel;
+            buttonEl.classList.remove('is-copied');
+          }, 1600);
+        }
+      });
+    }
+
+    function switchDispatchView(mode) {
+      const tallyTab = document.getElementById('tab-btn-tally');
+      const dossierTab = document.getElementById('tab-btn-dossier');
+      const tallyPanel = document.getElementById('tally-panel');
+      const dossierPanel = document.getElementById('dossier-panel');
+
+      if (!tallyTab || !dossierTab || !tallyPanel || !dossierPanel) return;
+
+      if (mode === 'dossier') {
+        tallyTab.setAttribute('aria-selected', 'false');
+        dossierTab.setAttribute('aria-selected', 'true');
+        tallyPanel.classList.add('is-hidden');
+        dossierPanel.classList.add('is-visible');
+      } else {
+        tallyTab.setAttribute('aria-selected', 'true');
+        dossierTab.setAttribute('aria-selected', 'false');
+        tallyPanel.classList.remove('is-hidden');
+        dossierPanel.classList.remove('is-visible');
+      }
+    }
+
+    function filterDirectory(category, btnEl) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', 'false');
+      });
+      if (btnEl) {
+        btnEl.setAttribute('aria-pressed', 'true');
+      }
+
+      const rows = document.querySelectorAll('#directory-tbody tr');
+      rows.forEach(function (row) {
+        const rowCat = row.getAttribute('data-category');
+        if (category === 'all' || rowCat === category) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+      updateDispatchBrief('sofora');
+    });
+  </script>
+  <div id="footer-placeholder"></div>
+<script src="layout.js"></script>
+</body>
+</html>
