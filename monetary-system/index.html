@@ -398,32 +398,8 @@
     <div id="footer-container"></div>
 
     <!-- COMPONENT LOADER SCRIPT -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            // Load Header Component
-            
-                .then(response => {
-                    if (!response.ok) throw new Error('Header not found');
-                    return response.text();
-                })
-                .then(data => {
-                    document.getElementById('header-container').innerHTML = data;
-                })
-                .catch(err => console.log('Header component notice:', err));
-
-            // Load Footer Component
-            
-                .then(response => {
-                    if (!response.ok) throw new Error('Footer not found');
-                    return response.text();
-                })
-                .then(data => {
-                    document.getElementById('footer-container').innerHTML = data;
-                })
-                .catch(err => console.log('Footer component notice:', err));
-        });
-    </script>
-	<div id="footer-placeholder"></div>
+    
+	
 <script src="layout.js"></script>
 </body>
 </html>
