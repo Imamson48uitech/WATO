@@ -1,6 +1,23 @@
 /* =========================================================
    WATO SOVEREIGN PORTAL - UNIFIED HEADER, FOOTER & THEME
+   Fully Responsive | Zero Clipping | Topmost Z-Index Layering
    ========================================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body.wato-drawer-open {
+  overflow: hidden !important;
+  touch-action: none;
+}
 
 :root {
   --bg-surface: #081226;
@@ -16,9 +33,10 @@
   --badge-bg: #1e293b;
   --badge-text: #60a5fa;
   --green-badge: #10b981;
+  --wato-header-height: 58px;
 }
 
-/* Dark Mode for Charter Page (index.html) */
+/* Dark Mode */
 body:not(.light-mode) {
   color-scheme: dark !important;
   --background: #06080c !important;
@@ -48,7 +66,7 @@ body:not(.light-mode) details.charter-details summary {
   color: #f3e5ab !important;
 }
 
-/* Light Mode Variables */
+/* Light Mode */
 body.light-mode {
   color-scheme: light !important;
   --bg-surface: #ffffff;
@@ -65,7 +83,6 @@ body.light-mode {
   --badge-text: #1d4ed8;
   --green-badge: #059669;
 
-  /* Charter Page Tokens */
   --background: #f7f4ec !important;
   --surface-container-low: #fffdf8 !important;
   --surface-container: #ece5d4 !important;
@@ -85,7 +102,25 @@ body.light-mode {
   color: #0f172a !important;
 }
 
-/* Light Mode Overrides for Tailwind Sub-Pages (community-supporters.html, etc.) */
+/* Glassmorphism & Gold Utilities */
+.glass-card {
+  background: rgba(18, 24, 36, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.gold-border {
+  border-color: rgba(212, 175, 55, 0.25);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF5C0 0%, #D4AF37 50%, #996515 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Light Mode Overrides */
 body.light-mode .glass-card {
   background: rgba(255, 255, 255, 0.94) !important;
   border-color: rgba(180, 138, 30, 0.35) !important;
@@ -93,45 +128,37 @@ body.light-mode .glass-card {
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
 }
 
-body.light-mode .text-white {
-  color: #0f172a !important;
-}
-
+body.light-mode .text-white { color: #0f172a !important; }
 body.light-mode .text-slate-300,
-body.light-mode .text-slate-400 {
-  color: #475569 !important;
-}
-
+body.light-mode .text-slate-400 { color: #475569 !important; }
 body.light-mode .bg-dark-900,
 body.light-mode .bg-dark-800,
 body.light-mode .bg-dark-700 {
   background-color: #f1f5f9 !important;
   background-image: none !important;
 }
-
 body.light-mode .gold-gradient-text {
   background: linear-gradient(135deg, #8a6a35 0%, #b48a1e 50%, #5c4314 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
 
-body.light-mode thead.bg-dark-900 {
-  background-color: #e2e8f0 !important;
+/* ==================== HEADER STYLES (ALWAYS ON TOP) ==================== */
+#header-placeholder,
+#wato-header-placeholder {
+  position: relative;
+  z-index: 99999 !important;
 }
 
-body.light-mode tbody.divide-slate-800\/60 > tr {
-  border-color: #cbd5e1 !important;
-}
-
-/* ==================== HEADER STYLES ==================== */
 .wato-header {
   background-color: var(--bg-surface);
   color: var(--text-main);
   border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
-  z-index: 1000;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 99999 !important;
+  isolation: isolate;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
   width: 100%;
 }
 
@@ -152,35 +179,35 @@ body.light-mode tbody.divide-slate-800\/60 > tr {
 .wato-nav-container {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  width: 100%;
 }
 
+/* Brand stays crisp and never truncates to "W..." on desktop */
 .wato-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   color: var(--gold-accent);
-  flex-shrink: 0;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .wato-logo-img {
-  width: 38px !important;
-  height: 38px !important;
-  max-width: 38px !important;
-  max-height: 38px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid var(--gold-accent);
-}
-
-.wato-brand-text {
-  display: flex;
-  flex-direction: column;
+  flex-shrink: 0;
 }
 
 .wato-brand .brand-title {
@@ -188,31 +215,28 @@ body.light-mode tbody.divide-slate-800\/60 > tr {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 2px;
-  line-height: 1.1;
+  line-height: 1;
   color: var(--gold-accent) !important;
+  white-space: nowrap;
 }
 
-.brand-subtitle {
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  color: var(--text-muted);
-}
-
+/* Desktop Navigation */
 .wato-nav-menu {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 6px 14px;
-  flex: 1;
+  gap: 4px 10px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .nav-item {
   color: var(--text-main);
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
-  padding: 7px 10px;
+  padding: 6px 9px;
   border-radius: 6px;
   background: transparent;
   border: 1px solid transparent;
@@ -222,6 +246,7 @@ body.light-mode tbody.divide-slate-800\/60 > tr {
   gap: 5px;
   font-family: inherit;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .nav-item:hover,
@@ -231,19 +256,27 @@ body.light-mode tbody.divide-slate-800\/60 > tr {
   border-color: var(--border-color);
 }
 
+.nav-item-highlight {
+  color: var(--gold-accent) !important;
+  font-weight: 700;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(212, 175, 55, 0.08);
+}
+
 .badge-pdf {
   background-color: var(--badge-bg);
   color: var(--badge-text);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   padding: 2px 5px;
   border-radius: 4px;
   border: 1px solid rgba(96, 165, 250, 0.3);
 }
 
-/* Dropdowns */
+/* Dropdowns - Guaranteed Above Every Page Element */
 .nav-dropdown {
   position: relative;
+  z-index: 100000 !important;
 }
 
 .dropdown-menu {
@@ -256,8 +289,8 @@ body.light-mode tbody.divide-slate-800\/60 > tr {
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 8px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-  z-index: 1001;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+  z-index: 100001 !important;
 }
 
 .dropdown-menu.dropdown-grid {
@@ -303,11 +336,11 @@ body.light-mode tbody.divide-slate-800\/60 > tr {
   color: var(--gold-accent);
 }
 
-/* Header Actions */
+/* Header Actions (Right Side) */
 .wato-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -315,16 +348,16 @@ body.light-mode tbody.divide-slate-800\/60 > tr {
   background-color: var(--bg-hover);
   color: var(--gold-accent);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: 8px 11px;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   cursor: pointer;
-  font-size: 16px;
-  line-height: 1;
-  transition: transform 0.2s;
-}
-
-.theme-btn:hover {
-  transform: scale(1.06);
+  font-size: 14px;
+  flex-shrink: 0;
 }
 
 .btn-account {
@@ -332,29 +365,156 @@ body.light-mode tbody.divide-slate-800\/60 > tr {
   color: var(--gold-btn-text);
   text-decoration: none;
   font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.5px;
-  padding: 10px 18px;
-  border-radius: 6px;
+  font-size: 12.5px;
+  letter-spacing: 0.4px;
+  padding: 8px 13px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  transition: filter 0.2s;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.btn-account:hover {
-  filter: brightness(1.1);
-}
-
+/* Crisp Animated Web3 Hamburger Button */
 .mobile-menu-btn {
   display: none;
-  background: transparent;
-  color: var(--gold-accent);
-  border: 1px solid var(--border-color);
-  font-size: 20px;
-  padding: 5px 10px;
-  border-radius: 6px;
+  position: relative;
+  z-index: 100005 !important;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  flex-shrink: 0;
+  background: rgba(8, 18, 38, 0.92);
+  border: 1px solid rgba(245, 197, 66, 0.65);
+  border-radius: 9px;
   cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+
+body.light-mode .mobile-menu-btn {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(180, 138, 30, 0.7);
+}
+
+.mobile-menu-btn .hamburger-line {
+  display: block;
+  width: 19px;
+  height: 2px;
+  background-color: var(--gold-accent);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.mobile-menu-btn.is-open .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.mobile-menu-btn.is-open .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+.mobile-menu-btn.is-open .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ==================== MOBILE & TABLET DRAWER ==================== */
+.wato-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 100000 !important;
+}
+
+.wato-drawer-backdrop.hidden {
+  display: none !important;
+}
+
+.wato-mobile-drawer {
+  position: fixed;
+  top: var(--wato-header-height);
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-color: rgba(8, 18, 38, 0.99);
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+  padding: 14px 16px 28px;
+  max-height: calc(100vh - var(--wato-header-height));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  z-index: 100001 !important;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.light-mode .wato-mobile-drawer {
+  background-color: rgba(255, 255, 255, 0.99);
+  border-color: #cbd5e1;
+}
+
+.wato-mobile-drawer.hidden {
+  display: none !important;
+}
+
+.wato-mobile-drawer .drawer-section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  padding: 10px 8px 4px;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  margin-top: 6px;
+}
+
+.wato-mobile-drawer .drawer-section-label:first-child {
+  border-top: none;
+  margin-top: 0;
+}
+
+.wato-mobile-drawer a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+}
+
+.wato-mobile-drawer a:hover,
+.wato-mobile-drawer a.active {
+  background-color: var(--bg-hover);
+  color: var(--gold-accent);
+  border-color: var(--border-color);
+}
+
+.wato-mobile-drawer a.drawer-highlight {
+  color: var(--gold-accent) !important;
+  font-weight: 700;
+  background: rgba(212, 175, 55, 0.1);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.wato-mobile-drawer .drawer-cta {
+  justify-content: center;
+  background-color: var(--gold-btn-bg);
+  color: var(--gold-btn-text) !important;
+  font-weight: 700;
+  margin-top: 10px;
+  min-height: 46px;
+  border-radius: 10px;
 }
 
 /* ==================== FOOTER STYLES ==================== */
@@ -365,6 +525,8 @@ body.light-mode tbody.divide-slate-800\/60 > tr {
   margin-top: 60px;
   font-size: 14px;
   width: 100%;
+  position: relative;
+  z-index: 1;
 }
 
 .footer-container {
@@ -456,131 +618,181 @@ body.light-mode tbody.divide-slate-800\/60 > tr {
 }
 
 .footer-links li {
-margin-bottom: 9px;
+  margin-bottom: 9px;
 }
+
 .footer-links a {
-color: var(--text-muted);
-text-decoration: none;
-font-size: 13.5px;
-transition: color 0.2s, padding-left 0.2s;
-display: inline-flex;
-align-items: center;
-gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
+
 .footer-links a:hover {
-color: var(--gold-accent);
-padding-left: 4px;
+  color: var(--gold-accent);
 }
+
 .footer-sub-group {
-margin-top: 16px;
-padding-top: 14px;
-border-top: 1px dashed var(--border-color);
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-color);
 }
+
 .footer-sub-title {
-font-size: 12px;
-font-weight: 700;
-color: var(--gold-accent);
-margin-bottom: 10px;
-display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-accent);
+  margin-bottom: 10px;
+  display: block;
 }
+
 .footer-pill-links {
-display: flex;
-flex-wrap: wrap;
-gap: 8px;
-margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
 }
+
 .pill-link {
-background-color: var(--bg-card);
-border: 1px solid var(--border-color);
-color: var(--text-main);
-text-decoration: none;
-font-size: 12px;
-padding: 5px 10px;
-border-radius: 5px;
-transition: all 0.2s;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 5px;
 }
-.pill-link:hover {
-border-color: var(--gold-accent);
-color: var(--gold-accent);
-}
+
 .footer-account-btn {
-display: inline-flex;
-align-items: center;
-gap: 6px;
-background-color: var(--gold-btn-bg);
-color: var(--gold-btn-text);
-font-weight: 700;
-font-size: 12.5px;
-padding: 9px 16px;
-border-radius: 6px;
-text-decoration: none;
-margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--gold-btn-bg);
+  color: var(--gold-btn-text);
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 9px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-top: 6px;
 }
-.footer-account-btn:hover {
-filter: brightness(1.1);
-}
+
 .footer-badges {
-display: flex;
-flex-wrap: wrap;
-gap: 12px;
-padding: 22px 0;
-border-bottom: 1px solid var(--border-color);
-justify-content: space-between;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border-color);
+  justify-content: space-between;
 }
+
 .verify-badge {
-background-color: var(--bg-card);
-border: 1px solid var(--border-color);
-border-radius: 6px;
-padding: 8px 14px;
-font-size: 12px;
-color: var(--text-main);
-display: inline-flex;
-align-items: center;
-gap: 8px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 12px;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
+
 .verify-dot {
-width: 8px;
-height: 8px;
-border-radius: 50%;
-background-color: var(--green-badge);
-box-shadow: 0 0 6px var(--green-badge);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--green-badge);
+  box-shadow: 0 0 6px var(--green-badge);
 }
+
 .footer-bottom {
-padding-top: 20px;
-display: flex;
-flex-wrap: wrap;
-justify-content: space-between;
-align-items: center;
-gap: 12px;
-font-size: 12.5px;
-color: var(--text-muted);
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
 }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #06080c; }
+::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.6); }
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+
+/* Tablet & Below (<= 1024px) */
 @media (max-width: 1024px) {
-.wato-top-bar { display: none; }
-.mobile-menu-btn { display: block; }
-.wato-nav-menu {
-display: none;
-flex-direction: column;
-align-items: stretch;
-width: 100%;
-position: absolute;
-top: 100%;
-left: 0;
-background-color: var(--bg-surface);
-padding: 16px;
-border-bottom: 1px solid var(--border-color);
+  .wato-top-bar { display: none; }
+  .wato-nav-menu { display: none !important; }
+  .mobile-menu-btn { display: inline-flex !important; }
+
+  .wato-nav-container {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .wato-brand .brand-title {
+    font-size: 17px;
+    letter-spacing: 1.4px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 }
-.wato-nav-menu.mobile-open { display: flex; }
-.dropdown-menu,
-.dropdown-menu.dropdown-grid {
-position: static;
-min-width: 100%;
-grid-template-columns: 1fr;
-box-shadow: none;
-margin-top: 5px;
-}
-.footer-grid {
-grid-template-columns: 1fr;
-gap: 28px;
-}
+
+/* Phone (<= 600px) - Zero Clipping & Always Visible Menu Button */
+@media (max-width: 600px) {
+  .wato-nav-container {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+
+  .wato-logo-img {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+    max-height: 30px !important;
+  }
+
+  .wato-brand .brand-title {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .wato-actions {
+    gap: 5px;
+  }
+
+  .theme-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .btn-account {
+    padding: 6px 8px;
+    font-size: 10.5px;
+    gap: 4px;
+    border-radius: 6px;
+  }
+
+  .btn-account svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+  }
 }
