@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="/layout.css">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -401,7 +401,7 @@
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             // Load Header Component
-            fetch('header.html')
+            
                 .then(response => {
                     if (!response.ok) throw new Error('Header not found');
                     return response.text();
@@ -412,7 +412,7 @@
                 .catch(err => console.log('Header component notice:', err));
 
             // Load Footer Component
-            fetch('footer.html')
+            
                 .then(response => {
                     if (!response.ok) throw new Error('Footer not found');
                     return response.text();
@@ -425,6 +425,5 @@
     </script>
 	<div id="footer-placeholder"></div>
 <script src="layout.js"></script>
-
 </body>
 </html>
