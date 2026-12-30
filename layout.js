@@ -11,7 +11,7 @@ const watoHeaderHTML = `
   </div>
 
   <div class="wato-nav-container">
-    <a href="index.html" class="wato-brand">
+    <a href="/index.html" class="wato-brand">
       <img src="favicon.png" alt="WATO Emblem" class="wato-logo-img">
       <span class="brand-title">WATO</span>
     </a>
@@ -47,7 +47,7 @@ const watoHeaderHTML = `
           <a href="ot-for-dam.html">OT for DaM</a>
           <a href="monetary-system.html">Monetary System</a>
           <a href="sovereign-banking.html">Sovereign Banking</a>
-          <a href="team-15.html">Team 15</a>
+          <a href="/team-15.html">Team 15</a>
           <a href="sgea.html">SGEA</a>
           <a href="privacy-policy.html">Privacy Policy <span class="badge-pdf">PDF</span></a>
           <a href="w3-soldiers.html">W3 Soldiers</a>
